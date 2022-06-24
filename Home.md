@@ -36,21 +36,25 @@ Here is the compatibility table, see if your version is compatible before trying
 | 1.18       | v2.3.2             | ✅ Supported   |
 
 ## Local Development
-###### Requirements
-* JDK 8
-* Kotlin SDK *(optional)*
+You will need to have **Java Development Kit (JDK) v1.8**
+and/or **Kotlin SDK** if you are going to develop in the Kotlin module.
 
 Clone the project repository
 ```
 git clone https://github.com/DevNatan/inventory-framework
 ```
 
-Build it using
+Run code format checks and see if the tests are passing
 ```
-./gradlew build
+./gradlew check
 ```
 
-Create an executable plugin for Bukkit
+Publish this to your local repository to use in your projects
+```
+./gradlew publishToMavenLocal
+```
+
+Create an executable plugin for all supported platforms
 ```
 ./gradlew shadowJar
 ```
