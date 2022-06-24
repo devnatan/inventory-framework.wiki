@@ -14,6 +14,10 @@ resolution and detection of known platform issues that are resolved internally, 
 * [Issue Track](https://github.com/DevNatan/inventory-framework)
 * [Discord](https://discord.gg/pAz7HTSwEp)
 
+## Third Party
+IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible, 
+see the list of [third-party libraries](https://github.com/DevNatan/inventory-framework/blob/main/THIRDPARTY.md) and their licenses used in the project.
+
 ## Installing
 See installation instructions on [readme](https://github.com/DevNatan/inventory-framework#installing).
 
