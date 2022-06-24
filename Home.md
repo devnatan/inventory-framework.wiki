@@ -14,10 +14,6 @@ resolution and detection of known platform issues that are resolved internally, 
 * [Issue Track](https://github.com/DevNatan/inventory-framework)
 * [Discord](https://discord.gg/pAz7HTSwEp)
 
-## Third Party
-IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible, 
-see the list of [third-party libraries](https://github.com/DevNatan/inventory-framework/blob/main/THIRDPARTY.md) and their licenses used in the project.
-
 ## Installing
 See installation instructions on [readme](https://github.com/DevNatan/inventory-framework#installing).
 
@@ -38,6 +34,10 @@ Here is the compatibility table, see if your version is compatible before trying
 | 1.16       | v2.3               | ✅ Supported   |
 | 1.17       | v2.3.2             | ✅ Supported   |
 | 1.18       | v2.3.2             | ✅ Supported   |
+
+## Third-Party
+IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible,
+see the list of [third-party libraries](https://github.com/DevNatan/inventory-framework/blob/main/THIRDPARTY.md) and their licenses used in the project.
 
 ## Local Development
 You will need to have **Java Development Kit (JDK) v1.8**
