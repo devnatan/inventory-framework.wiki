@@ -15,7 +15,7 @@ resolution and detection of known platform issues that are resolved internally, 
 * [Issue Track](https://github.com/DevNatan/inventory-framework)
 * [Discord](https://discord.gg/pAz7HTSwEp)
 
-## Supported Environments
+## Versions Compatibility
 This project initially developed only for version MC 1.8.8, but over time support for newer
 versions has been added.
 
