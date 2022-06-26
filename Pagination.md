@@ -58,9 +58,9 @@ public final class MyPaginatedView extends PaginatedView<Integer> {
 Notice that you have three parameters in the item rendering function:
 
 * **context** is a variation of ViewContext for paginated inventories, it contains current page information, page limit
-  and other player context information
+  and other player context information.
 * **item** an empty mutable item entry, this will be the item that you will have to modify so that it fits according to
-  what will be displayed on the page for the player.
+  what will be displayed on the page for the player;
 * **value** the current value being computed by the `IF for the page the player is on.
 
 > As I said earlier, you don't have to worry about where your data is, the IF will give you everything in the item
@@ -119,9 +119,9 @@ To define paginated data you must be inside a PaginatedView and use the Paginate
 method.
 
 * [`setSource(List)`](https://github.com/DevNatan/inventory-framework/blob/main/shared/src/main/java/me/saiintbrisson/minecraft/PaginatedVirtualView.java#L29)
-  for synchronous *static* pagination.
+  for synchronous *static* pagination;
 * [`setSource(Function)`](https://github.com/DevNatan/inventory-framework/blob/main/shared/src/main/java/me/saiintbrisson/minecraft/PaginatedVirtualView.java#L52)
-  for synchronous *dynamic* pagination.
+  for synchronous *dynamic* pagination;
 * [`setSourceAsync(CompletableFuture)`](https://github.com/DevNatan/inventory-framework/blob/main/shared/src/main/java/me/saiintbrisson/minecraft/PaginatedVirtualView.java#L70)
   for asynchronous *dynamic* pagination.
 
@@ -187,7 +187,8 @@ All contexts inherit data from their parents, and those parents inherit data fro
 when you define paging data for your view, the context will use that data.
 
 Now, if you set the paging data **specific to a context**, for example, imagine that the paging data **depends on data
-from the player opening the view** to be determined, for example, if your view is a skill list of a player, you will have to
+from the player opening the view** to be determined, for example, if your view is a skill list of a player, you will
+have to
 set the paging data only for that context as it is that player's data.
 
 Context pagination data **must be in the view's render function**.
@@ -211,12 +212,13 @@ public final class MyPaginatedView extends PaginatedView<T> {
 This also allows you to make a **data fallback system**, when there is no player data available, use the global data.
 
 The rendered data will be the global ones if the condition is not satisfied, to define the data for that context.
+
 ```java
 public final class MyPaginatedView extends PaginatedView<T> {
 
     public MyPaginatedView() {
         super(3, "It's cool :)");
-        
+
         setSource(globalData);
     }
 
@@ -367,3 +369,267 @@ Now you have a functional asynchronous paginated view, you can open it to the pl
 should.
 
 Combine this with the layouts for pagination and make your view even more beautiful and organized.
+
+### Layout
+
+Of course, you won't leave your items scattered on the menu in a disorderly way, we already expected that and for that
+we created the layout to make everything beautiful in its place.
+
+The layout is a pattern of characters that you will use to determine where each item will go on your page.
+
+**You can define layouts in two scopes:**
+
+* **View**: The same layout will be used in that view forever.
+* **Context**: Only a specific context will use a layout pattern which for some reason
+  must be different from the layout defined in the View or other layouts.
+
+> If you define both layouts, for the View and for the context, the layout of the context will take precedence.
+
+First, as I said before, a layout is a pattern of characters that you will use to determine where items will go,
+these characters are:
+
+* `O` will have a paginated item in the inventory;
+* `X` an empty slot in the inventory;
+* `<` where "previous page" will be positioned;
+* `>` where "next page" will be positioned.
+
+**There are rules for creating a layout that you should pay attention to**
+
+* The width of the pattern must be the same number of columns as the inventory;
+* The height of the pattern must be the same number of rows as the inventory;
+* If you define an item in the layout and don't define it in the code an error will be thrown.
+
+```java
+public final class MyPaginatedView extends PaginatedView<Integer> {
+
+    public MyPaginatedView() {
+        super(3, "It's cool :)");
+        setLayout(
+                "XXXXXXXXX",
+                "XOOOOOOOX",
+                "XXXXXXXXX"
+        );
+    }
+
+}
+```
+
+You can also set it in the View's `onRender` rendering function as I said earlier too.
+
+```java
+@Override
+protected void onRender(ViewContext render){
+        setLayout(
+        "XXXXXXXXX",
+        "XOOOOOOOX",
+        "XXXXXXXXX"
+        );
+        }
+```
+
+Set the layout only for a specific context using `ViewContext#setLayout`.
+
+```java
+@Override
+protected void onRender(ViewContext render){
+        render.setLayout(
+        "XXXXXXXXX",
+        "XOOOOOOOX",
+        "XXXXXXXXX"
+        );
+        }
+```
+
+In our container, items will be positioned in the center, with spaces on the side in the second row.
+
+> Note that the number of rows in my layout is the same as the number of rows in my inventory, and the character span of
+> the layout is the number of columns I have in my inventory, 9.
+
+#### User-defined pattern (v2.5.0+)
+
+There are cases where we want to define custom items within our layout, but generally this requires a lot of
+calculations e.g. to define items at the ends of the inventory, below, above, and anywhere, starting from version 2.5,
+IF has made it easier for you. life allowing proper characters to be defined in the layout.
+
+So here we go, let's say you want to place panes of glass on the edges of your inventory, like you would have done
+before:
+
+* Would calculate inventory edges to get correct slot positions
+* And then, render in these slots, a pane of glass.
+
+You would probably spend a little time and even have a little headache for this, now you can do it with just one line.
+**Let's say `P` is our custom item.**
+
+```java
+public final class MyPaginatedView extends PaginatedView<Integer> {
+
+    public MyPaginatedView() {
+        super(3, "P44t33rns :)");
+        setLayout(
+                "PPPPPPPPP",
+                "POOOOOOOP",
+                "PPPPPPPPP"
+        );
+        setLayout('P', item -> item.withItem(myPlatformItemStack));
+    }
+
+}
+```
+
+> Anything that is set to "P" in our layout will be rendered with the value of our factory set
+> in `setLayout(character, factory)`.
+
+The item factory for the layout is of type `Consumer<ViewItem>`
+
+```java
+setLayout('P',item->viewItem.withItem(myPlatformItemStack));
+```
+
+You can define besides the display item, functions for that item so for example:
+Make the inventory close when someone clicks on that item.
+
+```java
+setLayout('P',item->viewItem.withItem(myPlatformItemStack).onClick(ViewContext::close));
+```
+
+### Navigation
+
+The IF handles the navigation of paginated views for you automatically, the only thing you need to do is determine the
+look of the item that will be rendered and what else you want to do with that item, when these items are clicked the
+navigation will be performed.
+
+Define them in the constructor of your paginated view.
+
+```java
+public final class MyPaginatedView extends PaginatedView<Integer> {
+
+    public MyPaginatedView() {
+        super(3, "It's cool :)");
+
+        setNavigateBackItemFactory((context, item) ->
+                item.withSlot(navigateBackSlot).withItem(myPlatformItemStack)
+        );
+        setNavigateNextItemFactory((context, item) ->
+                item.withSlot(navigateNextSlot).withItem(myPlatformItemStack)
+        );
+    }
+
+}
+```
+
+##### Layout Reserved Navigation Characters
+
+The characters `<` and `>` are reserved for paginated view navigation items.
+
+```java
+public final class MyPaginatedView extends PaginatedView<Integer> {
+
+    public MyPaginatedView() {
+        super(3, "It's cool :)");
+        setLayout(
+                "XXXXXXXXX",
+                "XOOOOOOOX",
+                "XXX<X>XXX"
+        );
+    }
+
+}
+```
+
+When using layout, you will not need to determine the slot the item will be placed in, as the slots have been determined
+with the characters reserved in the layout.
+
+```java
+public final class MyPaginatedView extends PaginatedView<Integer> {
+
+    public MyPaginatedView() {
+        super(3, "It's cool :)");
+        setLayout(
+                "XXXXXXXXX",
+                "XOOOOOOOX",
+                "XXX<X>XXX"
+        );
+
+        setNavigateBackItemFactory((context, item) -> item.withItem(myPlatformItemStack));
+        setNavigateNextItemFactory((context, item) -> item.withItem(myPlatformItemStack));
+    }
+
+}
+```
+
+## Do & Don't
+
+Paginated views are a great way to define data in your inventory when you have a large amount of data.
+
+Once you set the item rendering function and data source, you can open the player's inventory and it will be working.
+
+**Beware of item rendering function!!**\
+The paginated inventory item rendering function is called thousands of times according to your data,
+so it is not designed for you to do external computations. The correct thing is that you use
+context data to determine what will be rendered and to get data coming from other contexts.
+
+For example: suppose you have a user object that you need it in the item render function:
+
+**❌ DON'T**\
+Don't compute anything inside the item render function.
+
+```java
+@Override
+protected void onItemRender(
+        PaginatedViewSlotContext<Integer> render,
+        ViewItem item,
+        T value
+        ){
+        User user=getUserFromDatabase()
+        }
+```
+
+**✔️ DO**\
+Move the necessary computation to `onOpen`.
+
+```java
+private static final String USER_CONTEXT_KEY="user";
+
+@Override
+protected void onOpen(OpenViewContext context){
+        context.set(USER_CONTEXT_KEY,...);
+        }
+
+@Override
+protected void onItemRender(
+        PaginatedViewSlotContext<Integer> render,
+        ViewItem item,
+        T value
+        ){
+        // now user is available because you defined it on `onOpen`
+        User user=render.get(USER_CONTEXT_KEY);
+        }
+```
+
+Or even open the View with the player information.
+
+We do not recommend this method because it is ideal that the methods of the View are encapsulated in it,
+and the **context will be defined regardless of the data of who opened the view** (where `open` was
+called), so if you have a view which can be opened in several places in the code,
+for example: clicking on an item in the inventory or executing the command, both will work homogeneously.
+
+It can be used without any problems.
+
+```java
+static final String USER_CONTEXT_KEY="user";
+
+// somewhere you will open the inventory
+        viewFrame.open(player,ImmutableMap.of(
+        USER_CONTEXT_KEY,computedUser
+        ));
+
+        @Override
+        protected void onItemRender(
+        PaginatedViewSlotContext<Integer>render,
+        ViewItem item,
+        T value
+        ){
+        // now user is available because you defined it before
+        User user=render.get(USER_CONTEXT_KEY);
+        }
+```
