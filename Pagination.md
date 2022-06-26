@@ -31,7 +31,7 @@ public final class MyPaginatedView extends PaginatedView<Integer> {
 
 > Only chest views support pagination.
 
-## The Item Rendering Function
+## Rendering Function
 
 The PaginatedView class, which you extended earlier, requires you to override the paginated item rendering function,
 which means: this function will be responsible for determining how such data will be rendered in the inventory.
