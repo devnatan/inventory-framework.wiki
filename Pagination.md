@@ -633,3 +633,52 @@ static final String USER_CONTEXT_KEY="user";
         User user=render.get(USER_CONTEXT_KEY);
         }
 ```
+
+### Handle Page Switch
+There are cases where we want to display the current page where the player is in the inventory title,
+in some inventory frameworks the code closes the player's current inventory and opens a new one whose
+title contains the page the player went to.
+
+But with the IF this wouldn't work because we don't want
+the player's inventory to close, and more than that, we want their context to hold anyway.
+
+Let's go to the examples, **consider that the title of your inventory is:**
+```
+My Awesome Inventory
+```
+
+But that when the player switches pages **he becomes something similar to this**
+```
+My Awesome Inventory (4/12)
+```
+
+You can use three IF functionalities together to achieve this result, namely:
+* `onPageSwitch` is a PaginatedView function that is called when a player switches pages.
+* `updateTitle` is a ViewContext function used to change the title of the inventory.
+* `resetTitle` is a ViewContext function used to change the title of the inventory to its initial state (after `updateTitle` has been used).
+
+```java
+@Override
+protected void onPageSwitch(PaginatedViewContext<Integer> pageSwitch) {
+    // pages starts at 0
+    final int currentPage = pageSwitch.getPage();
+   
+    // if the player is on the homepage we don't want to display (1/12) 
+    // but actually the default title of the inventory so we reset it
+    if (currentPage == 0) {
+        pageSwitch.resetTitle();
+        return;
+    }
+
+    // takes the current title and adds the page value to it.
+    final int maxPages = pageSwitch.getPagesCount();
+    pageSwitch.updateTitle(String.format(
+        "%s (%d/%d)",
+        pageSwitch.getView().getTitle(), 
+        currentPage + 1,
+        maxPages
+    ));
+}
+```
+
+When the page is changed, the title will change.
