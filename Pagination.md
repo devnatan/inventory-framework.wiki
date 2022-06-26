@@ -147,9 +147,7 @@ public final class MyPaginatedView extends PaginatedView<T> {
 }
 ```
 
-## Asynchronous Pagination
-
-###### v2.5.1+
+## Asynchronous Pagination (v2.5.1+)
 
 Asynchronous paging is essential when there is a **large amount of data to be rendered** and the way the data is
 retrieved must be executed in another context, which is essentially outside the Minecraft Server main thread.
