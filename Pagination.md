@@ -370,7 +370,7 @@ should.
 
 Combine this with the layouts for pagination and make your view even more beautiful and organized.
 
-### Layout
+## Layout
 
 Of course, you won't leave your items scattered on the menu in a disorderly way, we already expected that and for that
 we created the layout to make everything beautiful in its place.
@@ -445,7 +445,7 @@ In our container, items will be positioned in the center, with spaces on the sid
 > Note that the number of rows in my layout is the same as the number of rows in my inventory, and the character span of
 > the layout is the number of columns I have in my inventory, 9.
 
-#### User-defined pattern (v2.5.0+)
+### User-defined pattern (v2.5.0+)
 
 There are cases where we want to define custom items within our layout, but generally this requires a lot of
 calculations e.g. to define items at the ends of the inventory, below, above, and anywhere, starting from version 2.5,
@@ -492,7 +492,7 @@ Make the inventory close when someone clicks on that item.
 setLayout('P',item->viewItem.withItem(myPlatformItemStack).onClick(ViewContext::close));
 ```
 
-### Navigation
+## Navigation
 
 The IF handles the navigation of paginated views for you automatically, the only thing you need to do is determine the
 look of the item that will be rendered and what else you want to do with that item, when these items are clicked the
@@ -517,7 +517,7 @@ public final class MyPaginatedView extends PaginatedView<Integer> {
 }
 ```
 
-##### Layout Reserved Navigation Characters
+#### Layout Reserved Navigation Characters
 
 The characters `<` and `>` are reserved for paginated view navigation items.
 
