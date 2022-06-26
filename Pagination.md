@@ -621,7 +621,7 @@ It can be used without any problems.
 
 ```java
 // somewhere you will open the inventory
-viewFrame.open(player, ImmutableMap.of(USER_CONTEXT_KEY,computedUser));
+viewFrame.open(player,ImmutableMap.of(USER_CONTEXT_KEY,computedUser));
 ```
 
 ```java
@@ -640,7 +640,7 @@ public final class MyPaginatedView extends PaginatedView<Integer> {
 }
 ```
 
-### Handle Page Switch
+## Handle Page Switch
 
 There are cases where we want to display the current page where the player is in the inventory title,
 in some inventory frameworks the code closes the player's current inventory and opens a new one whose
@@ -669,27 +669,29 @@ You can use three IF functionalities together to achieve this result, namely:
   after `updateTitle` has been used).
 
 ```java
-@Override
-protected void onPageSwitch(PaginatedViewContext<Integer> pageSwitch){
-// pages starts at 0
-final int currentPage=pageSwitch.getPage();
+public final class MyPaginatedView extends PaginatedView<Integer> {
+    @Override
+    protected void onPageSwitch(PaginatedViewContext<Integer> pageSwitch) {
+        // pages starts at 0
+        final int currentPage = pageSwitch.getPage();
 
         // if the player is on the homepage we don't want to display (1/12) 
         // but actually the default title of the inventory so we reset it
-        if(currentPage==0){
-        pageSwitch.resetTitle();
-        return;
+        if (currentPage == 0) {
+            pageSwitch.resetTitle();
+            return;
         }
-
-// takes the current title and adds the page value to it.
-final int maxPages=pageSwitch.getPagesCount();
+        
+        // takes the current title and adds the page value to it.
+        final int maxPages = pageSwitch.getPagesCount();
         pageSwitch.updateTitle(String.format(
-        "%s (%d/%d)",
-        pageSwitch.getView().getTitle(),
-        currentPage+1,
-        maxPages
+                "%s (%d/%d)",
+                pageSwitch.getView().getTitle(),
+                currentPage + 1,
+                maxPages
         ));
-        }
+    }
+}
 ```
 
 When the page is changed, the title will change.
