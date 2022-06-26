@@ -7,15 +7,13 @@ We provide to you with extra inventory manipulation functionality, common code f
 resolution and detection of known platform issues that are resolved internally, high-level secure and robust API.
 
 ## Resources
+* [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
 * [Releases](https://github.com/DevNatan/inventory-framework/releases)
 * [Examples](https://github.com/DevNatan/inventory-framework/tree/main/examples)
 
 ## Help & Community
 * [Issue Track](https://github.com/DevNatan/inventory-framework)
 * [Discord](https://discord.gg/pAz7HTSwEp)
-
-## Installing
-See installation instructions on [readme](https://github.com/DevNatan/inventory-framework#installing).
 
 ## Supported Environments
 This project initially developed only for version MC 1.8.8, but over time support for newer
