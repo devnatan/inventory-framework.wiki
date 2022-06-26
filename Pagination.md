@@ -147,6 +147,91 @@ public final class MyPaginatedView extends PaginatedView<T> {
 }
 ```
 
+## Static vs Dynamic source
+
+Static data is used when you know that the data that will be paginated will never change. For example, data from a
+configuration file that will be loaded during server startup and will never change.
+
+```java
+public final class NodesView extends PaginatedView<Node> {
+
+    public NodesView(List<Node> configurationNodes) {
+        super(3, "It's cool :)");
+
+        setSource(configurationNodes);
+    }
+
+}
+```
+
+Dynamic data is used when your paging data may change at some point in the server's lifecycle, for example the server's
+list of teleport locations.
+
+This is because the fabrication function will be reused whenever possible, thus making the pagination dynamic.
+
+```java
+public final class WarpsView extends PaginatedView<Warp> {
+
+    public WarpsView(WarpsManager warpsManager) {
+        super(3, "It's cool :)");
+
+        setSource((context) -> warpsManager.getWarps());
+    }
+
+}
+```
+
+## View vs Context source
+
+All contexts inherit data from their parents, and those parents inherit data from your root view (where they came from),
+when you define paging data for your view, the context will use that data.
+
+Now, if you set the paging data **specific to a context**, for example, imagine that the paging data **depends on data
+from the player opening the view** to be determined, for example, if your view is a skill list of a player, you will have to
+set the paging data only for that context as it is that player's data.
+
+Context pagination data **must be in the view's render function**.
+Works exactly like the render function defined in the constructor
+
+```java
+public final class MyPaginatedView extends PaginatedView<T> {
+
+    public MyPaginatedView() {
+        super(3, "It's cool :)");
+    }
+
+    @Override
+    protected void onRender(ViewContext context) {
+        context.paginated().setSource(...);
+    }
+
+}
+```
+
+This also allows you to make a **data fallback system**, when there is no player data available, use the global data.
+
+The rendered data will be the global ones if the condition is not satisfied, to define the data for that context.
+```java
+public final class MyPaginatedView extends PaginatedView<T> {
+
+    public MyPaginatedView() {
+        super(3, "It's cool :)");
+        
+        setSource(globalData);
+    }
+
+    @Override
+    protected void onRender(ViewContext context) {
+        if (someCondition)
+            context.paginated().setSource(playerData);
+    }
+
+}
+```
+
+> You can omit the paging data defined in the constructor in case you are going to define it for context later in the
+> render function.
+
 ## Asynchronous Pagination (v2.5.1+)
 
 Asynchronous paging is essential when there is a **large amount of data to be rendered** and the way the data is
@@ -282,88 +367,3 @@ Now you have a functional asynchronous paginated view, you can open it to the pl
 should.
 
 Combine this with the layouts for pagination and make your view even more beautiful and organized.
-
-## Static vs Dynamic source
-
-Static data is used when you know that the data that will be paginated will never change. For example, data from a
-configuration file that will be loaded during server startup and will never change.
-
-```java
-public final class NodesView extends PaginatedView<Node> {
-
-    public NodesView(List<Node> configurationNodes) {
-        super(3, "It's cool :)");
-
-        setSource(configurationNodes);
-    }
-
-}
-```
-
-Dynamic data is used when your paging data may change at some point in the server's lifecycle, for example the server's
-list of teleport locations.
-
-This is because the fabrication function will be reused whenever possible, thus making the pagination dynamic.
-
-```java
-public final class WarpsView extends PaginatedView<Warp> {
-
-    public WarpsView(WarpsManager warpsManager) {
-        super(3, "It's cool :)");
-
-        setSource((context) -> warpsManager.getWarps());
-    }
-
-}
-```
-
-## View vs Context source
-
-All contexts inherit data from their parents, and those parents inherit data from your root view (where they came from),
-when you define paging data for your view, the context will use that data.
-
-Now, if you set the paging data **specific to a context**, for example, imagine that the paging data **depends on data
-from the player opening the view** to be determined, for example, if your view is a skill list of a player, you will have to
-set the paging data only for that context as it is that player's data.
-
-Context pagination data **must be in the view's render function**.
-Works exactly like the render function defined in the constructor
-
-```java
-public final class MyPaginatedView extends PaginatedView<T> {
-
-    public MyPaginatedView() {
-        super(3, "It's cool :)");
-    }
-
-    @Override
-    protected void onRender(ViewContext context) {
-        context.paginated().setSource(...);
-    }
-
-}
-```
-
-This also allows you to make a **data fallback system**, when there is no player data available, use the global data.
-
-The rendered data will be the global ones if the condition is not satisfied, to define the data for that context.
-```java
-public final class MyPaginatedView extends PaginatedView<T> {
-
-    public MyPaginatedView() {
-        super(3, "It's cool :)");
-        
-        setSource(globalData);
-    }
-
-    @Override
-    protected void onRender(ViewContext context) {
-        if (someCondition)
-            context.paginated().setSource(playerData);
-    }
-
-}
-```
-
-> You can omit the paging data defined in the constructor in case you are going to define it for context later in the
-> render function.
