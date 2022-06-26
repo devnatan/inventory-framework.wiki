@@ -574,36 +574,40 @@ For example: suppose you have a user object that you need it in the item render 
 Don't compute anything inside the item render function.
 
 ```java
-@Override
-protected void onItemRender(
-        PaginatedViewSlotContext<Integer> render,
-        ViewItem item,
-        T value
-        ){
-        User user=getUserFromDatabase()
-        }
+public final class MyPaginatedView extends PaginatedView<Integer> {
+    @Override
+    protected void onItemRender(
+            PaginatedViewSlotContext<Integer> render,
+            ViewItem item,
+            T value
+    ) {
+        User user = getUserFromDatabase();
+    }
+}
 ```
 
 **✔️ DO**\
 Move the necessary computation to `onOpen`.
 
 ```java
-private static final String USER_CONTEXT_KEY="user";
+public final class MyPaginatedView extends PaginatedView<Integer> {
+    private static final String USER_CONTEXT_KEY = "user";
 
-@Override
-protected void onOpen(OpenViewContext context){
-        context.set(USER_CONTEXT_KEY,...);
-        }
+    @Override
+    protected void onOpen(OpenViewContext context) {
+        context.set(USER_CONTEXT_KEY, ...);
+    }
 
-@Override
-protected void onItemRender(
-        PaginatedViewSlotContext<Integer> render,
-        ViewItem item,
-        T value
-        ){
+    @Override
+    protected void onItemRender(
+            PaginatedViewSlotContext<Integer> render,
+            ViewItem item,
+            T value
+    ) {
         // now user is available because you defined it on `onOpen`
-        User user=render.get(USER_CONTEXT_KEY);
-        }
+        User user = render.get(USER_CONTEXT_KEY);
+    }
+}
 ```
 
 Or even open the View with the player information.
@@ -616,25 +620,28 @@ for example: clicking on an item in the inventory or executing the command, both
 It can be used without any problems.
 
 ```java
-static final String USER_CONTEXT_KEY="user";
-
 // somewhere you will open the inventory
-        viewFrame.open(player,ImmutableMap.of(
-        USER_CONTEXT_KEY,computedUser
-        ));
+viewFrame.open(player, ImmutableMap.of(USER_CONTEXT_KEY,computedUser));
+```
 
-        @Override
-        protected void onItemRender(
-        PaginatedViewSlotContext<Integer>render,
-        ViewItem item,
-        T value
-        ){
+```java
+public final class MyPaginatedView extends PaginatedView<Integer> {
+    static final String USER_CONTEXT_KEY = "user";
+
+    @Override
+    protected void onItemRender(
+            PaginatedViewSlotContext<Integer> render,
+            ViewItem item,
+            T value
+    ) {
         // now user is available because you defined it before
-        User user=render.get(USER_CONTEXT_KEY);
-        }
+        User user = render.get(USER_CONTEXT_KEY);
+    }
+}
 ```
 
 ### Handle Page Switch
+
 There are cases where we want to display the current page where the player is in the inventory title,
 in some inventory frameworks the code closes the player's current inventory and opens a new one whose
 title contains the page the player went to.
@@ -643,42 +650,55 @@ But with the IF this wouldn't work because we don't want
 the player's inventory to close, and more than that, we want their context to hold anyway.
 
 Let's go to the examples, **consider that the title of your inventory is:**
+
 ```
 My Awesome Inventory
 ```
 
 But that when the player switches pages **he becomes something similar to this**
+
 ```
 My Awesome Inventory (4/12)
 ```
 
 You can use three IF functionalities together to achieve this result, namely:
+
 * `onPageSwitch` is a PaginatedView function that is called when a player switches pages.
 * `updateTitle` is a ViewContext function used to change the title of the inventory.
-* `resetTitle` is a ViewContext function used to change the title of the inventory to its initial state (after `updateTitle` has been used).
+* `resetTitle` is a ViewContext function used to change the title of the inventory to its initial state (
+  after `updateTitle` has been used).
 
 ```java
 @Override
-protected void onPageSwitch(PaginatedViewContext<Integer> pageSwitch) {
-    // pages starts at 0
-    final int currentPage = pageSwitch.getPage();
-   
-    // if the player is on the homepage we don't want to display (1/12) 
-    // but actually the default title of the inventory so we reset it
-    if (currentPage == 0) {
+protected void onPageSwitch(PaginatedViewContext<Integer> pageSwitch){
+// pages starts at 0
+final int currentPage=pageSwitch.getPage();
+
+        // if the player is on the homepage we don't want to display (1/12) 
+        // but actually the default title of the inventory so we reset it
+        if(currentPage==0){
         pageSwitch.resetTitle();
         return;
-    }
+        }
 
-    // takes the current title and adds the page value to it.
-    final int maxPages = pageSwitch.getPagesCount();
-    pageSwitch.updateTitle(String.format(
+// takes the current title and adds the page value to it.
+final int maxPages=pageSwitch.getPagesCount();
+        pageSwitch.updateTitle(String.format(
         "%s (%d/%d)",
-        pageSwitch.getView().getTitle(), 
-        currentPage + 1,
+        pageSwitch.getView().getTitle(),
+        currentPage+1,
         maxPages
-    ));
-}
+        ));
+        }
 ```
 
 When the page is changed, the title will change.
+
+## Manual Page Switch
+
+If you don't want to set page toggle items this way or want to change pages using another item,
+the PaginatedViewContext has functions that will help you with that.
+
+* `switchToPreviousPage()` returns to the previous page;
+* `switchToNextPage()` advances to the next page;
+* `switchToPage(page)` go to a specific page.
