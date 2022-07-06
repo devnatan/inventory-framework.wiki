@@ -81,23 +81,19 @@ dependencies {
 ```
 
 ### Preventing Library Conflicts
-###### *You can install IF latest version on [Github Releases](https://github.com/DevNatan/inventory-framework/releases).*
 
 There is a good chance that the inventory-framework library will be used in different plugins within
 your server, these plugins share the same classpath, if a plugin is using a different version of the
-IF compared to the others there will be a **version conflict because it has been shaded** inside
+IF compared to the others there will be a __version conflict because it has been shaded__ inside
 that plugin.
 
-To prevent this, we always provide the library in plugin format (.jar) to be placed in your plugins
-folder and used by all your plugins.
-
-Add the inventory framework as a dependency of your plugin to be able to access it.
-
-```yaml
-depend: [ InventoryFramework ]
-```
-
-**When you have the IF in your plugins you shouldn't compile them together with your projects, but put them as a `compileOnly` and `runtimeOnly` dependency in Gradle and scoped `provided` in Maven.**
+1. Install IF latest version for your platform on [Github Releases](https://github.com/DevNatan/inventory-framework/releases).
+2. Add the inventory framework as a dependency of your plugin to be able to access it.
+   ```yaml
+   depend: [ InventoryFramework ]
+   ```
+3. **Note:** When you have the IF in your plugins you shouldn't compile them together with your projects, but put them as a `compileOnly` and `runtimeOnly` dependency in Gradle and scoped `provided` in Maven.
+4. Put the downloaded platform plugin in your `plugins` directory.
 
 ## Sponge
 
