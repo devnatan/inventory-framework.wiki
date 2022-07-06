@@ -81,6 +81,7 @@ dependencies {
 ```
 
 ### Preventing Library Conflicts
+###### *You can install IF latest version on [Github Releases](https://github.com/DevNatan/inventory-framework/releases).*
 
 There is a good chance that the inventory-framework library will be used in different plugins within
 your server, these plugins share the same classpath, if a plugin is using a different version of the
@@ -97,9 +98,6 @@ depend: [ InventoryFramework ]
 ```
 
 **When you have the IF in your plugins you shouldn't compile them together with your projects, but put them as a `compileOnly` and `runtimeOnly` dependency in Gradle and scoped `provided` in Maven.**
-
-> **You can install the latest version of the InventoryFramework Bukkit plugin on
-the [Releases tab](https://github.com/DevNatan/inventory-framework/releases) on Github.**
 
 ## Sponge
 
