@@ -30,7 +30,7 @@ and this is due to the fact that it **is possible to create a View in a contextu
 give you a way to determine what the title and number of lines of your view will have from a
 context.
 
-###### What's a View context?
+## What's a View Context?
 
 A viewing context that is also the representation of an inventory but only for a specific entity,
 the player, that is, any change in context will only apply to the entity that is present in that
@@ -39,7 +39,7 @@ context.
 To better understand, the **View is a persistent inventory**, the **context is not persistent**, but
 has the same functionality as a View.
 
-##### Filling our View
+## Filling our View
 
 To put items in your view, you can put them in the view constructor using the `slot` method. There
 are variations of this method you can use, such as:
@@ -64,7 +64,7 @@ public final class MyView extends View {
 }
 ```
 
-### Options
+## Options
 The Inventory Framework aims to make your life easier when discussing interactions handling,
 so there are a number of options you can enable or disable that target specific views.
 For example, you can cancel the click on the entire view just by changing the `cancelOnClick` option.
@@ -82,7 +82,7 @@ For example, you can cancel the click on the entire view just by changing the `c
 
 All these options can be handled by the developer himself through the View handlers.
 
-### Interaction handling
+## Interaction Handling
 
 Of course you want to run functions when an item is clicked, you can use the `onClick(ViewContext)`
 handler for that.
@@ -104,7 +104,7 @@ public final class MyView extends View {
 
 > Notice that you now have a `context` parameter of type `ViewContext`, which contains context information for the player currently accessing the inventory.
 
-### Rendering function
+## Rendering Function
 
 In the constructor, you don't have the player object that is viewing the inventory available if you
 want to use it (unless you use the item's rendering functions, which we'll explain later) so we need
@@ -147,7 +147,7 @@ public final class MyView extends View {
 }
 ```
 
-## Managing data between contexts
+## Managing Data Between Contexts
 
 You also open to a specific player with specific data. This data will be available for as long as
 the player has an open inventory, or until it is cleared.
