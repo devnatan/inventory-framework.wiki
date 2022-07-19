@@ -235,9 +235,7 @@ context.close();
 ```
 
 ## Registration
-
-After making our view, we need to register it.
-
+After making our view, we need to initialize our facade class and register our views.
 ```java
 public final class MyPlugin extends JavaPlugin {
 
@@ -245,17 +243,16 @@ public final class MyPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        // first, initialize our facade class to store our views
-        viewFrame = new ViewFrame(this);
-
-        // add our view to the facade
-        viewFrame.addView(MyView.class);
-
-        // then register our facade
-        viewFrame.register();
+        // initialize our facade class and register our views
+        viewFrame = ViewFrame.of(this, new MyView()).register();
     }
 
 }
+```
+
+You can use builder pattern as well
+```java
+ViewFrame.of(this).with(new MyView()).register();
 ```
 
 > The `register` function can only be called once! If you want to dynamically register views use `addView` instead.
@@ -264,5 +261,5 @@ To open our view, we need to call the facade method.
 
 ```java
 // opens "MyView" to the player.
-viewFrame.open(MyView.class,player);
+viewFrame.open(MyView.class, player);
 ```
