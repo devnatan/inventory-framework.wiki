@@ -25,14 +25,15 @@ If there's any issue with a different minecraft version, please report it in
 
 Here is the compatibility table, see if your version is compatible before trying to use the library.
 
-| MC version | Minimum IF version | Status        |
-|------------|--------------------|---------------|
-| 1.8        | v1.0               | ✅ Supported   |
+| MC version | Minimum IF version | Status         |
+|------------|--------------------|----------------|
+| 1.8        | v1.0               | ✅ Supported  |
+| 1.9        | v2.4.0             | ✅ Supported  |
 | 1.9–1.15   |                    | ⚠️ Not tested |
-| 1.16       | v2.3               | ✅ Supported   |
-| 1.17       | v2.3.2             | ✅ Supported   |
-| 1.18       | v2.3.2             | ✅ Supported   |
-| 1.19       | v2.4.0             | ✅ Supported   |
+| 1.16       | v2.3               | ✅ Supported  |
+| 1.17       | v2.3.2             | ✅ Supported  |
+| 1.18       | v2.3.2             | ✅ Supported  |
+| 1.19       | v2.4.0             | ✅ Supported  |
 
 ## Third-Party
 IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible,
