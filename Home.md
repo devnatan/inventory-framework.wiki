@@ -29,7 +29,7 @@ Here is the compatibility table, see if your version is compatible before trying
 |------------|--------------------|----------------|
 | 1.8        | v1.0               | ✅ Supported  |
 | 1.9        | v2.4.0             | ✅ Supported  |
-| 1.9–1.15   |                    | ⚠️ Not tested |
+| 1.10–1.15  |                    | ⚠️ Not tested |
 | 1.16       | v2.3               | ✅ Supported  |
 | 1.17       | v2.3.2             | ✅ Supported  |
 | 1.18       | v2.3.2             | ✅ Supported  |
