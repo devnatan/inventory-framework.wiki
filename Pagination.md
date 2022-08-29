@@ -21,17 +21,10 @@ use any type as long as there is a source for them.
 
 ```java
 public final class MyPaginatedView extends PaginatedView<Integer> {
-
-    public MyPaginatedView() {
-        super(3, "It's cool :)");
-    }
-
 }
 ```
 
-> Only chest views support pagination.
-
-## Rendering Function
+## Item rendering Function
 
 The PaginatedView class, which you extended earlier, requires you to override the paginated item rendering function,
 which means: this function will be responsible for determining how such data will be rendered in the inventory.
@@ -48,9 +41,10 @@ public final class MyPaginatedView extends PaginatedView<Integer> {
     @Override
     protected void onItemRender(
             PaginatedViewSlotContext<Integer> render,
-            ViewItem viewItem,
+            ViewItem item,
             Integer value
-    ) { /* ... */ }
+    ) {
+    }
 
 }
 ```
@@ -61,7 +55,7 @@ Notice that you have three parameters in the item rendering function:
   and other player context information.
 * **item** an empty mutable item entry, this will be the item that you will have to modify so that it fits according to
   what will be displayed on the page for the player;
-* **value** the current value being computed by the `IF for the page the player is on.
+* **value** the current value being computed by the IF for the page the player is on.
 
 > As I said earlier, you don't have to worry about where your data is, the IF will give you everything in the item
 > rendering function.
@@ -69,45 +63,28 @@ Notice that you have three parameters in the item rendering function:
 To define which item will be rendered, you will have to mute the ViewItem parameter and place the item you want.
 
 ```java
-public final class MyPaginatedView extends PaginatedView<Integer> {
-
-    public MyPaginatedView() {
-        super(3, "It's cool :)");
-    }
-
-    @Override
-    protected void onItemRender(
-            PaginatedViewSlotContext<Integer> render,
-            ViewItem viewItem,
-            Integer value
-    ) {
-        viewItem.withItem(MyPlatformItemStack);
-    }
-
-}
+viewItem.withItem(...);
 ```
 
 You can also perform regular functions just like in other slot types, on these items.
 
 ```java
-public final class MyPaginatedView extends PaginatedView<Integer> {
+viewItem.withItem(...).onClick(click -> {
+   /* do something on click */
+});
+```
 
-    public MyPaginatedView() {
-        super(3, "It's cool :)");
-    }
+onRender and onUpdate works too, `updateSlot()` dont call `onItemRender` again, this function is called
+only when a page successfully renders, for each item.
+```java
+// dont work, `withItem` sets a default fallback item and will not call onItemRender again!
+viewItem.withItem(condition ? A : B).onClick(ViewContext::updateSlot);
+```
 
-    @Override
-    protected void onItemRender(
-            PaginatedViewSlotContext<Integer> render,
-            ViewItem viewItem,
-            Integer value
-    ) {
-        viewItem.withItem(MyPlatformItemStack).onClick(click -> {
-            /* do something on click */
-        });
-    }
-
-}
+```java
+// works, will call default item render pipeline like other non-paginated items
+// item will be rendered based on given "condition"
+viewItem.rendered(() -> condition ? A : B).onClick(ViewContext::updateSlot)
 ```
 
 ## Defining the Data Source
@@ -118,16 +95,51 @@ where the IF will get this data to be rendered from, you now have to specify you
 To define paginated data you must be inside a PaginatedView and use the PaginatedView's data source definition
 method.
 
-* [`setSource(List)`](https://github.com/DevNatan/inventory-framework/blob/main/shared/src/main/java/me/saiintbrisson/minecraft/PaginatedVirtualView.java#L29)
-  for synchronous *static* pagination;
-* [`setSource(Function)`](https://github.com/DevNatan/inventory-framework/blob/main/shared/src/main/java/me/saiintbrisson/minecraft/PaginatedVirtualView.java#L52)
-  for synchronous *dynamic* pagination;
-* [`setSourceAsync(CompletableFuture)`](https://github.com/DevNatan/inventory-framework/blob/main/shared/src/main/java/me/saiintbrisson/minecraft/PaginatedVirtualView.java#L70)
-  for asynchronous *dynamic* pagination.
+#### `setSource(List<? extends T>)`
+For synchronous *static* pagination. Useful for data that'll will never change. Calling `update()` will not update the source.
+```java
+setSource(new ArrayList<>());
+```
 
-When the pagination is **static** it means that you will provide the data, and that **data will be reused** with each
-update
-and **you will have to define it again** (calling the function again) to change it.
+#### `setSource(Function<PaginatedViewContext, List<? extends T>>)`
+For synchronous *dynamic* pagination. Useful for dynamic data like cached server warps list that can be loaded in a blocking
+way, that is, render/update will be blocked until pagination source is available.
+```java
+setSource($ -> teleportManager.getWarps());
+```
+
+Also player-aware data like cached player list of homes
+```java
+setSource(context -> homesManager.getHomes(context.getPlayer()))
+```
+
+#### `setSourceAsync(Function<PaginatedViewContext, CompletableFuture<List<? extends T>>)`
+For asynchronous *dynamic* pagination.
+Accepts a CompletableFuture and is useful for data
+* obtained from source that cannot/wasn't cached in memory;
+* from a remote provider;
+* that needs to be loaded in another thread.
+
+The difference from this one to the previous one is that this is a future, when the data is rendered it will wait until
+the future is complete to finish rendering.
+
+```java
+setSourceAsync(context -> dataRepository.getHomes(context.getPlayer()));
+```
+
+As this is an asynchronous operation, it is possible to observe the process from the call to the end of rendering and even in case of errors.
+Returns an [AsyncPaginationDataState](https://github.com/DevNatan/inventory-framework/blob/main/shared/src/main/java/me/saiintbrisson/minecraft/AsyncPaginationDataState.java).
+```java
+setSourceAsync(...)
+        .onStart(context -> /* Loading page */)
+        .onSuccess((context, data) -> /* Page rendered with data.size() items */)
+        .onError((context, throwable) -> /* Failed to load page */)
+        .onFinish(context -> /* Page load finished */)
+```
+
+
+
+**Pagination data either static/dynamic can only be set once!**
 
 As for **dynamic** pagination, the data will be **obtained through the function you provide** to obtain the data of the
 page the
@@ -181,7 +193,7 @@ public final class WarpsView extends PaginatedView<Warp> {
 }
 ```
 
-## View vs Context source
+## Regular View vs Context source
 
 All contexts inherit data from their parents, and those parents inherit data from your root view (where they came from),
 when you define paging data for your view, the context will use that data.
@@ -224,12 +236,14 @@ public final class MyPaginatedView extends PaginatedView<T> {
 
     @Override
     protected void onRender(ViewContext context) {
-        if (someCondition)
+        if (playerDataAvailable)
             context.paginated().setSource(playerData);
     }
 
 }
 ```
+
+If player data is available it will player data, otherwise it will render global data.
 
 > You can omit the paging data defined in the constructor in case you are going to define it for context later in the
 > render function.
@@ -482,14 +496,14 @@ public final class MyPaginatedView extends PaginatedView<Integer> {
 The item factory for the layout is of type `Consumer<ViewItem>`
 
 ```java
-setLayout('P',item->viewItem.withItem(myPlatformItemStack));
+setLayout('P', item -> viewItem.withItem(...));
 ```
 
 You can define besides the display item, functions for that item so for example:
 Make the inventory close when someone clicks on that item.
 
 ```java
-setLayout('P',item->viewItem.withItem(myPlatformItemStack).onClick(ViewContext::close));
+setLayout('P', item -> viewItem.withItem(...).onClick(ViewContext::close));
 ```
 
 ## Navigation
@@ -506,12 +520,8 @@ public final class MyPaginatedView extends PaginatedView<Integer> {
     public MyPaginatedView() {
         super(3, "It's cool :)");
 
-        setNavigateBackItemFactory((context, item) ->
-                item.withSlot(navigateBackSlot).withItem(myPlatformItemStack)
-        );
-        setNavigateNextItemFactory((context, item) ->
-                item.withSlot(navigateNextSlot).withItem(myPlatformItemStack)
-        );
+        setPreviousPageItem(item -> item.withSlot(2).withItem(...));
+        setNextPageItem(item -> item.withSlot(4).withItem(...));
     }
 
 }
@@ -621,7 +631,7 @@ It can be used without any problems.
 
 ```java
 // somewhere you will open the inventory
-viewFrame.open(player,ImmutableMap.of(USER_CONTEXT_KEY,computedUser));
+viewFrame.open(player, ImmutableMap.of(USER_CONTEXT_KEY,computedUser));
 ```
 
 ```java
