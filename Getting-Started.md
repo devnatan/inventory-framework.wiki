@@ -65,6 +65,7 @@ public final class MyView extends View {
 ```
 
 ## Options
+
 The Inventory Framework aims to make your life easier when discussing interactions handling,
 so there are a number of options you can enable or disable that target specific views.
 For example, you can cancel the click on the entire view just by changing the `cancelOnClick` option.
@@ -102,7 +103,8 @@ public final class MyView extends View {
 }
 ```
 
-> Notice that you now have a `context` parameter of type `ViewContext`, which contains context information for the player currently accessing the inventory.
+> Notice that you now have a `context` parameter of type `ViewContext`, which contains context information for the
+> player currently accessing the inventory.
 
 ## Rendering Function
 
@@ -179,14 +181,15 @@ And clean it anytime you want too.
 context.clear("my-data");
 ```
 
-> **Context data is transitive!** Any handler that contains a context in that specific View will inherit data from other contexts.
+> **Context data is transitive!** Any handler that contains a context in that specific View will inherit data from other
+> contexts.
 
 ## Open and Close
 
 To open a inventory view you can use `ViewFrame.open`.
 
 ```java
-viewFrame.open(player, YourView.class);
+viewFrame.open(player,YourView.class);
 ```
 
 If you have a View instance in hand you can use the `open` without the View class.
@@ -201,24 +204,27 @@ or until removed.
 ```java
 view.open(player,new HashMap<String,Object>(){{
         put("key","value");
-}});
+        }});
 ```
 
 While in one context, there is a shortener method that takes the player itself as a parameter to the opening method,
 so you don't need to pass anything other than the target view you want to open.
+
 ```java
 viewContext.open(view);
-viewContext.open(view, data);
+        viewContext.open(view,data);
 ```
 
 If you want to reuse the data from the current context in other views, for example: a user that was defined only once
-to save resources, use the `transitiveData` parameter of the open function to transfer the data from your current context
+to save resources, use the `transitiveData` parameter of the open function to transfer the data from your current
+context
 to the next, which will open.
+
 ```java
-viewContext.open(view, true);
+viewContext.open(view,true);
 
 // You can still use custom data, which will be merged with the current data.
-viewContext.open(view, data, true);
+        viewContext.open(view,data,true);
 ```
 
 To close an inventory view you can use `View.close`, but pay close attention... This will close the
@@ -235,7 +241,9 @@ context.close();
 ```
 
 ## Registration
+
 After making our view, we need to initialize our facade class and register our views.
+
 ```java
 public final class MyPlugin extends JavaPlugin {
 
@@ -251,6 +259,7 @@ public final class MyPlugin extends JavaPlugin {
 ```
 
 You can use builder pattern as well
+
 ```java
 ViewFrame.of(this).with(new MyView()).register();
 ```
@@ -261,5 +270,213 @@ To open our view, we need to call the facade method.
 
 ```java
 // opens "MyView" to the player.
-viewFrame.open(MyView.class, player);
+viewFrame.open(MyView.class,player);
 ```
+
+## Available Slot Fill
+
+###### v2.5.4-beta
+
+It is possible to add items to the view without having to explicitly define a slot for it.
+
+```java
+availableSlot(...)
+```
+
+You can known where it will be positioned by retrieving it's slot.
+
+```java
+int slot=availableSlot(...).getSlot();
+```
+
+The signature of this function is exactly the same as `slot`, handle it the same way, but it has some internal
+differences that you need to know.
+
+#### Runtime position discovery
+
+As you may know the IF allows you to organize items in the inventory in several ways, that is, there are times when the
+IF only determines the position the item will remain in the view's inventory once the view is rendered.
+
+And this leads to some nuances of this function which are these:
+
+* Using `availableSlot` on context scope;
+* Working with layouts;
+* Can be used in paginated views?
+
+These questions are answered in the function's documentation in case you want to take a look, but let's get to them here
+anyway.
+
+#### How it works internally
+
+When `availableSlot` is used and the IF realizes that the item will only be able to be defined during rendering, it
+assigns this item a special slot called `AVAILABLE_SLOT`, and internally, when an item has this slot defined, it means
+that the correct slot will only be assigned to it during view resolution.
+
+#### Layouts
+
+For layouts, the available slot will be the first available position in the layout.
+
+```java
+setLayout(
+        "XXXXXXXXX",
+        "XOOOOOOOX",
+        "XXXXXXXXX"
+        );
+
+        availableSlot(...);
+```
+
+The first slot available in this layout is `10`, so the item will be placed on slot 10.
+
+#### Pagination
+
+When we are working with pagination, the rules for where the item will be positioned are the same if the pagination uses
+layouts.
+
+```java
+setSource(Arrays.asList("A","B"))
+
+        setLayout(
+        "XXXXXXXXX",
+        "XOOOOOOOX",
+        "XXXXXXXXX"
+        );
+
+        availableSlot(...);
+```
+
+The first slot available in this layout is `10`, so the item will be placed on slot 10, and, all pagination source will
+be rendered **after** this item, that is, all paginated items will be pushed to the next layout slots.
+
+But pay attention to one thing: pagination is unique and availableSlot is a special feature, so pagination will always
+take precedence over anything else, just in case you have a whole page full of items and there is no more space to fill
+that item whose slot has been set automatically, an exception will be thrown.
+
+## Context History
+
+###### v2.5.4
+
+Contexts are temporary states that last between opening your container and closing your container, normally invalidated
+when closed. As of v2.5.4 IF allows you to keep the state of a saved context so it can be resumed later.
+
+This is very useful if you want to keep data even after the player transitions from one context to another,
+in addition to saving resources as the data will not need to be retrieved again.
+
+To use the context history feature you need a combination of context `open` and `back` functions.
+
+#### Basic example
+
+```java
+class A extends View {
+
+    public A() {
+        slot(1, ...).onClick(click -> click.open(B.class));
+    }
+
+}
+
+```
+
+```java
+class B extends View {
+
+    public B() {
+        slot(1, ...).onClick(ViewContext::back);
+    }
+
+}
+```
+
+In this example the flow is:
+
+* "A" is open somethow to player;
+* Player clicks on item at slot 1 of A;
+* "B" opens to player;
+* Player clicks on item at slot 3 of "B";
+* "A" opens to player;
+
+#### Adaptating views with context history
+
+The context history feature has many applications like
+
+##### Having a generic back button on all views like
+
+```java
+slot(3,backItem).onClick(ViewContext::back);
+ ```
+
+#### More direct flows to the player
+
+Imagine that you have a view and within that view you need that the player has the possibility of returning and that
+view can be opened by another two different views. How would you make the return to the player normally? Context data?
+Maybe, but this would take some work as you would need to do this for all views that could reference that view.
+
+With context you just use `ViewContext#back` and the player will go back to the view it came from.
+
+#### No need to populate any data again because they will already be available
+
+In the example we have a view that does the following:
+* Defines an item at slot 4 that may or may not be displayed referenced as `ITEM_REF` depending on state of `SHOWING_KEY`.
+* Defines an item at slot 1 that when clicked changes the visibility state `SHOWING_KEY`.
+* Defines an item at slot 5 that when clicked will go to another screen.
+
+The functionality is very straightforward, when item 1 is clicked, the state will be changed, and through the reference 
+applied to item 4 with `ref` the slot will be updated using the current state.
+
+```java
+package me.awesomedev.flow1;
+
+import me.awesomedev.flow2.B;
+
+class A extends View {
+
+    private static final String SHOWING_KEY = "showing";
+    private static final String ITEM_REF = "ref";
+
+    public A() {
+        slot(1).onClick(click -> {
+            toggleShowingState(click);
+            click.ref(ITEM_REF).updateSlot();
+        });
+
+        slot(4).ref(ITEM_REF).onRender(render -> render.setItem(isShowingItem(render) ? null : item));
+        slot(5).onClick(click -> click.open(B.class));
+    }
+    
+    private boolean isShowingItem(ViewContext context) {
+        return context.get(SHOWING_KEY, () -> false);
+    }
+
+    private void toggleShowingState(ViewContext context) {
+        context.set(SHOWING_KEY, !context.get(SHOWING_KEY, () -> false));
+    }
+
+}
+```
+
+But what does this have to do with context history!?
+
+It's quite simple, notice that in slot 5 there is an item that will take you to another screen.
+
+```java
+package me.awesomedev.flow2;
+
+import me.awesomedev.flow1.A;
+
+public class B extends View {
+    
+    B() {
+        slot(1).onClick(click -> click.open(A.class));
+    }
+    
+}
+```
+
+And on this screen there is an item that will return to view A, however, when returning to view A the state will no 
+longer be the same as the player defined. For this problem to be solved we will use the context history to back.
+
+```java
+slot(1).onClick(ViewContext::back);
+```
+
+Now when the player clicks on the item and goes back to stream A, the state will remain as the player set it before.
