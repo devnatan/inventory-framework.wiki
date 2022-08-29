@@ -394,13 +394,13 @@ In this example the flow is:
 
 The context history feature has many applications like
 
-##### Having a generic back button on all views like
+**Having a generic back button on all views like**
 
 ```java
 slot(3,backItem).onClick(ViewContext::back);
  ```
 
-#### More direct flows to the player
+**More direct flows to the player**
 
 Imagine that you have a view and within that view you need that the player has the possibility of returning and that
 view can be opened by another two different views. How would you make the return to the player normally? Context data?
@@ -408,7 +408,7 @@ Maybe, but this would take some work as you would need to do this for all views 
 
 With context you just use `ViewContext#back` and the player will go back to the view it came from.
 
-#### No need to populate any data again because they will already be available
+**No need to populate any data again because they will already be available**
 
 In the example we have a view that does the following:
 * Defines an item at slot 4 that may or may not be displayed referenced as `ITEM_REF` depending on state of `SHOWING_KEY`.
@@ -475,3 +475,6 @@ slot(1).onClick(ViewContext::back);
 ```
 
 Now when the player clicks on the item and goes back to stream A, the state will remain as the player set it before.
+
+#### Implementation Details
+Technical details are available in the function documentation.
