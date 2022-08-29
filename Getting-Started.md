@@ -273,9 +273,7 @@ To open our view, we need to call the facade method.
 viewFrame.open(MyView.class,player);
 ```
 
-## Available Slot Fill
-
-###### v2.5.4-beta
+## Available Slot Fill (v2.5.4-beta)
 
 It is possible to add items to the view without having to explicitly define a slot for it.
 
@@ -352,9 +350,7 @@ But pay attention to one thing: pagination is unique and availableSlot is a spec
 take precedence over anything else, just in case you have a whole page full of items and there is no more space to fill
 that item whose slot has been set automatically, an exception will be thrown.
 
-## Context History
-
-###### v2.5.4
+## Context History (v2.5.4)
 
 Contexts are temporary states that last between opening your container and closing your container, normally invalidated
 when closed. As of v2.5.4 IF allows you to keep the state of a saved context so it can be resumed later.
