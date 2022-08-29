@@ -95,13 +95,13 @@ where the IF will get this data to be rendered from, you now have to specify you
 To define paginated data you must be inside a PaginatedView and use the PaginatedView's data source definition
 method.
 
-#### `setSource(List<? extends T>)`
+#### `setSource` static
 For synchronous *static* pagination. Useful for data that'll will never change. Calling `update()` will not update the source.
 ```java
 setSource(new ArrayList<>());
 ```
 
-#### `setSource(Function<PaginatedViewContext, List<? extends T>>)`
+#### `setSource` dynamic
 For synchronous *dynamic* pagination. Useful for dynamic data like cached server warps list that can be loaded in a blocking
 way, that is, render/update will be blocked until pagination source is available.
 ```java
@@ -113,7 +113,7 @@ Also player-aware data like cached player list of homes
 setSource(context -> homesManager.getHomes(context.getPlayer()))
 ```
 
-#### `setSourceAsync(Function<PaginatedViewContext, CompletableFuture<List<? extends T>>)`
+#### `setSourceAsync`
 For asynchronous *dynamic* pagination.
 Accepts a CompletableFuture and is useful for data
 * obtained from source that cannot/wasn't cached in memory;
