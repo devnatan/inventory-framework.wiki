@@ -30,17 +30,6 @@ and this is due to the fact that it **is possible to create a View in a contextu
 give you a way to determine what the title and number of lines of your view will have from a
 context.
 
-## What's a View Context?
-
-A viewing context that is also the representation of an inventory but only for a specific entity,
-the player, that is, any change in context will only apply to the entity that is present in that
-context.
-
-To better understand, the **View is a persistent inventory**, the **context is not persistent**, but
-has the same functionality as a View.
-
-## Filling our View
-
 To put items in your view, you can put them in the view constructor using the `slot` method. There
 are variations of this method you can use, such as:
 
@@ -83,7 +72,8 @@ For example, you can cancel the click on the entire view just by changing the `c
 
 All these options can be handled by the developer himself through the View handlers.
 
-## Interaction Handling
+## Handlers
+### Click
 
 Of course you want to run functions when an item is clicked, you can use the `onClick(ViewContext)`
 handler for that.
@@ -106,7 +96,7 @@ public final class MyView extends View {
 > Notice that you now have a `context` parameter of type `ViewContext`, which contains context information for the
 > player currently accessing the inventory.
 
-## Rendering Function
+### Render
 
 In the constructor, you don't have the player object that is viewing the inventory available if you
 want to use it (unless you use the item's rendering functions, which we'll explain later) so we need
@@ -149,30 +139,30 @@ public final class MyView extends View {
 }
 ```
 
-## Managing Data Between Contexts
+## State Management
 
 You also open to a specific player with specific data. This data will be available for as long as
 the player has an open inventory, or until it is cleared.
 
 ```java
-final Map<String, Object> data=new HashMap<>();
+final Map<String, Object> data = new HashMap<>();
         data.put("my-data","My value");
 
-//open to the player with specific data.
-        viewFrame.open(MyView.class,player,data);
+// open to the player with specific data.
+viewFrame.open(MyView.class,player,data);
 ```
 
 And then, we use it in our view:
 
 ```java
 // get the data from the context which was passed to the open method.
-final String data=context.get("my-data");
+final String data = context.get("my-data");
 ```
 
 You can also set a data value during the life of the view.
 
 ```java
-context.set("my-data",value);
+context.set("my-data", value);
 ```
 
 And clean it anytime you want too.
@@ -184,7 +174,16 @@ context.clear("my-data");
 > **Context data is transitive!** Any handler that contains a context in that specific View will inherit data from other
 > contexts.
 
-## Open and Close
+## What's a View Context?
+
+A viewing context that is also the representation of an inventory but only for a specific entity,
+the player, that is, any change in context will only apply to the entity that is present in that
+context.
+
+To better understand, the **View is a persistent inventory**, the **context is not persistent**, but
+has the same functionality as a View.
+
+## Opening and closing view to player
 
 To open a inventory view you can use `ViewFrame.open`.
 
@@ -224,10 +223,10 @@ to the next, which will open.
 viewContext.open(view,true);
 
 // You can still use custom data, which will be merged with the current data.
-        viewContext.open(view,data,true);
+viewContext.open(view, data, true);
 ```
 
-To close an inventory view you can use `View.close`, but pay close attention... This will close the
+To close an inventory view you can use `View#close`, but pay close attention... This will close the
 inventory for all players who have been viewing that inventory.
 
 ```java
@@ -240,7 +239,7 @@ You can only close the inventory given to a player if you have his context in ha
 context.close();
 ```
 
-## Registration
+## Registering our views
 
 After making our view, we need to initialize our facade class and register our views.
 
