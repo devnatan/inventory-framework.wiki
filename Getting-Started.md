@@ -41,28 +41,28 @@ class CoolView extends View {
 To put items in your view, you can put them in the view constructor using the `slot` method. There
 are variations of this method you can use, such as:
 
-* ***slot(n)** at a specified position.
+* ***slot(n)*** at a specified position.
 * ***slot(row, column)*** at `row` and the `column` position.
 * ***firstSlot()*** in the first slot.
 * ***lastSlot()*** in the last slot.
 * ***availableSlot()*** in the next available slot (like Inventory's addItem)
 
+<img src="https://user-images.githubusercontent.com/24600258/189505445-928e4cb0-6200-4fab-9cab-8df6d9ca29c9.png" alt="Preview" align="right">
+
 ```java
-public final class MyView extends View {
+class CoolView extends View {
 
-    public MyView() {
-        super(3, "Scooter Turtle");
-
-        slot(1, ItemStack);
-        slot(3, 5, ItemStack);
-        firstSlot(ItemStack);
-        lastSlot(ItemStack);
+    public CoolView() {
+        super("Scooter Turtle");
+        slot(3, 5, new ItemStack(Material.DIAMOND));
     }
 
 }
 ```
 
-## Options
+> Slot assignment methods return the position where the item was placed.
+
+## Built-In Options
 
 The Inventory Framework aims to make your life easier when discussing interactions handling,
 so there are a number of options you can enable or disable that target specific views.
