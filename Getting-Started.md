@@ -1,22 +1,33 @@
-To start using IF you need to first understand what a View is.
+A "VirtualView" is the representation of an inventory with a number of lines that *can* contain items. There are several types of VirtualView such as regular views and context views.
 
-A View is the representation of an inventory with a number of lines that contain items. There are
-several types of View such as paginated views.
+To get started, lets create a simple Regular View. Just create a class and extend the *View* class.
 
-First, to create a View create a class and extend the View class, override the View's constructor
-and fill in the following parameters:
-
-* **rows**: The number of lines your inventory will have.
-* **title**: The inventory title.
-
-In your class's constructor you don't have access to any objects so you can only define a static
-title and line.
-**Let's create an inventory with 3 lines and a cool title.**
+<h6 align="center">Code / Preview</h6>
+<img src="https://user-images.githubusercontent.com/24600258/189505090-df0c0379-3804-4999-a4f7-4603100826e8.png" alt="Preview" align="right">
 
 ```java
 import me.saiintbrisson.minecraft.View;
 
-public final class CoolView extends View {
+class CoolView extends View {
+}
+```
+
+> The default behavior of the view is to use the default type of the platform the server is running on. In this case the default is a chest with 6 lines.
+
+---
+
+2. You can override the constructor to add some initial options to this the view like
+   * **rows**: The number of lines your view will have.
+   * **title**: The title of your view.
+   * **type**: The type of the view, like Hopper, Chest, something like this (default is chest).
+
+**Let's create an chest view with 3 lines and a cool title.**
+
+<h6 align="center">Code / Preview</h6>
+<img src="https://user-images.githubusercontent.com/24600258/189505040-90eeaf8c-c1df-4c7d-b80b-983ba1f121b0.png" alt="Preview" align="right">
+
+```java
+class CoolView extends View {
 
     public CoolView() {
         super(3, "Scooter Turtle");
@@ -24,6 +35,7 @@ public final class CoolView extends View {
 
 }
 ```
+
 
 You may have noticed that it is possible to extend the View class without defining any constructors,
 and this is due to the fact that it **is possible to create a View in a contextual way** that will
