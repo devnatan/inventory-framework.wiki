@@ -3,7 +3,6 @@ A "VirtualView" is the representation of an inventory with a number of lines tha
 To get started, lets create a simple Regular View. Just create a class and extend the *View* class.
 The default behavior of the view is to use the default type of the platform the server is running on.
 
-<h6 align="center">Code / Preview</h6>
 <img src="https://user-images.githubusercontent.com/24600258/189505090-df0c0379-3804-4999-a4f7-4603100826e8.png" alt="Preview" align="right">
 
 ```java
@@ -23,7 +22,6 @@ You can override the constructor to add some options to this your view like:
 * **title**: The title of your view.
 * **type**: The type of the view, like Hopper, Chest, something like this (default is chest).
 
-<h6 align="center">Code / Preview</h6>
 <img src="https://user-images.githubusercontent.com/24600258/189505040-90eeaf8c-c1df-4c7d-b80b-983ba1f121b0.png" alt="Preview" align="right">
 
 ```java
