@@ -1,6 +1,6 @@
 A "VirtualView" is the representation of an inventory with a number of lines that *can* contain items. There are several types of VirtualView such as regular views and context views.
 
-## Default Behavior
+## First steps
 To get started, lets create a simple Regular View. Just create a class and extend the *View* class.
 
 <h6 align="center">Code / Preview</h6>
@@ -17,18 +17,20 @@ The default behavior of the view is to use the default type of the platform the 
 
 IF supports multiple platforms and multiple versions so the default behavior may differ.
 
-## Constructor options
-2. You can override the constructor to add some initial options to this the view like
-   * **rows**: The number of lines your view will have.
-   * **title**: The title of your view.
-   * **type**: The type of the view, like Hopper, Chest, something like this (default is chest).
+## Constructor override options
+You can override the constructor to add some options to this your view like:
+* **size**: The size of your view that can be in rows or the full size, `54` or `6` both works.
+* **title**: The title of your view.
+* **type**: The type of the view, like Hopper, Chest, something like this (default is chest).
 
-**Let's create an chest view with 3 lines and a cool title.**
+Let's create an chest view with 3 lines and a cool title.
 
 <h6 align="center">Code / Preview</h6>
 <img src="https://user-images.githubusercontent.com/24600258/189505040-90eeaf8c-c1df-4c7d-b80b-983ba1f121b0.png" alt="Preview" align="right">
 
 ```java
+import me.saiintbrisson.minecraft.View;
+
 class CoolView extends View {
 
     public CoolView() {
@@ -37,7 +39,6 @@ class CoolView extends View {
 
 }
 ```
-
 
 You may have noticed that it is possible to extend the View class without defining any constructors,
 and this is due to the fact that it **is possible to create a View in a contextual way** that will
