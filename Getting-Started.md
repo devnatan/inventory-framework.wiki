@@ -1,5 +1,6 @@
 A "VirtualView" is the representation of an inventory with a number of lines that *can* contain items. There are several types of VirtualView such as regular views and context views.
 
+## Default Behavior
 To get started, lets create a simple Regular View. Just create a class and extend the *View* class.
 
 <h6 align="center">Code / Preview</h6>
@@ -12,10 +13,11 @@ class CoolView extends View {
 }
 ```
 
-> The default behavior of the view is to use the default type of the platform the server is running on. In this case the default is a chest with 6 lines.
+The default behavior of the view is to use the default type of the platform the server is running on. In this case the default is a chest with 6 lines.
 
----
+IF supports multiple platforms and multiple versions so the default behavior may differ.
 
+## Constructor options
 2. You can override the constructor to add some initial options to this the view like
    * **rows**: The number of lines your view will have.
    * **title**: The title of your view.
