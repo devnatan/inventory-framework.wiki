@@ -1,7 +1,7 @@
-A "VirtualView" is the representation of an inventory with a number of lines that *can* contain items. There are several types of VirtualView such as regular views and context views.
+A "VirtualView" is the representation of an inventory with a number of lines that *can* contain items. There are several types of VirtualView such as regular views and context views. 
 
-## First steps
 To get started, lets create a simple Regular View. Just create a class and extend the *View* class.
+The default behavior of the view is to use the default type of the platform the server is running on.
 
 <h6 align="center">Code / Preview</h6>
 <img src="https://user-images.githubusercontent.com/24600258/189505090-df0c0379-3804-4999-a4f7-4603100826e8.png" alt="Preview" align="right">
@@ -13,7 +13,7 @@ class CoolView extends View {
 }
 ```
 
-The default behavior of the view is to use the default type of the platform the server is running on. In this case the default is a chest with 6 lines.
+In this case the default behavior is a chest with 6 lines.
 
 IF supports multiple platforms and multiple versions so the default behavior may differ.
 
@@ -22,8 +22,6 @@ You can override the constructor to add some options to this your view like:
 * **size**: The size of your view that can be in rows or the full size, `54` or `6` both works.
 * **title**: The title of your view.
 * **type**: The type of the view, like Hopper, Chest, something like this (default is chest).
-
-Let's create an chest view with 3 lines and a cool title.
 
 <h6 align="center">Code / Preview</h6>
 <img src="https://user-images.githubusercontent.com/24600258/189505040-90eeaf8c-c1df-4c7d-b80b-983ba1f121b0.png" alt="Preview" align="right">
@@ -40,18 +38,16 @@ class CoolView extends View {
 }
 ```
 
-You may have noticed that it is possible to extend the View class without defining any constructors,
-and this is due to the fact that it **is possible to create a View in a contextual way** that will
-give you a way to determine what the title and number of lines of your view will have from a
-context.
+## Putting items
 
 To put items in your view, you can put them in the view constructor using the `slot` method. There
 are variations of this method you can use, such as:
 
-* `slot(number)` at a specified position
-* `slot(row, column)` in the `row` and the `column` of the inventory.
-* `firstSlot()` in the first inventory slot.
-* `lastSlot()` in the last inventory slot.
+* ***slot(n)** at a specified position.
+* ***slot(row, column)*** at `row` and the `column` position.
+* ***firstSlot()*** in the first slot.
+* ***lastSlot()*** in the last slot.
+* ***availableSlot()*** in the next available slot (like Inventory's addItem)
 
 ```java
 public final class MyView extends View {
