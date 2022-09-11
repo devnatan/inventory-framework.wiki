@@ -45,7 +45,7 @@ are variations of this method you can use, such as:
 * ***slot(row, column)*** at `row` and the `column` position.
 * ***firstSlot()*** in the first slot.
 * ***lastSlot()*** in the last slot.
-* ***availableSlot()*** in the next available slot (like Inventory's addItem)
+* [***availableSlot()***](https://github.com/DevNatan/inventory-framework/wiki/Learning-the-Basics#available-slot-fill-v254-beta) in the next available slot (like Inventory's addItem)
 
 <img src="https://user-images.githubusercontent.com/24600258/189505445-928e4cb0-6200-4fab-9cab-8df6d9ca29c9.png" alt="Preview" align="right">
 
@@ -420,7 +420,8 @@ But pay attention to one thing: pagination is unique and availableSlot is a spec
 take precedence over anything else, just in case you have a whole page full of items and there is no more space to fill
 that item whose slot has been set automatically, an exception will be thrown.
 
-## Context History (v2.5.4)
+## Context History
+###### v2.5.4-rc.1+
 
 Contexts are temporary states that last between opening your container and closing your container, normally invalidated
 when closed. As of v2.5.4 IF allows you to keep the state of a saved context so it can be resumed later.
