@@ -87,7 +87,11 @@ All these options can be handled by the developer himself through the View handl
 Detect when a player has clicked on an item in your view, in the view itself, outside of it or even in the player's own inventory.
 
 ### For a specific item
-<a href="https://i.imgur.com/jJ0Wn0m.gif" rel="noopener" target="_blank">Click to see IN-GAME preview</a>
+
+<details>
+    <summary>Click to see IN-GAME preview</summary>
+    <img src="https://i.imgur.com/jJ0Wn0m.gif" alt="Preview">
+</details>
 
 ```java
 import me.saiintbrisson.minecraft.View;
@@ -100,6 +104,64 @@ class CoolView extends View {
 
         slot(2, 5, new ItemStack(Material.DIAMOND))
             .onClick(click -> click.getPlayer().sendMessage("Clicked on diamond"));
+    }
+
+}
+```
+
+### On any item
+
+<details>
+    <summary>Click to see IN-GAME preview</summary>
+    <img src="https://i.imgur.com/H6ELOt0.gif" alt="Preview">
+</details>
+
+```java
+import me.saiintbrisson.minecraft.View;
+
+class CoolView extends View {
+
+    public CoolView() {
+        super(3, "Scooter Turtle");
+        setCancelOnClick(true);
+
+        slot(2, 4, new ItemStack(Material.DIAMOND));
+        slot(2, 6, new ItemStack(Material.PAPER));
+    }
+
+    @Override
+    protected void onClick(ViewSlotClickContext click) {
+        click.getPlayer().sendMessage(String.format("Clicked at %d", click.getSlot()));
+    }
+
+}
+```
+
+### In the player inventory
+
+<details>
+    <summary>Click to see IN-GAME preview</summary>
+    <img src="https://i.imgur.com/N44YMYv.gif" alt="Preview">
+</details>
+
+```java
+import me.saiintbrisson.minecraft.View;
+
+class CoolView extends View {
+
+    public CoolView() {
+        super(3, "Scooter Turtle");
+        setCancelOnClick(true);
+
+        slot(2, 5, new ItemStack(Material.DIAMOND));
+    }
+
+    @Override
+    protected void onClick(ViewSlotClickContext click) {
+        click.getPlayer().sendMessage(String.format(
+            "Clicked on %s", 
+            click.isOnEntityContainer() ? "player inventory" : "view"
+        ));
     }
 
 }
