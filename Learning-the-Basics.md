@@ -457,7 +457,7 @@ protected void onOpen(OpenViewContext open) {
 }
 ```
 
-## What's a View Context?
+# What's a View Context?
 
 A viewing context that is also the representation of an inventory but only for a specific entity,
 the player, that is, any change in context will only apply to the entity that is present in that
@@ -466,7 +466,7 @@ context.
 To better understand, the **View is a persistent inventory**, the **context is not persistent**, but
 has the same functionality as a View.
 
-## Opening and closing view to player
+# Opening and closing view to player
 
 To open a inventory view you can use `ViewFrame.open`.
 
@@ -522,7 +522,7 @@ You can only close the inventory given to a player if you have his context in ha
 context.close();
 ```
 
-## Registering our views
+# Registering our views
 
 After making our view, we need to initialize our facade class and register our views.
 
@@ -555,7 +555,7 @@ To open our view, we need to call the facade method.
 viewFrame.open(MyView.class,player);
 ```
 
-## Available Slot Fill (v2.5.4-beta)
+# Available Slot Fill
 
 It is possible to add items to the view without having to explicitly define a slot for it.
 
