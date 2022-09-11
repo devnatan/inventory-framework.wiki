@@ -16,7 +16,7 @@ In this case the default behavior is a chest with 6 lines.
 
 IF supports multiple platforms and multiple versions so the default behavior may differ.
 
-## Constructor override options
+# Constructor override options
 You can override the constructor to add some options to this your view like:
 * **size**: The size of your view that can be in rows or the full size, `54` or `6` both works.
 * **title**: The title of your view.
