@@ -1,4 +1,4 @@
-## InitializationException
+# InitializationException
 This exception is thrown because it is not allowed to call functions that change the nature of the view after its 
 initialization, and it signals that the called function should not be in a handler but in the view's constructor.
 
@@ -36,7 +36,7 @@ class MyView extends View {
 }
 ```
 
-## InventoryModificationException
+# InventoryModificationException
 Thrown when a method explicitly needs to specify that it will directly modify the view's
 container when executed, that method is overridden by implementations whose direct modification
 of the container is not allowed, throwing an exception.
