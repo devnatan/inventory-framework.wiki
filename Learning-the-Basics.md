@@ -167,7 +167,7 @@ class CoolView extends View {
 }
 ```
 
-### Render
+# Rendering Function
 
 In the constructor, you don't have the player object that is viewing the inventory available if you
 want to use it (unless you use the item's rendering functions, which we'll explain later) so we need
