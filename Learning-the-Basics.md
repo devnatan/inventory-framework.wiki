@@ -421,7 +421,6 @@ take precedence over anything else, just in case you have a whole page full of i
 that item whose slot has been set automatically, an exception will be thrown.
 
 ## Context History
-###### v2.5.4-rc.1+
 
 Contexts are temporary states that last between opening your container and closing your container, normally invalidated
 when closed. As of v2.5.4 IF allows you to keep the state of a saved context so it can be resumed later.
