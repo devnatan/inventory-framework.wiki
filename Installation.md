@@ -9,7 +9,7 @@ repositories {
 }
 ```
 
-## Bundle
+# Bundle
 
 The IF BOM includes all modules available on all platforms and all feature modules in the project except those that are
 executable.
@@ -29,7 +29,7 @@ dependencies {
 </dependency>
 ```
 
-## Shared
+# Shared
 
 Contains code shared between all modules.
 
@@ -48,7 +48,7 @@ dependencies {
 </dependency>
 ```
 
-## Kotlin DSL
+# Kotlin DSL
 
 [Kotlin](https://github.com/JetBrains/Kotlin) module provides useful extensions for working with IF views in Kotlin.
 This module uses version 1.7.0 of the Kotlin SDK.
@@ -60,6 +60,8 @@ dependencies {
 ```
 
 > The Kotlin module only depends on `kotlin-stdlib` and it is not transitive, i.e. the module will not provide the Kotlin SDK and you will need to have the SDK in the classpath of your project that uses the IF.
+
+# Platforms
 
 ## Bukkit/Spigot
 
@@ -80,7 +82,11 @@ dependencies {
 </dependency>
 ```
 
-### Preventing Library Conflicts
+## Sponge
+
+Not yet supported :(
+
+# Preventing Library Conflicts
 
 There is a good chance that the inventory-framework library will be used in different plugins within
 your server, these plugins share the same classpath, if a plugin is using a different version of the
@@ -94,7 +100,3 @@ that plugin.
    ```
 3. **Note:** When you have the IF in your plugins you shouldn't compile them together with your projects, but put them as a `compileOnly` and `runtimeOnly` dependency in Gradle and scoped `provided` in Maven.
 4. Put the downloaded platform plugin in your `plugins` directory.
-
-## Sponge
-
-Not yet supported :(
