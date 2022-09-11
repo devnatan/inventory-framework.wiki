@@ -642,7 +642,7 @@ in addition to saving resources as the data will not need to be retrieved again.
 
 To use the context history feature you need a combination of context `open` and `back` functions.
 
-#### Basic example
+## Usage
 
 ```java
 class A extends View {
@@ -759,5 +759,5 @@ slot(1).onClick(ViewContext::back);
 
 Now when the player clicks on the item and goes back to stream A, the state will remain as the player set it before.
 
-#### Implementation Details
+## Implementation Details
 Technical details are available in the function documentation.
