@@ -11,11 +11,11 @@ resolution and detection of known platform issues that are resolved internally, 
 * [Releases](https://github.com/DevNatan/inventory-framework/releases)
 * [Examples](https://github.com/DevNatan/inventory-framework/tree/main/examples)
 
-## Help & Community
+# Help & Community
 * [Issue Track](https://github.com/DevNatan/inventory-framework)
 * [Discord](https://discord.gg/pAz7HTSwEp)
 
-## Versions Compatibility
+# Versions Compatibility
 This project initially developed only for version MC 1.8.8, but over time support for newer
 versions has been added.
 
@@ -31,11 +31,11 @@ Here is the compatibility table, see if your version is compatible before trying
 | 1.9        | v2.4.0             | ✅ Supported  |
 | 1.10–1.19  | v2.5.0             | ✅ Supported  |
 
-## Third-Party
+# Third-Party
 IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible,
 see the list of [third-party libraries](https://github.com/DevNatan/inventory-framework/blob/main/THIRDPARTY.md) and their licenses used in the project.
 
-## Local Development
+# Local Development
 You will need to have **Java Development Kit (JDK) v1.8**
 and/or **Kotlin SDK** if you are going to develop in the Kotlin module.
 
