@@ -13,7 +13,7 @@ class MyView extends View {
     
     @Override
     public void onRender(ViewContext renderContext) {
-        setLayout(...); // ❌ DONT!! Throws InitializationException
+        setLayout(...); // ❌ DONT!! Set layout on first render, in root scope - Throws InitializationException
     }
     
 }
@@ -30,7 +30,7 @@ class MyView extends View {
     
     @Override
     public void onRender(ViewContext renderContext) {
-        renderContext.setLayout(...); // ✅ DO!! Set layout on context scope
+        renderContext.setLayout(...); // ✅ DO!! Set layout on first render, in context scope
     }
     
 }
