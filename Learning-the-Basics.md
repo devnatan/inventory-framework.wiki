@@ -218,7 +218,6 @@ View state is defined per context, each context has its own state and this state
 
 For this we have following functions:
 * `get(key)` Gets a state value.
-* `get(key, { defaultValue })` Gets the value of a stateor returns the default parameter if that property has not been set.
 * `set(key, value)` Sets a state value.
 
 ```java
@@ -228,11 +227,36 @@ context.set(MICHAEL_KEY , "jackson");
 context.get(MICHAEL_KEY); // "jackson"
 ```
 
+Also we have `get(key, { defaultValue })` that gets the value of a stateor returns the default parameter if that property has not been set.
+```java
+private static final String MICHAEL_KEY = "michael";
+
+context.get(MICHAEL_KEY, () -> "none"); // "none"
+
+...
+context.set(MICHAEL_KEY, "beat it")
+context.get(MICHAEL_KEY, () -> "none"); // "beat it"
+```
+
+Is possible remove state as well
+```java
+private static final String MICHAEL_KEY = "michael";
+
+context.get(MICHAEL_KEY); // null
+context.set(MICHAEL_KEY, "dirty diana")
+context.get(MICHAEL_KEY); // "dirty diana"
+
+...
+context.remove(MICHAEL_KEY);
+context.get(MICHAEL_KEY); // null
+```
+
+## Basic usage
 In the example below we use state to determine which message will be displayed to the player depending on which item he clicks.
 
 * Clicks on the diamond, the message will be set to "diamond".
 * Clicks on the gold bar, the message will be set to "gold ingot".
-* Not clicked on any, the message will be "none".
+* Don't clicked on any, the message will be "none".
 
 <details>
     <summary>Click to see IN-GAME preview</summary>
@@ -262,6 +286,174 @@ class CoolView extends View {
         click.getPlayer().sendMessage("Clicked on " + message);
     }
 
+}
+```
+
+## Transivity
+The context state is transitive, that is, all other context types generated from it will inherit this state, this allows us to access any state in any handler. We can set a state on the first render and get it later.
+
+<details>
+    <summary>Click to see IN-GAME preview</summary>
+    <img src="https://i.imgur.com/zWstqHs.gif" alt="Preview">
+</details>
+
+```java
+import java.util.UUID;
+
+import me.saiintbrisson.minecraft.View;
+
+class CoolView extends View {
+
+    private static final String PLAYER_KEY = "player";
+
+    public CoolView() {
+        super(3, "Scooter Turtle");
+    }
+
+    @Override
+    protected void onRender(@NotNull ViewContext render) {
+        render.set(PLAYER_KEY, render.getPlayer().getUniqueId());
+    }
+
+    @Override
+    protected void onClick(ViewSlotClickContext click) {
+        click.getPlayer().sendMessage(String.format(
+            "Hello, %s!",
+            click.<UUID>get(PLAYER_KEY).toString()
+        ));
+    }
+
+}
+```
+
+## Pre-populated state
+As we saw earlier, it is possible to cancel the opening of a view through the `onOpen` event.
+
+But this event is kind of useless if we only have information about it's context, so it's possible to prepopulate the state of a context before it's opened, in the view's opening function, this data passed as a parameter will be available throughout the context's lifecycle until the moment it is removed.
+
+In the example below, the view will only be opened to the player if a previously defined condition is satisfied.
+
+```java
+import me.saiintbrisson.minecraft.View;
+
+class ConditionalView extends View {
+
+    public static final String CONDITION_KEY = "can-see";
+
+    public ConditionalView() {
+        super(3, "IF is awesome");
+    }
+   
+    @Override
+    protected void onOpen(ViewContext open) {
+        // fallbacks to "false" if not set
+        boolean satisfied = open.get(CONDITION_KEY, () -> false);
+        if (satisifed)
+            return;
+
+        open.setCancelled(true);
+        open.getPlayer().sendMessage("Sorry, but you cannot open this view.");
+    }
+}
+```
+
+Somewhere in code far away
+```java
+boolean canSee = true;
+
+Map<String, Object> data = new HashMap<>();
+data.set(ConditionalView.CONDITION_KEY, canSee);
+
+viewFrame.open(ConditionalView.class, player, data);
+```
+
+## Real World example
+In production code, understanding how the state of a view should be composed is extremely important, since the **View is only a presentation layer**, it was **not made for data manipulation**.
+
+Imagine that we need to display a player's profile data in a view, for this, we will need to have the player's profile available in the view that we will get from our Profile service.
+
+```java
+import me.saiintbrisson.minecraft.View;
+
+class UserProfileView extends View {
+ 
+    // we'll store the user profile on state
+    private static final String PROFILE_KEY = "profile";
+
+    public UserProfileView(ProfileService profileService) {
+        super(3, "User Profile");
+    }
+
+}
+```
+
+Now we'll get the player's profile before the view is rendered for him.
+```java
+@Override
+protected void onOpen(OpenViewContext open) {
+    UUID playerId = open.getPlayer().getUniqueId();
+    Profile profile = profileService.getProfile(playerId);
+
+    open.set(PROFILE_KEY, profile);
+}
+```
+
+That way we will have the player profile already available in our state. 
+But, we can prevent the view from being opened if there is an error while getting the player's profile from our service.
+
+```java
+private void onProfileFetchError(ViewContext context, Exception error) {
+    context.getPlayer().sendMessage("An error ocurred while fetching your profile: " + error);
+
+    // will prevent view from being opened to the player
+    context.setCancelled(true);
+}
+
+@Override
+protected void onOpen(OpenViewContext open) {
+    open.setErrorHandler(this::onProfileFetchError);
+
+    UUID playerId = open.getPlayer().getUniqueId();
+    Profile profile = profileService.getProfile(playerId);
+
+    open.set(PROFILE_KEY, profile);
+}
+```
+
+Now that we have the profile data, we ensure that the view is not opened if something goes wrong while getting the player's profile, we can go to the presentation.
+
+Create an extension to help reduce code, this will give you the current player profile.
+
+```java
+private Profile getProfile(ViewContext context) {
+    return context.get(PROFILE_KEY);
+}
+```
+
+Now we have the profile available to define our items
+```java
+@Override
+protected void onRender(ViewContext render) {
+    Profile profile = getProfile(render);
+
+    // ...
+}
+```
+
+One thing you might have noticed is the title of the view. Usually in these types of views that show information about a specific subject, the title of the inventory is adapted for the player who is viewing to know which profile he is accessing.
+
+It is possible to change the title of the inventory that will be displayed even before it is rendered to the player in the pre-open handler itself.
+
+The code below will make the title of the view open to the player contain the name of the owner profile displayed.
+
+```java
+@Override
+protected void onOpen(OpenViewContext open) {
+    // ... previously loaded profile data ...
+    open.setContainerTitle(String.format(
+        "Profile of %s", 
+        profile.getOwnerName()
+    ))
 }
 ```
 
