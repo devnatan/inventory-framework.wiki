@@ -36,7 +36,7 @@ class CoolView extends View {
 }
 ```
 
-## Putting items
+# Putting items
 
 To put items in your view, you can put them in the view constructor using the `slot` method. There
 are variations of this method you can use, such as:
@@ -64,7 +64,7 @@ class CoolView extends View {
 
 > Slot assignment methods return the position where the item was placed.
 
-## Built-In Options
+# Built-In Options
 
 The Inventory Framework aims to make your life easier when discussing interactions handling,
 so there are a number of options you can enable or disable that target specific views.
@@ -83,7 +83,7 @@ For example, you can cancel the click on the entire view just by changing the `c
 
 All these options can be handled by the developer himself through the View handlers.
 
-## Controlling player click actions
+# Handling player click
 Detect when a player has clicked on an item in your view, in the view itself, outside of it or even in the player's own inventory.
 
 ### For a specific item
