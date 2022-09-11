@@ -632,7 +632,7 @@ But pay attention to one thing: pagination is unique and availableSlot is a spec
 take precedence over anything else, just in case you have a whole page full of items and there is no more space to fill
 that item whose slot has been set automatically, an exception will be thrown.
 
-## Context History
+# Context History
 
 Contexts are temporary states that last between opening your container and closing your container, normally invalidated
 when closed. As of v2.5.4 IF allows you to keep the state of a saved context so it can be resumed later.
@@ -673,7 +673,7 @@ In this example the flow is:
 * Player clicks on item at slot 3 of "B";
 * "A" opens to player;
 
-#### Adaptating views with context history
+## Adaptating views with context history
 
 The context history feature has many applications like
 
