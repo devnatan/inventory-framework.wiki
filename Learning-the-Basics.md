@@ -87,7 +87,7 @@ All these options can be handled by the developer himself through the View handl
 Detect when a player has clicked on an item in your view, in the view itself, outside of it or even in the player's own inventory.
 
 ### For a specific item
-<img src="https://i.imgur.com/jJ0Wn0m.gif" alt="Preview" align="right" width="30%">
+<a href="https://i.imgur.com/jJ0Wn0m.gif" rel="noopener" target="_blank">Click to see IN-GAME preview</a>
 
 ```java
 import me.saiintbrisson.minecraft.View;
