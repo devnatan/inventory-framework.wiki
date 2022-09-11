@@ -8,6 +8,7 @@ resolution and detection of known platform issues that are resolved internally, 
 
 ## Resources
 * [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
+* [Learning the Basics](https://github.com/DevNatan/inventory-framework/wiki/Learning-the-Basics)
 * [Releases](https://github.com/DevNatan/inventory-framework/releases)
 * [Examples](https://github.com/DevNatan/inventory-framework/tree/main/examples)
 
