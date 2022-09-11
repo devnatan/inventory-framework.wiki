@@ -210,40 +210,60 @@ public final class MyView extends View {
 }
 ```
 
-## State Management
+# State Management
 
-You also open to a specific player with specific data. This data will be available for as long as
-the player has an open inventory, or until it is cleared.
+View state handling is used to store data that can only be accessed within the view, this is necessary for you to define how items will be presented to the player.
 
-```java
-final Map<String, Object> data = new HashMap<>();
-        data.put("my-data","My value");
+View state is defined per context, each context has its own state and this state is shared between child contexts (e.g. slot contexts).
 
-// open to the player with specific data.
-viewFrame.open(MyView.class,player,data);
-```
-
-And then, we use it in our view:
+For this we have following functions:
+* `get(key)` Gets a state value.
+* `get(key, { defaultValue })` Gets the value of a stateor returns the default parameter if that property has not been set.
+* `set(key, value)` Sets a state value.
 
 ```java
-// get the data from the context which was passed to the open method.
-final String data = context.get("my-data");
+private static final String MICHAEL_KEY = "michael";
+
+context.set(MICHAEL_KEY , "jackson");
+context.get(MICHAEL_KEY); // "jackson"
 ```
 
-You can also set a data value during the life of the view.
+In the example below we use state to determine which message will be displayed to the player depending on which item he clicks.
+
+* Clicks on the diamond, the message will be set to "diamond".
+* Clicks on the gold bar, the message will be set to "gold ingot".
+* Not clicked on any, the message will be "none".
+
+<details>
+    <summary>Click to see IN-GAME preview</summary>
+    <img src="https://i.imgur.com/vWiEkO9.gif" alt="Preview">
+</details>
 
 ```java
-context.set("my-data", value);
+import me.saiintbrisson.minecraft.View;
+
+class CoolView extends View {
+
+    // our message property key
+    private static final String MESSAGE_KEY = "message";
+
+    public CoolView() {
+        super(3, "Scooter Turtle");
+        setCancelOnClick(true);
+
+        availableSlot(Material.DIAMOND).onClick(click -> click.set(MESSAGE_KEY, "diamond"));
+        availableSlot(Material.GOLD_INGOT).onClick(click -> click.set(MESSAGE_KEY, "gold ingot"));
+    }
+
+    @Override
+    protected void onClick(ViewSlotClickContext click) {
+        final String message = click.get(MESSAGE_KEY, () -> "none");
+        
+        click.getPlayer().sendMessage("Clicked on " + message);
+    }
+
+}
 ```
-
-And clean it anytime you want too.
-
-```java
-context.clear("my-data");
-```
-
-> **Context data is transitive!** Any handler that contains a context in that specific View will inherit data from other
-> contexts.
 
 ## What's a View Context?
 
