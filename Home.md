@@ -6,7 +6,7 @@ with varied interaction treatments that would be almost impossible to create man
 We provide to you with extra inventory manipulation functionality, common code for creating inventories of different types, 
 resolution and detection of known platform issues that are resolved internally, high-level secure and robust API.
 
-## Resources
+# Resources
 * [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
 * [Releases](https://github.com/DevNatan/inventory-framework/releases)
 * [Examples](https://github.com/DevNatan/inventory-framework/tree/main/examples)
