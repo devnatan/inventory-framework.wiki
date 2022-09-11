@@ -50,6 +50,8 @@ are variations of this method you can use, such as:
 <img src="https://user-images.githubusercontent.com/24600258/189505445-928e4cb0-6200-4fab-9cab-8df6d9ca29c9.png" alt="Preview" align="right">
 
 ```java
+import me.saiintbrisson.minecraft.View;
+
 class CoolView extends View {
 
     public CoolView() {
@@ -81,29 +83,27 @@ For example, you can cancel the click on the entire view just by changing the `c
 
 All these options can be handled by the developer himself through the View handlers.
 
-## Handlers
-### Click
+## Controlling player click actions
+Detect when a player has clicked on an item in your view, in the view itself, outside of it or even in the player's own inventory.
 
-Of course you want to run functions when an item is clicked, you can use the `onClick(ViewContext)`
-handler for that.
-
-The example below will display a message when the player clicks on the diamond.
+### For a specific item
+<img src="https://i.imgur.com/jJ0Wn0m.gif" alt="Preview" align="right" width="30%">
 
 ```java
-public final class MyView extends View {
+import me.saiintbrisson.minecraft.View;
 
-    public MyView() {
+class CoolView extends View {
+
+    public CoolView() {
         super(3, "Scooter Turtle");
+        setCancelOnClick(true);
 
-        slot(1, new ItemStack(Material.DIAMOND))
-                .onClick(context -> context.getPlayer().sendMessage("Clicked on a Diamond."));
+        slot(2, 5, new ItemStack(Material.DIAMOND))
+            .onClick(click -> click.getPlayer().sendMessage("Clicked on diamond"));
     }
 
 }
 ```
-
-> Notice that you now have a `context` parameter of type `ViewContext`, which contains context information for the
-> player currently accessing the inventory.
 
 ### Render
 
