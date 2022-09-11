@@ -642,8 +642,7 @@ in addition to saving resources as the data will not need to be retrieved again.
 
 To use the context history feature you need a combination of context `open` and `back` functions.
 
-## Usage
-
+## Common Flow
 ```java
 class A extends View {
 
