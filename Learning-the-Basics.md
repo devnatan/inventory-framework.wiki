@@ -137,7 +137,7 @@ class CoolView extends View {
 }
 ```
 
-### In the player inventory
+### On the player inventory
 
 <details>
     <summary>Click to see IN-GAME preview</summary>
