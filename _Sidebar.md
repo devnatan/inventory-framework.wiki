@@ -1,5 +1,6 @@
 ## Architecture
 * [Virtual View](#virtual-view)
+* [Root and Context Scope](#root-and-context-scope)
 * [Pipelines](#pipelines)
 * [Terminology](#terminology)
 * [Features System](#features-system)
