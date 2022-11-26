@@ -1,5 +1,5 @@
 ## Architecture
-* [Virtual View](#virtual-view)
+* [Virtual View](Virtual-View)
 * [Root and Context Scope](#root-and-context-scope)
 * [Terminology](#terminology)
 * [Features System](#features-system)
