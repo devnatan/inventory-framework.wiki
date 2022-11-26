@@ -23,5 +23,5 @@
 ## Advanced
 * [Kotlin DSL](#kotlin-dsl)
 * [Context History](#context-history)
-* [IF Exceptions](#if-exceptions)
+* [Exceptions](#exceptions)
 * [Platform-aware Functionalities](#platform-aware-functionalities)
