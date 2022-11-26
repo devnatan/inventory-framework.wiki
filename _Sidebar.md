@@ -1,7 +1,7 @@
-## Architecture
-* [VirtualView: Root and Context](./Architecture:-VirtualView,-Root-and-Context)
-* [Scopes](#scopes)
-* [Terminology](#terminology)
+* [Installation](#installation)
+* [Versions Compatibility](#versions-compatibility)
+* [Backward Compatibility](#backward-compatibility)
+* [Third-Party](#third-party)
 
 ## User Guide
 * [Installation](#installation)
@@ -26,6 +26,11 @@
 * [Exceptions](#exceptions)
 * [Platform-aware Functionalities](#platform-aware-functionalities)
 * [Features System](#features-system)
+
+## Architecture
+* [VirtualView: Root and Context](./Architecture:-VirtualView,-Root-and-Context)
+* [Scopes](#scopes)
+* [Terminology](#terminology)
 
 ## Internals
 * [Pipelines](#pipelines)
