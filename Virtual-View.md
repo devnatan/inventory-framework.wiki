@@ -11,10 +11,7 @@ interface VirtualView {
 In Inventory Framework, we have two layers of VirtualView: the context and the context root. The context root is the class that extends the view variations, which is what the developer extends to create a custom view.
 
 ```kotlin
-class MyView : VirtualView /* root */ { 
-
-
-}
+class MyView : VirtualView /* root */
 ```
 
 Contexts are just called context, nothing special, internally they are represented as "ViewContext", they are also a VirtualView, so you understand that each context has its own items. 
