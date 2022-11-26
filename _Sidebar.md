@@ -11,13 +11,14 @@
 * [State Management](#state-management)
 * [Layouts](#layouts)
 * [Available Slot Filling](#available-slot-filling)
-* Pagination
+* [Pagination](#pagination)
+  * [Dynamic Data Source](#dynamic-data-source)
   * [Navigation](#navigation)
-  * [Data Source](#data-source)
 * [Emitting and Listening Events](#emitting-and-listening-events)
 * [Scheduled Updates](#scheduled-updates)
 * [Opening and Closing](#opening-and-closing)
 * [Registration](#registration)
+* [Navigating Between Views](#navigating-between-views)
 * [Good Pratices](#good-pratices)
 
 ## Advanced
