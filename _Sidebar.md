@@ -14,11 +14,13 @@
 * Pagination
   * [Navigation](#navigation)
   * [Data Source](#data-source)
+* [Scheduled Updates](#scheduled-updates)
 * [Opening and Closing](#opening-and-closing)
 * [Registration](#registration)
 * [Good Pratices](#good-pratices)
 
 ## Advanced
+* [Kotlin DSL](#kotlin-dsl)
 * [Context History](#context-history)
 * [IF Exceptions](#if-exceptions)
 * [Platform-aware Functionalities](#platform-aware-functionalities)
