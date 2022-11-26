@@ -44,6 +44,8 @@ You saw in the previous topic the explanation of why the context and the root ha
 
 During rendering, from the size of the view container, the IF needs to determine where each item will be positioned and there are cases where there are position conflicts, for example:
 
+---
+
 *An item has been defined at the root of a shape, we know it is unmodifiable, and in the render function we add a different item via context at that same position.*
 
 The result is: the item that is in the root will be replaced by the item defined in the context, during the rendering function. And that happens because the context ALWAYS has priority regardless of anything else.
