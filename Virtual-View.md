@@ -1,4 +1,4 @@
-Straight to the point, VirtualView is basically an entity that contains items within it. This is a code the representation of a VirtualView.
+Straight to the point, VirtualView is basically an entity that contains items within it.
 
 ```kotlin
 interface VirtualView {
