@@ -1,7 +1,6 @@
 ## Architecture
 * [Virtual View](#virtual-view)
 * [Root and Context Scope](#root-and-context-scope)
-* [Pipelines](#pipelines)
 * [Terminology](#terminology)
 * [Features System](#features-system)
 
@@ -26,3 +25,7 @@
 * [Context History](#context-history)
 * [Exceptions](#exceptions)
 * [Platform-aware Functionalities](#platform-aware-functionalities)
+
+## Internals
+* [Pipelines](#pipelines)
+* [Containers](#containers)
