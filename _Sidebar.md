@@ -2,7 +2,6 @@
 * [VirtualView: Root and Context](./Architecture:-VirtualView,-Root-and-Context)
 * [Scopes](#scopes)
 * [Terminology](#terminology)
-* [Features System](#features-system)
 
 ## User Guide
 * [Installation](#installation)
@@ -26,6 +25,7 @@
 * [Context History](#context-history)
 * [Exceptions](#exceptions)
 * [Platform-aware Functionalities](#platform-aware-functionalities)
+* [Features System](#features-system)
 
 ## Internals
 * [Pipelines](#pipelines)
