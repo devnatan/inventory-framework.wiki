@@ -11,10 +11,10 @@
 * [State Management](#state-management)
 * [Layouts](#layouts)
 * [Available Slot Filling](#available-slot-filling)
-* [Emitting and Listening Events](#emitting-and-listening-events)
 * Pagination
   * [Navigation](#navigation)
   * [Data Source](#data-source)
+* [Emitting and Listening Events](#emitting-and-listening-events)
 * [Scheduled Updates](#scheduled-updates)
 * [Opening and Closing](#opening-and-closing)
 * [Registration](#registration)
