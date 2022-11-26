@@ -5,6 +5,7 @@
 * [Features System](#features-system)
 
 ## User Guide
+* [Installation](#installation)
 * [Basic Usage](#basic-usage)
 * [Interaction Handling](#interaction-handling)
 * [State Management](#state-management)
