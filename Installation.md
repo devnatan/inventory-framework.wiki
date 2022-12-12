@@ -16,7 +16,7 @@ executable.
 
 ```groovy
 dependencies {
-    implementation 'com.github.DevNatan:inventory-framework:2.5.3'
+    implementation 'com.github.DevNatan:inventory-framework:2.5.4-rc.1'
 }
 ```
 
@@ -25,7 +25,7 @@ dependencies {
 <dependency>
     <groupId>com.github.DevNatan</groupId>
     <artifactId>inventory-framework</artifactId>
-    <version>2.5.3</version>
+    <version>2.5.4-rc.1</version>
 </dependency>
 ```
 
@@ -35,7 +35,7 @@ Contains code shared between all modules.
 
 ```groovy
 dependencies {
-    implementation 'com.github.DevNatan:inventory-framework-shared:2.5.3'
+    implementation 'com.github.DevNatan:inventory-framework-shared:2.5.4-rc.1'
 }
 ```
 
@@ -55,7 +55,7 @@ This module uses version 1.7.0 of the Kotlin SDK.
 
 ```kotlin
 dependencies {
-    implementation("com.github.DevNatan:inventory-framework-kotlin-dsl:2.5.3")
+    implementation("com.github.DevNatan:inventory-framework-kotlin-dsl:2.5.4-rc.1")
 }
 ```
 
@@ -70,7 +70,7 @@ level API, for example: when you need to cast a [`ViewSlotClickContext`](https:/
 
 ```groovy
 dependencies {
-    implementation 'com.github.DevNatan:inventory-framework-bukkit-api:2.5.3'
+    implementation 'com.github.DevNatan:inventory-framework-bukkit-api:2.5.4-rc.1'
 }
 ```
 
@@ -78,7 +78,7 @@ dependencies {
 <dependency>
     <groupId>com.github.DevNatan</groupId>
     <artifactId>inventory-framework-bukkit-api</artifactId>
-    <version>2.5.3</version>
+    <version>2.5.4.rc.1</version>
 </dependency>
 ```
 
