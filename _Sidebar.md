@@ -1,5 +1,5 @@
 ## Introduction
-* [Installation](#installation)
+* [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
 * [Versions Compatibility](#versions-compatibility)
 * [Backward Compatibility](#backward-compatibility)
 * [Third-Party](#third-party)
