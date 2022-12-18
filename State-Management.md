@@ -17,7 +17,7 @@ This state has atomic update and can be used for anything whose update will upda
 
 ###### Example of using a mutable state for a counter value
 ```java
-private final State<Int> counter = state(0);
+State<Int> counter = state(0);
 ```
 
 ## Computed State
@@ -33,7 +33,7 @@ The declaration is similar to the mutable state one except it asks for a `Suppli
 
 ###### Example of a computed state whose value is random each time it is retrieved
 ```java
-final State<Int> randomInt = state(ThreadLocalRandom.current()::nextInt);
+State<Int> randomInt = state(ThreadLocalRandom.current()::nextInt);
 
 randomInt.get(...); // some random int value
 randomInt.get(...); // some random int value
@@ -55,7 +55,7 @@ someId.set("github", context); // ERROR!! - ImmutableStateException
 
 ###### Example of using the initial state to store the id of an object initially defined when opening a context container
 ```java
-final State<String> someId = initialState("some-id");
+State<String> someId = initialState("some-id");
 ```
 
 How `someId` is defined: before context creation, on open.
