@@ -5,7 +5,7 @@
 ## User Guide
 * [Basic Usage](#basic-usage)
 * [Interaction Handling](#interaction-handling)
-* [State Management](#state-management)
+* [State Management](State-Management)
 * [Layouts](#layouts)
 * [Available Slot Filling](#available-slot-filling)
 * [Pagination](#pagination)
