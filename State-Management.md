@@ -12,13 +12,13 @@ The first state of the IF is the mutable state, the "mutable" is not explicit in
 
 This state has atomic update and can be used for anything whose update will update the inventory container.
 
-```java
+```kotlin
 <T> MutableState<T> mutableState(T? initialValue)
 ```
 
 ###### Example of using a mutable state for a counter value
 
-```java
+```kotlin
 MutableState<Int> counter = mutableState(0)
 ```
 
@@ -28,7 +28,7 @@ A computed state, is a state whose value that is returned when there is an attem
 
 The declaration is similar to the mutable state one except it asks for a `Supplier` instead of a static initial value.
 
-```java
+```kotlin
 <T> State<T> computedState(Supplier<T?>! value)
 ```
 
@@ -47,7 +47,7 @@ A lazy state is one whose value is only set the first time some object tries to 
 
 In short, you define what the value will be, try to get the value, and the value obtained from there will be the value that will be obtained in subsequent calls to get the value of the state.
 
-```java
+```kotlin
 <T> State<T> lazyState(Supplier<T?>! value)
 ```
 
@@ -57,7 +57,7 @@ The initial state is a **immutable state** whose value is defined during the cre
 
 For example: if the object that holds it is a ViewContext, the initial value of that state will be the initial data defined during the creation of the context, that is, when the view that the context originated from is opened for a player.
 
-```java
+```kotlin
 <T> State<T> initialState(String! key)
 ```
 
