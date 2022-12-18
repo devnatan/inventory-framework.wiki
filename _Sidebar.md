@@ -3,7 +3,7 @@
 * [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
 
 ## User Guide
-* [Basic Usage](#basic-usage)
+* [Basic Usage](Basic-Usage)
 * [Interaction Handling](#interaction-handling)
 * [State Management](State-Management)
 * [Layouts](#layouts)
