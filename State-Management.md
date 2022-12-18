@@ -1,6 +1,5 @@
-* How states work internally
+TBD
 
-State Types
 * [Mutable State](#mutable-state)
 * [Computed State](#computed-state)
 * [Initial State](#initial-state)
