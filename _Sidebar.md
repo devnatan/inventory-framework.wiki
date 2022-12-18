@@ -1,3 +1,4 @@
+## Welcome to IF Wiki!
 * [Introduction](https://github.com/DevNatan/inventory-framework/wiki)
 * [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
 
