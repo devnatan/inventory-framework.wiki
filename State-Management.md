@@ -4,7 +4,7 @@ TBD
 * [Computed State](#computed-state)
 * [Lazy State](#lazy-state)
 * [Initial State](#initial-state)
-* [Primitive State](#primitive-state)
+* Global State
 
 ## Mutable State
 
@@ -95,18 +95,3 @@ Then the initial value of `someData` will **ALWAYS** be "github".
 ```java
 someId.get(...); // "github"
 ```
-
-## Primitive State
-
-Primitive type states are nothing more than states whose value is a pure primitive state, unlike other states whose value type is defined from the generic type assigned to them, for example: `Integer` in `State<Integer>`. 
-
-###### Example of a int primitive state
-
-```java
-State<Int> myInt = state(0);
-IntState myInt = intState();
-```
-
-There are pimitive states for all Java primitive data types, the default for them is `primitive type name` + `state`, e.g.: `long` will be `longState`.
-
-If there is a logical initial value for these primitive types, it will be assigned to them automatically.
