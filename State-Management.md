@@ -84,8 +84,6 @@ someId.get(...); // "github"
 ## Primitive State
 Primitive type states are nothing more than states whose value is a pure primitive state, unlike other states whose value type is defined from the generic type assigned to them, for example: `Integer` in `State<Integer>`. 
 
-This type was created to avoid type boxing and there are also some helper functions like `increment` and `decrement` on generic types for *int*, *short*, *double* and *long* and so on.
-
 ###### Example of a int primitive state
 ```java
 State<Int> myInt = state(0);
