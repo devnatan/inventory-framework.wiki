@@ -36,6 +36,6 @@ The declaration is similar to the mutable state one except it asks for a `Suppli
 ```java
 final State<Int> randomInt = state(ThreadLocalRandom.current()::nextInt);
 
-randomInt.get(...); // any int value
-randomInt.get(...); // another int value
+randomInt.get(...); // some random int value
+randomInt.get(...); // some random int value
 ```
