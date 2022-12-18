@@ -4,7 +4,7 @@ State Types
 * [Mutable State](#mutable-state)
 * [Computed State](#computed-state)
 * [Initial State](#initial-state)
-* Primitive State
+* [Primitive State](#primitive-state)
 
 ## Mutable State
 The first state of the IF is the mutable state, the "mutable" is not explicit in its declaration because the developer is expected to use a mutable state most of the time.
@@ -81,3 +81,18 @@ Then the initial value of `someData` will **ALWAYS** be "github".
 ```java
 someId.get(...); // "github"
 ```
+
+## Primitive State
+Primitive type states are nothing more than states whose value is a pure primitive state, unlike other states whose value type is defined from the generic type assigned to them, for example: `Integer` in `State<Integer>`. 
+
+This type was created to avoid type boxing and there are also some helper functions like `increment` and `decrement` on generic types for *int*, *short*, *double* and *long* and so on.
+
+###### Example of a int primitive state
+```java
+State<Int> myInt = state(0);
+IntState myInt = intState();
+```
+
+There are pimitive states for all Java primitive data types, the default for them is `primitive type name` + `state`, e.g.: `long` will be `longState`.
+
+If there is a logical initial value for these primitive types, it will be assigned to them automatically.
