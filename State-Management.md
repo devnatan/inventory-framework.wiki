@@ -16,7 +16,7 @@ This state has atomic update and can be used for anything whose update will upda
 <T> MutableState<T> mutableState(T? initialValue)
 ```
 
-###### Example of using a mutable state for a counter value
+##### Example of using a mutable state for a counter value
 
 ```kotlin
 MutableState<Int> counter = mutableState(0)
@@ -32,7 +32,7 @@ The declaration is similar to the mutable state one except it asks for a `Suppli
 <T> State<T> computedState(Supplier<T?>! value)
 ```
 
-###### Example of a computed state whose value is random each time it is retrieved
+##### Example of a computed state whose value is random each time it is retrieved
 
 ```java
 State<Int> randomInt = computedState(ThreadLocalRandom.current()::nextInt);
@@ -66,7 +66,7 @@ Initial states are immutable, calling `set` will throw an error.
 someId.set("github", context); // ERROR!! - ImmutableStateException
 ```
 
-###### Example of using the initial state to store the id of an object initially defined when opening a context container
+##### Example of using the initial state to store the id of an object initially defined when opening a context container
 
 ```java
 State<String> someId = initialState("some-id");
