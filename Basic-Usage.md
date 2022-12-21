@@ -103,19 +103,11 @@ Detect when a player has clicked on an item in your view, in the view itself, ou
 <td>
 
 ```java
-import me.saiintbrisson.minecraft.View;
+super(3, "Scooter Turtle");
+setCancelOnClick(true);
 
-class CoolView extends View {
-
-    public CoolView() {
-        super(3, "Scooter Turtle");
-        setCancelOnClick(true);
-
-        slot(2, 5, new ItemStack(Material.DIAMOND))
-            .onClick(click -> click.getPlayer().sendMessage("Clicked on diamond"));
-    }
-
-}
+slot(2, 5, new ItemStack(Material.DIAMOND))
+  .onClick(click -> click.getPlayer().sendMessage("Clicked on diamond"));
 ```
 
 </td>
