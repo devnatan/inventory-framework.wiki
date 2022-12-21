@@ -4,8 +4,8 @@ Welcome to the inventory-framework wiki!
 with varied interaction treatments that would be almost impossible to create manually by the developer and you'll learn about how IF works internally and how to use it in your projects.
 
 ## Resources
-* [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
-* [Learning the Basics](https://github.com/DevNatan/inventory-framework/wiki/Learning-the-Basics)
+* [Installation](Installation)
+* [Basic Usage](Basic-Usage)
 * [Releases](https://github.com/DevNatan/inventory-framework/releases)
 * [Examples](https://github.com/DevNatan/inventory-framework/tree/main/examples)
 
