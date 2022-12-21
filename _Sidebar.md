@@ -26,8 +26,8 @@
 * Platform-aware Functionalities
 * [Features System](Features-System)
 
-## Architecture
-* VirtualView: Root and Context
+## Technical Details
+* [Architecture](Architecture)
 * Scopes
 * Terminology
 
