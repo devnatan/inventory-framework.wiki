@@ -13,6 +13,7 @@
   * Navigation
 * Emitting and Listening Events
 * Scheduled Updates
+* [Error Handling](Error-Handling)
 * Opening and Closing
 * Registration
 * Navigating Between Views
