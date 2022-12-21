@@ -90,8 +90,17 @@ Detect when a player has clicked on an item in your view, in the view itself, ou
 
 <details>
     <summary>Click to see IN-GAME preview</summary>
-    <img src="https://i.imgur.com/jJ0Wn0m.gif" alt="Preview">
+    
 </details>
+
+<table>
+<thead>
+<th>Code</th>
+<th>Preview</th>
+</thead>
+<tbody>
+<tr>
+<td>
 
 ```java
 import me.saiintbrisson.minecraft.View;
@@ -108,6 +117,16 @@ class CoolView extends View {
 
 }
 ```
+
+</td>
+<td>
+
+<img src="https://i.imgur.com/jJ0Wn0m.gif" alt="Preview">
+
+</td>
+</tr>
+</tbody>
+</table>
 
 ### On any item
 
