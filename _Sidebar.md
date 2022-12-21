@@ -8,9 +8,9 @@
 * [State Management](State-Management)
 * Layouts
 * Available Slot Filling
-* Pagination
-  * Dynamic Data Source
-  * Navigation
+* [Pagination](Pagination)
+  * ~~Dynamic Data Source~~
+  * ~~Navigation~~
 * Emitting and Listening Events
 * Scheduled Updates
 * [Error Handling](Error-Handling)
@@ -24,7 +24,7 @@
 * Context History
 * [Exceptions](Exceptions)
 * Platform-aware Functionalities
-* Features System
+* [Features System](Features-System)
 
 ## Architecture
 * VirtualView: Root and Context
