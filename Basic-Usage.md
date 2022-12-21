@@ -113,7 +113,9 @@ slot(2, 5, new ItemStack(Material.DIAMOND))
 </td>
 <td>
 
-<img src="https://i.imgur.com/jJ0Wn0m.gif" alt="Preview">
+<img src="https://i.imgur.com/jJ0Wn0m.gif" alt="Preview" width="100%">
+
+<br/>
 
 </td>
 </tr>
