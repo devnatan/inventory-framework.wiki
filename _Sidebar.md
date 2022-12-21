@@ -6,30 +6,30 @@
 * [Basic Usage](Basic-Usage)
 * [Interaction Handling](#interaction-handling)
 * [State Management](State-Management)
-* [Layouts](#layouts)
-* [Available Slot Filling](#available-slot-filling)
-* [Pagination](#pagination)
-  * [Dynamic Data Source](#dynamic-data-source)
-  * [Navigation](#navigation)
-* [Emitting and Listening Events](#emitting-and-listening-events)
-* [Scheduled Updates](#scheduled-updates)
-* [Opening and Closing](#opening-and-closing)
-* [Registration](#registration)
-* [Navigating Between Views](#navigating-between-views)
-* [Good Pratices](#good-pratices)
+* Layouts
+* Available Slot Filling
+* Pagination
+  * Dynamic Data Source
+  * Navigation
+* Emitting and Listening Events
+* Scheduled Updates
+* Opening and Closing
+* Registration
+* Navigating Between Views
+* Good Pratices
 
 ## Advanced
-* [Kotlin DSL](#kotlin-dsl)
-* [Context History](#context-history)
+* Kotlin DSL
+* Context History
 * [Exceptions](#exceptions)
-* [Platform-aware Functionalities](#platform-aware-functionalities)
-* [Features System](#features-system)
+* Platform-aware Functionalities
+* Features System
 
 ## Architecture
-* [VirtualView: Root and Context](./Architecture:-VirtualView,-Root-and-Context)
-* [Scopes](#scopes)
-* [Terminology](#terminology)
+* VirtualView: Root and Context
+* Scopes
+* Terminology
 
 ## Internals
-* [Pipelines](#pipelines)
-* [Containers](#containers)
+* Pipelines
+* Containers
