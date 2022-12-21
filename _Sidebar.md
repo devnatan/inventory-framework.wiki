@@ -21,7 +21,7 @@
 ## Advanced
 * Kotlin DSL
 * Context History
-* [Exceptions](#exceptions)
+* [Exceptions](Exceptions)
 * Platform-aware Functionalities
 * Features System
 
