@@ -8,9 +8,7 @@
 * [State Management](State-Management)
 * Layouts
 * Available Slot Filling
-* [Pagination](Pagination)
-  * ~~Dynamic Data Source~~
-  * ~~Navigation~~
+* [Pagination](Old-Pagination)
 * Emitting and Listening Events
 * Scheduled Updates
 * [Error Handling](Error-Handling)
