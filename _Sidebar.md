@@ -8,7 +8,9 @@
 * [State Management](State-Management)
 * Layouts
 * Available Slot Filling
-* [Pagination](Old-Pagination)
+* [Pagination](Pagination)
+* [Pagination (legacy)](Old-Pagination)
+* [Shared Contexts](Shared-Contexts)
 * Emitting and Listening Events
 * Scheduled Updates
 * [Error Handling](Error-Handling)
