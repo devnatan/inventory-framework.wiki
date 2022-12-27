@@ -4,7 +4,6 @@ TBD
 * [Computed State](#computed-state)
 * [Lazy State](#lazy-state)
 * [Initial State](#initial-state)
-* Global State
 
 ## Mutable State
 
@@ -37,8 +36,8 @@ The declaration is similar to the mutable state one except it asks for a `Suppli
 ```java
 State<Int> randomInt = computedState(ThreadLocalRandom.current()::nextInt);
 
-randomInt.get(...); // some random int value
-randomInt.get(...); // some random int value
+randomInt.get(holder); // some random int value
+randomInt.get(holder); // some random int value
 ```
 
 ## Lazy State
@@ -63,7 +62,7 @@ For example: if the object that holds it is a ViewContext, the initial value of 
 
 Initial states are immutable, calling `set` will throw an error.
 ```java
-someId.set("github", context); // ERROR!! - ImmutableStateException
+someId.set("github", holder); // ERROR!! - ImmutableStateException
 ```
 
 ##### Example of using the initial state to store the id of an object initially defined when opening a context container
@@ -93,5 +92,5 @@ viewFrame.open(
 
 Then the initial value of `someData` will **ALWAYS** be "github".
 ```java
-someId.get(...); // "github"
+someId.get(holder); // "github"
 ```
