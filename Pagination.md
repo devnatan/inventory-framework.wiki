@@ -14,7 +14,7 @@ Pagination state is [immutable object](https://wikipedia.org/wiki/Immutable_obje
 
 This is how you will normally declare it.
 ```java
-final PaginationState<String> paginationState = paginationState(ArrayList::new, this::onPaginatedItemRender);
+PaginationState<String> paginationState = paginationState(ArrayList::new, this::onPaginatedItemRender);
 
 private void onPaginatedItemRender(ViewItem item, String value) {
     item.withItem(...);
