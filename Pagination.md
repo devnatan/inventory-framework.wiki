@@ -1,7 +1,5 @@
 IF pagination allows you to display a large amount of data in an inventory by separating it into pages.
 
-## Pagination State
-
 First let's take a look at the paging state declaration, this is what you'll use to control and set the paging data source for your view contexts. Pagination state is [immutable object](https://wikipedia.org/wiki/Immutable_object), you should not update it, instead the data will be applied according to the pagination source provider. 
 
 ```kt
