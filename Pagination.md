@@ -8,8 +8,10 @@ First let's take a look at the paging state declaration, this is what you'll use
 <T> PaginationState<T> paginationState(Supplier<List<T>>! sourceProvider, BiConsumer<ViewItem, T>! itemModifier)
 ```
 
-  * `sourceProvider` parameter will be used to define the pagination data.
-  * `itemModifier` will be used to **modify the items that will be displayed** in the inventory for each paginated element.
+`sourceProvider` parameter will be used to define the pagination data.
+`itemModifier` will be used to **modify the items that will be displayed** in the inventory for each paginated element.
+
+---
 
 This is how you will normally declare it.
 ```java
