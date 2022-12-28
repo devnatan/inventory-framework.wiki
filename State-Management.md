@@ -111,7 +111,7 @@ All `context.get`s have been replaced by states, so you will no longer use the c
 <td>
 
 ```java
-context.get<Integer>("my-awesome-context-key"); // some value 
+context.get<Integer>("my-awesome-context-key");
 ```
 
 </td>
@@ -120,7 +120,7 @@ context.get<Integer>("my-awesome-context-key"); // some value
 ```java
 State<Int> myAwesomeState = mutableState(0);
 
-myAwesomeState.get(context); // some value
+myAwesomeState.get(context);
 ```
 
 </td>
