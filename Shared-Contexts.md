@@ -18,7 +18,7 @@ viewFrame.open(MyView.class, list of players);
 
 #### Unconfined Context
 
-Preparing a context means that it is an **unattached context** and while it is a open context, it can receive an unlimited number of players until it is displayed to one of those players and becomes a confined context.
+Preparing a context means that it is an **unconfined context** and while it is unconfined, it can receive an unlimited number of players until it is displayed to one of those players and becomes a confined context.
 
 ```java
 // `prepare` returns a ViewContext instance, you can add multiple players before displaying it.
@@ -29,5 +29,5 @@ context.addViewer(player2);
 
 // do something with context
 
-context.open();
+viewFrame.open(context);
 ```
