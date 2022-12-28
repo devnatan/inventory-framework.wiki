@@ -2,6 +2,7 @@ Shared contexts are contexts whose container (inventory), its display, is shared
 
 * [Creating a shared context](#creating-a-shared-context)
 * [What happens in a shared context](#what-happens-in-a-shared-context)
+* [States in shared contexts](#states-in-shared-contexts)
 
 ###### Shared Contexts API is experimental and is not subject to the general compatibility guarantees such API may be changed or may be removed completely in any further release.
 
@@ -52,3 +53,17 @@ If you and to close only for the player of a interaction context use `*ForPlayer
 // closes for the player and context is invalidated only if there's no more players on it
 context.closeForPlayer();
 ```
+
+## States in shared contexts
+
+As said in other topics many things are shared and that includes states, from the moment a state is shared and as a side effect something updates in the view, this is propagated to everyone.
+
+```java
+MutableState<Int> state = mutableState(0);
+
+state.set(4, sharedContext);
+```
+
+If you don't want this behavior to occur I recommend that you create individual states and update the state for everyone depending on your condition.
+You can get the list of states of a view using `getContexts()`.
+
