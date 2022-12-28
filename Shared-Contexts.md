@@ -30,7 +30,7 @@ UnconfinedViewContext context = viewFrame.prepare(MyView.class);
 context.addViewer(player1);
 context.addViewer(player2);
 
-// do something with context
+...
 
 viewFrame.open(context);
 ```
@@ -41,7 +41,7 @@ Anything you do in a shared context will be propagated to all players linked to 
 
 Even closing the context.
 ```java
-// closes for EVERYONE and invalidates this context
+// closes for everyone and invalidates the context
 context.close();
 ```
 
