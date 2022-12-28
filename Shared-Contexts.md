@@ -2,6 +2,9 @@ Shared contexts are contexts whose container (inventory), its display, is shared
 
 **Shared contexts are only supported from version 2.5.0 onwards.**
 
+* [Creating a shared context](#creating-a-shared-context)
+* [What happens in a shared context](#what-happens-in-a-in-shared-context)
+
 ## Creating a shared context
 There are two ways to create a shared context:
 * Linking it directly to a specific group of players through `open`.
@@ -30,4 +33,20 @@ context.addViewer(player2);
 // do something with context
 
 viewFrame.open(context);
+```
+
+## What happens in a shared context
+
+Anything you do in a shared context will be propagated to all players linked to it, everything. For example adding an item, removing an item, an update timer, everything is shared up to the internal implementation of the inventory depending on the platform your view was created on.
+
+Even closing the context.
+```java
+// closes for EVERYONE and invalidates this context
+context.close();
+```
+
+If you and to close only for the player of a interaction context use closeForPlayer instead.
+```java
+// closes for the player and context is invalidated only if there's no more players on it
+context.closeForPlayer();
 ```
