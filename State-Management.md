@@ -86,7 +86,7 @@ Set it on open through initial data map.
 ```java
 viewFrame.open(
     MyAwesomeView.class, 
-    ImmutableMap.of(MyAwesomeView.SOME_ID, "github")
+    ImmutableMap.of(SOME_ID, "github")
 );
 ```
 
