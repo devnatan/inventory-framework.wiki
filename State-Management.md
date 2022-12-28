@@ -119,8 +119,63 @@ context.get<Integer>("my-awesome-context-key");
 
 ```java
 State<Int> myAwesomeState = mutableState(0);
-
 myAwesomeState.get(context);
+```
+
+</td>
+</tr>
+</tbody>
+</table>
+
+For initial values, set during view opening for a player were replaced by `initialState`.
+
+<table>
+<thead>
+<th>Before (retrocompatible)</th>
+<th>After (retrocompatible)</th>
+</thead>
+<tbody>
+<tr>
+<td>
+
+```java
+context.get<String>("some-initial-data");
+```
+
+</td>
+<td>
+
+```java
+State<String> someInitialState = initialState("some-initial-data");
+someInitialState.get(context);
+```
+
+</td>
+</tr>
+</tbody>
+</table>
+
+It is not recommended to use more keys as a way to get the initial state, use a typed value instead.
+
+<table>
+<thead>
+<th>Before (typed)</th>
+<th>After (typed)</th>
+</thead>
+<tbody>
+<tr>
+<td>
+
+```java
+context.get<User>("user");
+```
+
+</td>
+<td>
+
+```java
+State<User> userState = initialState(User.class);
+userState.get(context);
 ```
 
 </td>
