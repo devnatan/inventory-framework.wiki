@@ -4,12 +4,7 @@ States are used to store data from a context. Previously, this data was obtained
 * **Centralized**: Only one way to get status for multiple sources like [shared contexts](Shared-Contexts).
 * **Reactive**: Update a state and everything dependent on it automatically update.
 
-> States API is experimental and is not subject to the general compatibility guarantees such API
-> may be changed or may be removed completely in any further release.
-
----
-
-Before you start keep in mind that there are two variations of state: mutable and immutable, by default all states are immutable, and mutable states are explicitly defined by the prefix `Mutable`.
+###### States API is experimental and is not subject to the general compatibility guarantees such API may be changed or may be removed completely in any further release.
 
 * [Mutable State](#mutable-state)
 * [Computed State](#computed-state)
@@ -100,6 +95,8 @@ someId.get(holder); // "github"
 ## Migrating from `get/set` to states
 
 All `context.get`s have been replaced by states, so you will no longer use the context as the source of the state, but rather as a reference to it.
+
+Keep in mind that there are two variations of state: mutable and immutable, by default all states are immutable, and mutable states are explicitly defined by the prefix `Mutable`.
 
 <table>
 <thead>
