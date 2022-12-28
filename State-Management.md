@@ -127,6 +127,8 @@ myAwesomeState.get(context);
 </tbody>
 </table>
 
+##### Initial values
+
 For initial values, set during view opening for a player were replaced by `initialState`.
 
 The examples below using strings as keys are only supported due to backwards compatibility. It is **not recommended to usekeys** as a way to get the initial state, use a typed value instead.
