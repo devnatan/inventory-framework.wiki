@@ -5,6 +5,8 @@ Shared contexts are contexts whose container (inventory), its display, is shared
 * [Creating a shared context](#creating-a-shared-context)
 * [What happens in a shared context](#what-happens-in-a-in-shared-context)
 
+*Shared Contexts API is experimental and is not subject to the general compatibility guarantees such API may be changed or may be removed completely in any further release.*
+
 ## Creating a shared context
 There are two ways to create a shared context:
 * Linking it directly to a specific group of players through `open`.
