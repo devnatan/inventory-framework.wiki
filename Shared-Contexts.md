@@ -1,1 +1,1 @@
-TBD
+Shared contexts are contexts whose inventory, its display, is shared among multiple players, any change to that context is propagated to all players that are linked to it.
