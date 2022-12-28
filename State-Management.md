@@ -9,6 +9,8 @@ States are used to store data from a context. Previously, this data was obtained
 
 ---
 
+Before you start keep in mind that there are two variations of state: mutable and immutable, by default all states are immutable, and mutable states are explicitly defined by the prefix `Mutable`.
+
 * [Mutable State](#mutable-state)
 * [Computed State](#computed-state)
 * [Lazy State](#lazy-state)
