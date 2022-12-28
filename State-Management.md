@@ -129,10 +129,12 @@ myAwesomeState.get(context);
 
 For initial values, set during view opening for a player were replaced by `initialState`.
 
+The examples below using strings as keys are only supported due to backwards compatibility. It is **not recommended to usekeys** as a way to get the initial state, use a typed value instead.
+
 <table>
 <thead>
-<th>Before (retrocompatible)</th>
-<th>After (retrocompatible)</th>
+<th>Before</th>
+<th>After</th>
 </thead>
 <tbody>
 <tr>
@@ -155,12 +157,10 @@ someInitialState.get(context);
 </tbody>
 </table>
 
-It is not recommended to use more keys as a way to get the initial state, use a typed value instead.
-
 <table>
 <thead>
-<th>Before (typed)</th>
-<th>After (typed)</th>
+<th>Before</th>
+<th>After</th>
 </thead>
 <tbody>
 <tr>
