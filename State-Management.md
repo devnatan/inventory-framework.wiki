@@ -141,15 +141,15 @@ The examples below using strings as keys are only supported due to backwards com
 <td>
 
 ```java
-context.get<String>("some-initial-data");
+context.get<User>("user");
 ```
 
 </td>
 <td>
 
 ```java
-State<String> someInitialState = initialState("some-initial-data");
-someInitialState.get(context);
+State<User> userState = initialState("user");
+userState.get(context);
 ```
 
 </td>
