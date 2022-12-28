@@ -7,7 +7,8 @@ States are used to store data from a context. Previously, this data was obtained
 > States API is experimental and is not subject to the general compatibility guarantees such API
 > may be changed or may be removed completely in any further release.
 
-Learn about state types:
+---
+
 * [Mutable State](#mutable-state)
 * [Computed State](#computed-state)
 * [Lazy State](#lazy-state)
