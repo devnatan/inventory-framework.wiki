@@ -15,6 +15,7 @@ Before you start keep in mind that there are two variations of state: mutable an
 * [Computed State](#computed-state)
 * [Lazy State](#lazy-state)
 * [Initial State](#initial-state)
+* [Migrating from `get/set` to states](#migrating-from-get-set-to-states)
 
 ## Mutable State
 
@@ -95,3 +96,34 @@ Then the initial value of `someData` will **ALWAYS** be "github".
 ```java
 someId.get(holder); // "github"
 ```
+
+## Migrating from `get/set` to states
+
+All `context.get`s have been replaced by states, so you will no longer use the context as the source of the state, but rather as a reference to it.
+
+<table>
+<thead>
+<th>Before</th>
+<th>After</th>
+</thead>
+<tbody>
+<tr>
+<td>
+
+```java
+context.get<Integer>("my-awesome-context-key"); // some value 
+```
+
+</td>
+<td>
+
+```java
+State<Int> myAwesomeState = mutableState(0);
+
+myAwesomeState.get(context); // some value
+```
+
+</td>
+</tr>
+</tbody>
+</table>
