@@ -45,7 +45,7 @@ Even closing the context.
 context.close();
 ```
 
-If you and to close only for the player of a interaction context use closeForPlayer instead.
+If you and to close only for the player of a interaction context use `*ForPlayer` instead.
 ```java
 // closes for the player and context is invalidated only if there's no more players on it
 context.closeForPlayer();
