@@ -12,13 +12,11 @@ The first state of the IF is the mutable state, the "mutable" is not explicit in
 This state has atomic update and can be used for anything whose update will update the inventory container.
 
 ```kotlin
-<T> MutableState<T> mutableState(T? initialValue)
-```
-
-##### Example of using a mutable state for a counter value
-
-```kotlin
 MutableState<Int> counter = mutableState(0)
+
+counter.get(ctx); // 0
+counter.set(4, ctx);
+counter.get(ctx); // 4
 ```
 
 ## Computed State
@@ -27,17 +25,11 @@ A computed state, is a state whose value that is returned when there is an attem
 
 The declaration is similar to the mutable state one except it asks for a `Supplier` instead of a static initial value.
 
-```kotlin
-<T> State<T> computedState(Supplier<T?>! value)
-```
-
-##### Example of a computed state whose value is random each time it is retrieved
-
 ```java
 State<Int> randomInt = computedState(ThreadLocalRandom.current()::nextInt);
 
-randomInt.get(holder); // some random int value
-randomInt.get(holder); // some random int value
+randomInt.get(holder); // some random number
+randomInt.get(holder); // another random number
 ```
 
 ## Lazy State
@@ -46,8 +38,11 @@ A lazy state is one whose value is only set the first time some object tries to 
 
 In short, you define what the value will be, try to get the value, and the value obtained from there will be the value that will be obtained in subsequent calls to get the value of the state.
 
-```kotlin
-<T extends StateHolder, R> State<R> lazyState(Function<T, R?>! factory)
+```java
+State<Integer> intState = lazyState(ThreadLocalRandom.current()::nextInt);
+
+randomIntState.get(...); // 54 - from initial computation of random integer ^^
+randomIntState.get(...); // 54 - previously defined by the initial computation
 ```
 
 ## Initial State
@@ -58,11 +53,6 @@ For example: if the object that holds it is a ViewContext, the initial value of 
 
 ```kotlin
 <T> State<T> initialState(String! key)
-```
-
-Initial states are immutable, calling `set` will throw an error.
-```java
-someId.set("github", holder); // ERROR!! - ImmutableStateException
 ```
 
 ##### Example of using the initial state to store the id of an object initially defined when opening a context container
