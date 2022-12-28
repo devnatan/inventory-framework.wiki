@@ -47,7 +47,7 @@ A lazy state is one whose value is only set the first time some object tries to 
 In short, you define what the value will be, try to get the value, and the value obtained from there will be the value that will be obtained in subsequent calls to get the value of the state.
 
 ```kotlin
-<T> State<T> lazyState(Supplier<T?>! value)
+<T extends StateHolder, R> State<R> lazyState(Function<T, R?>! factory)
 ```
 
 ## Initial State
