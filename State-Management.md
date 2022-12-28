@@ -1,5 +1,11 @@
-TBD
+States are used to store data from a context. Previously, this data was obtained and defined through the `get/set` of a context using strings as keys, like a map. 
 
+Advantages of the new state management system:
+* **Typed**: No more guessing the type every time you get it.
+* **Centralized**: Only one way to get status for multiple sources like [shared contexts](Shared-Contexts).
+* **Reactive**: Update a state and everything dependent on it automatically update.
+
+Learn about state types:
 * [Mutable State](#mutable-state)
 * [Computed State](#computed-state)
 * [Lazy State](#lazy-state)
