@@ -18,14 +18,14 @@
 * Opening and Closing
 * Registration
 * Navigating Between Views
-* Good Pratices
+* Context History
 
 ## Advanced
 * Kotlin DSL
-* Context History
 * [Exceptions](Exceptions)
 * Platform-aware Functionalities
 * [Features System](Features-System)
+* Good Pratices
 
 ## Technical Details
 * [Architecture](Architecture)
