@@ -10,6 +10,7 @@ But things get complicated when it comes to adding features, fixing bugs and so 
 * [Extensibility](#extensability)
 * [Pagination Changes](#pagination-changes)
 * [New State Management System](#new-state-management-system)
+* [Rewriting your views](#rewriting-your-views)
 
 ## Relocation
 
@@ -38,7 +39,6 @@ private final class PetShopView extends View {
 }
 ```
 
-
 ## Pagination Changes
 
 Perhaps the biggest change of all was on the pagination issue, the `PaginatedView` class no longer exists. Now everything is handled through states so if you have a `PaginatedView`, simply change it to a `View`. Any and all views are now paginated if they have pagination state, and the IF internally takes care of everything else for you.
@@ -54,3 +54,7 @@ The way paging was defined has also changed, before we had specific methods for 
 The new state handling came to make the data handling experience inside the view more reactive, easy and explicit. 
 
 Previously it was necessary to use a combination of `context.set`, `context.get` and `context.update` together to get and update data and this was a bit strange because the Inventory Framework was not specifically written for this so some things they just didn't work which led to several issues.
+
+See more about the new [State Management System](State-Management)
+
+## Rewriting your views
