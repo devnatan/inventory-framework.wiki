@@ -61,6 +61,8 @@ Previously it was necessary to use a combination of `context.set`, `context.get`
 
 Previously, options like title, size and type of the inventory were defined in the constructor or in `onRender`, now, it's all in `onInit`.
 
+#### Options
+
 ###### Before (root functions are accessible)
 ```java
 public final class PetShopView extends View {
