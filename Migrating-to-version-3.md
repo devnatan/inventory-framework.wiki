@@ -59,7 +59,7 @@ Previously it was necessary to use a combination of `context.set`, `context.get`
 
 ## Rewriting your views
 
-Previously, options like title, size and type of the inventory were defined in the constructor or in `onRender`, now, it's all in `onInit`.
+Previously, options like title, size and type of the inventory were defined in the constructor or in `onRender`, now, it's all before initialization.
 
 #### Options
 
