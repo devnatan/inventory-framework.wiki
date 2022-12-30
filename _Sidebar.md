@@ -8,11 +8,10 @@
 * [Interaction Handling](#interaction-handling)
 * [State Management](State-Management)
 * Layouts
-* Available Slot Filling
 * [Pagination](Pagination)
 * [Pagination (legacy)](Old-Pagination)
 * [Shared Contexts](Shared-Contexts)
-* Emitting and Listening Events
+* Emitting and Listening Events (Event Bus)
 * Scheduled Updates
 * [Error Handling](Error-Handling)
 * Opening and Closing
