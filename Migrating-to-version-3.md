@@ -58,3 +58,30 @@ Previously it was necessary to use a combination of `context.set`, `context.get`
 [Learn more about the new State Management System](State-Management)
 
 ## Rewriting your views
+
+Previously, options like title, size and type of the inventory were defined in the constructor or in `onRender`, now, it's all in `onInit`.
+
+###### Before (root functions are accessible)
+```java
+public final class PetShopView extends View {
+
+    public PetShopView() {
+        super(4, "Pet shop");
+        setCancelOnClick(true);
+        setLayout(...);
+    }
+
+}
+```
+
+###### After (root functions do not exist, defined only once in configuration)
+```java
+public final class PetShopView extends View {
+
+    @Override
+    public void onInit() {
+        withConfig(4, "Pet Shop").cancelOnClick().layout(...);
+    }
+
+}
+```
