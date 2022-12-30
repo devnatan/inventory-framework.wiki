@@ -5,7 +5,10 @@ To give you an idea, it has working code from 2016 using the first version of In
 But things get complicated when it comes to adding features, fixing bugs and so on, so now we have version 3.
 
 * [Relocation](#relocation)
-* [Major changes](#major-changes)
+* [Platform Features](#platform-features)
+* [Lombok-compatible API design](#lombok-compatible-api-design)
+* [Extensibility](#extensability)
+* [Pagination Changes](#pagination-changes)
 * [New State Management System](#new-state-management-system)
 
 ## Relocation
@@ -14,9 +17,38 @@ Everything that was in the "me.saiintbrisson.minecraft" package has been moved t
 
 An attempt has been made to preserve as many names as possible such as the root View name and context names to make relocation easier.
 
-## Major changes
+## Platform Features
+
+As of this new version 3, all of its views are designed with a single platform in mind, and when I say platform I mean: Bukkit, Sponge, Bungeecord, among others. Now you will have access to the APIs you are most familiar with like `ItemStack` in Bukkit, `ProxiedPlayer` in BungeeCord and more.
+
+## Lombok-compatible API design
+
+Previously it was not possible to use Lombok in views because it was mandatory to define a constructor and use `super` to choose the properties and initial options of the view. 
+
+This has changed, now we have a method specifically for configuring the view and another specifically for defining the items that will be rendered.
+
+So you can use all Lombok annotations naturally like this
+
+```java
+@RequiredArgsConstructor
+private final class PetShopView extends View {
+
+    private final PetsManager petsManager;
+
+}
+```
 
 
+## Pagination Changes
+
+Perhaps the biggest change of all was on the pagination issue, the `PaginatedView` class no longer exists. Now everything is handled through states so if you have a `PaginatedView`, simply change it to a `View`. Any and all views are now paginated if they have pagination state, and the IF internally takes care of everything else for you.
+
+```diff
+- public final class PetShopView extends PaginatedView<Pet>
++ public final class PetShopView extends View
+```
+
+The way paging was defined has also changed, before we had specific methods for each type of paging: static, dynamic computed and dynamic asynchronous, we don't have that anymore. Now the type of paging will depend on what kind of data source you provide for the paging state.
 
 ## New State Management System
 The new state handling came to make the data handling experience inside the view more reactive, easy and explicit. 
