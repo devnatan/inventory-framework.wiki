@@ -41,14 +41,14 @@ private final class PetShopView extends View {
 
 ## Pagination Changes
 
-Perhaps the biggest change of all was on the pagination issue, the `PaginatedView` class no longer exists. Now everything is handled through states so if you have a `PaginatedView`, simply change it to a `View`. Any and all views are now paginated if they have pagination state, and the IF internally takes care of everything else for you.
+Perhaps the biggest change of all was on the pagination issue, the `PaginatedView` class no longer exists. Now everything is handled through states so **if you have a `PaginatedView`, simply change it to a `View`**. Any and all views are now paginated if they have pagination state, and the IF internally takes care of everything else for you.
 
 ```diff
 - public final class PetShopView extends PaginatedView<Pet>
 + public final class PetShopView extends View
 ```
 
-The way paging was defined has also changed, before we had specific methods for each type of paging: static, dynamic computed and dynamic asynchronous, we don't have that anymore. Now the type of paging will depend on what kind of data source you provide for the paging state.
+The way paging was defined has also changed, before we had specific methods for each type of paging: static, dynamic computed and dynamic asynchronous, we don't have that anymore. Now the **type of paging will depend on what kind of data source** you provide for the paging state.
 
 ## New State Management System
 The new state handling came to make the data handling experience inside the view more reactive, easy and explicit. 
