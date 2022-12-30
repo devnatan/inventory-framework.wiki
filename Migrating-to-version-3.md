@@ -55,6 +55,6 @@ The new state handling came to make the data handling experience inside the view
 
 Previously it was necessary to use a combination of `context.set`, `context.get` and `context.update` together to get and update data and this was a bit strange because the Inventory Framework was not specifically written for this so some things they just didn't work which led to several issues.
 
-See more about the new [State Management System](State-Management)
+[Learn more about the new State Management System](State-Management)
 
 ## Rewriting your views
