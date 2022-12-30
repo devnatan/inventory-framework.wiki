@@ -19,7 +19,7 @@ The first state of the IF is the mutable state, the "mutable" is not explicit in
 This state has atomic update and can be used for anything whose update will update the inventory container.
 
 ```kotlin
-MutableState<Int> counter = mutableState(0)
+MutableState<Int> counter = mutableState(0);
 
 counter.get(ctx); // 0
 counter.set(4, ctx);
