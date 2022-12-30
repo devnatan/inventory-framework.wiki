@@ -9,11 +9,16 @@ But things get complicated when it comes to adding features, fixing bugs and so 
 * [New State Management System](#new-state-management-system)
 
 ## Relocation
+
 Everything that was in the "me.saiintbrisson.minecraft" package has been moved to "me.devnatan.inventoryframework" and subpackages.
 
 An attempt has been made to preserve as many names as possible such as the root View name and context names to make relocation easier.
 
 ## Major changes
 
-## New State Management System
 
+
+## New State Management System
+The new state handling came to make the data handling experience inside the view more reactive, easy and explicit. 
+
+Previously it was necessary to use a combination of `context.set`, `context.get` and `context.update` together to get and update data and this was a bit strange because the Inventory Framework was not specifically written for this so some things they just didn't work which led to several issues.
