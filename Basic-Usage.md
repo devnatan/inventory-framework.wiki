@@ -19,8 +19,6 @@ class CoolView extends View {
 }
 ```
 
-> The naming recommendation for your views is that they be suffixed with "View".
-
 # Configuration
 To configure your view override the `onInit` method and modify the `config` parameter as you like.
 
