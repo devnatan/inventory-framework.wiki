@@ -1,36 +1,55 @@
-A "VirtualView" is the representation of an inventory with a number of lines that *can* contain items. There are several types of VirtualView such as regular views and context views. 
-
-To get started, lets create a simple Regular View. Just create a class and extend the *View* class.
+To get started, lets create a simple `View`. Just create a class and extend the *View* class.
 The default behavior of the view is to use the default type of the platform the server is running on.
+In this case the default behavior is a chest with 6 lines.
 
 <img src="https://user-images.githubusercontent.com/24600258/189505090-df0c0379-3804-4999-a4f7-4603100826e8.png" alt="Preview" align="right">
 
 ```java
-import me.saiintbrisson.minecraft.View;
+import me.devnatan.inventoryframework.View;
 
 class CoolView extends View {
 }
 ```
 
-In this case the default behavior is a chest with 6 lines.
-
 IF supports multiple platforms and multiple versions so the default behavior may differ.
 
-# Constructor override options
-You can override the constructor to add some options to this your view like:
-* **size**: The size of your view that can be in rows or the full size, `54` or `6` both works.
-* **title**: The title of your view.
-* **type**: The type of the view, like Hopper, Chest, something like this (default is chest).
+# Configuration
+To configure your view override the `onInit` method and modify the `config` parameter as you like.
 
 <img src="https://user-images.githubusercontent.com/24600258/189505040-90eeaf8c-c1df-4c7d-b80b-983ba1f121b0.png" alt="Preview" align="right">
 
 ```java
-import me.saiintbrisson.minecraft.View;
+import me.devnatan.inventoryframework.View;
 
 class CoolView extends View {
 
-    public CoolView() {
-        super(3, "Scooter Turtle");
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.title("Scooter Turtle")
+            .size(3)
+            .layout(...);
+    }
+
+}
+```
+
+### Inheritance
+You can inherit pre-made configurations from other places to reuse them in your view.
+
+```java
+static final ViewConfig defaultConfig = ViewConfigBuilder.create()
+    .title("Default title")
+    .cancelOnClick();
+```
+
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.inheritFrom(defaultConfig);
     }
 
 }
