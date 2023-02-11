@@ -1,6 +1,14 @@
-To get started, lets create a simple `View`. Just create a class and extend the *View* class.
-The default behavior of the view is to use the default type of the platform the server is running on.
-In this case the default behavior is a chest with 6 lines.
+Creating views in the Inventory Framework is simple and fast, but of course there are more advanced things to be learned over time. On this page you will learn only the basic functionality of a view.
+
+* [Configuration](#configuration)
+* [Rendering Items](#rendering-items)
+* [Interaction Handlers](#interaction-handlers)
+* [Registration](#registration)
+* [Open & Close](#open-and-close)
+
+Let's get started and create a simple view, just create a regular class and extend the `View` class.
+
+That's it, you have your view created. By default, the Inventory Framework creates a view without configuration using platform standards (for example: Bukkit), so a View without configuration on this platform will represent a chest with 3 lines.
 
 <img src="https://user-images.githubusercontent.com/24600258/189505090-df0c0379-3804-4999-a4f7-4603100826e8.png" alt="Preview" align="right">
 
@@ -11,7 +19,7 @@ class CoolView extends View {
 }
 ```
 
-IF supports multiple platforms and multiple versions so the default behavior may differ.
+> The naming recommendation for your views is that they be suffixed with "View".
 
 # Configuration
 To configure your view override the `onInit` method and modify the `config` parameter as you like.
