@@ -6,11 +6,11 @@ Creating views in the Inventory Framework is simple and fast, but of course ther
 * [Registration](#registration)
 * [Open & Close](#open-and-close)
 
+<img src="https://user-images.githubusercontent.com/24600258/189505090-df0c0379-3804-4999-a4f7-4603100826e8.png" alt="Preview" align="right">
+
 Let's get started and create a simple view, just create a regular class and extend the `View` class.
 
 That's it, you have your view created. By default, the Inventory Framework creates a view without configuration using platform standards (for example: Bukkit), so a View without configuration on this platform will represent a chest with 3 lines.
-
-<img src="https://user-images.githubusercontent.com/24600258/189505090-df0c0379-3804-4999-a4f7-4603100826e8.png" alt="Preview" align="right">
 
 ```java
 import me.devnatan.inventoryframework.View;
