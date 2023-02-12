@@ -16,6 +16,4 @@ viewFrame.install(History)
 ```
 
 ## Usage
-```java
-onResume()
-```
+TBD
