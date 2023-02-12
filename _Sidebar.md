@@ -17,7 +17,7 @@
 * Opening and Closing
 * Registration
 * Navigating Between Views
-* [History Feature](#history)
+* [History Feature](History-Feature)
 
 ## Advanced
 * Kotlin DSL
