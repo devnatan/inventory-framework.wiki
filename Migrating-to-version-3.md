@@ -4,14 +4,6 @@ To give you an idea, it has working code from 2016 using the first version of In
 
 But things get complicated when it comes to adding features, fixing bugs and so on, so now we have version 3.
 
-* [Relocation](#relocation)
-* [Platform Features](#platform-features)
-* [Lombok-compatible API design](#lombok-compatible-api-design)
-* [Extensibility](#extensability)
-* [Pagination Changes](#pagination-changes)
-* [New State Management System](#new-state-management-system)
-* [Rewriting your views](#rewriting-your-views)
-
 ## Relocation
 
 Everything that was in the "me.saiintbrisson.minecraft" package has been moved to "me.devnatan.inventoryframework" and subpackages.
