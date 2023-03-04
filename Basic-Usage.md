@@ -56,7 +56,7 @@ class CoolView extends View {
 
     @Override
     public void onOpen(OpenContext ctx) {
-        ctx.setTitle(format("Hi, %s!", ctx.getPlayer().getName()));
+        ctx.setTitle("Hi, " + ctx.getPlayer().getName() + "!");
     }
 
 }
