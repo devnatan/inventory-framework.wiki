@@ -51,6 +51,7 @@ IF supports several types of inventory, it is also possible to change them in th
 
 ```java
 import me.devnatan.inventoryframework.View;
+import me.devnatan.inventoryframework.ViewType;
 
 class CoolView extends View {
 
