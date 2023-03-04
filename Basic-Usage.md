@@ -14,7 +14,7 @@ class CoolView extends View {
 }
 ```
 
-When there is no explicitly defined configuration for your view, IF creates an inventory using the current platform standards (Bukkit, Sponge, etc)
+###### *When there is no explicitly defined configuration for your view, IF creates an inventory using the current platform standards (Bukkit, Sponge, etc)*
 
 Configuration is done through the `onInit(ViewConfigBuilder config)` function, override this function to configure your view.
 
