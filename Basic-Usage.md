@@ -15,7 +15,7 @@ class CoolView extends View {
 
 Configuration is done through the `onInit(ViewConfigBuilder config)` function, override this function to configure your view.
 
-<img src="https://user-images.githubusercontent.com/24600258/222913362-d3a60d29-dc7f-4aef-9447-03f8315e3bc8.png" alt="Preview" align="right">
+<img src="https://user-images.githubusercontent.com/24600258/222913542-cb48a56b-3e99-452a-b6f9-800e3be34cfa.png" alt="Preview" align="right">
 
 ```java
 import me.devnatan.inventoryframework.View;
@@ -24,7 +24,7 @@ class CoolView extends View {
 
     @Override
     public void onInit(ViewConfigBuilder config) {
-        config.size(6);
+        config.size(5);
     }
 
 }
