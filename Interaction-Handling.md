@@ -26,7 +26,21 @@ class CoolView extends View {
 }
 ```
 
-Also called in interactions of the player's own inventory, it is possible to distinguish which inventory was clicked using `isOnEntityContainer()`.
+The IF by default gives you an option for these cases of cancellation that it is quite common, so it is possible to define them in the configuration.
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+	config.cancelOnClick();
+    }
+
+}
+```
+
+Interaction handlers are also called in interactions of the player's own inventory, it is possible to distinguish which inventory was clicked using `isOnEntityContainer()`.
 ```java
 import me.devnatan.inventoryframework.View;
 
@@ -51,10 +65,12 @@ import me.devnatan.inventoryframework.View;
 class CoolView extends View {
 
     @Override
-    public void onFirstRender(RenderContext ctx) {
-	ctx.firstSlot(new ItemStack(Material.DIAMOND))
+    public void onFirstRender(RenderContext render) {
+	render.firstSlot(new ItemStack(Material.DIAMOND))
 	    .onClick(click -> click.getPlayer().sendMessage("Clicked on diamond"));
     }
+
+}
 ```
 
 Item individual click handlers can also be cancelled
@@ -64,7 +80,49 @@ import me.devnatan.inventoryframework.View;
 class CoolView extends View {
 
     @Override
-    public void onFirstRender(RenderContext ctx) {
-	ctx.firstSlot(new ItemStack(Material.DIAMOND)).cancelOnClick();
+    public void onFirstRender(RenderContext render) {
+	render.firstSlot(new ItemStack(Material.DIAMOND)).cancelOnClick();
     }
+
+}
+```
+
+Individual de-cancellation is also supported in cases where there is global de-cancellation but you don't want it to be cancelled for a specific item.
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+	config.cancelOnClick();
+    }
+
+    @Override
+    public void onFirstRender(RenderContext render) {
+	render.firstSlot(new ItemStack(Material.DIAMOND)).onClick(click -> click.setCancelled(false));
+    }
+
+}
+```
+
+Use the global handler to de-cancel specific (numeric) slots.
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+	config.cancelOnClick();
+    }
+
+    @Override
+    public void onClick(SlotClickContext ctx) {
+        // allow interactions on slot 4
+	if (ctx.getClickedSlot() == 4)
+            ctx.setCancelled(false);
+    }
+
+}
 ```
