@@ -6,12 +6,6 @@ States are used to store data from a context. Previously, this data was obtained
 
 ###### States API is experimental and is not subject to the general compatibility guarantees, such API may be changed or may be removed completely in any further release.
 
-* [Mutable State](#mutable-state)
-* [Computed State](#computed-state)
-* [Lazy State](#lazy-state)
-* [Initial State](#initial-state)
-* [Migrating from `get/set` to states](#migrating-from-get-set-to-states)
-
 ## Mutable State
 
 The first state of the IF is the mutable state, the "mutable" is not explicit in its declaration because the developer is expected to use a mutable state most of the time.
