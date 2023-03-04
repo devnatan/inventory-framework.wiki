@@ -39,6 +39,8 @@ final class MyPlugin extends JavaPlugin {
 }
 ```
 
+###### As soon as you register a ViewFrame it is available in Bukkit's ServicesManager in case you need to access it from elsewhere.
+
 Now you can open your view for a player, for that, access your ViewFrame instance and call the `open` function.
 ```java
 viewFrame.open(MyView.class, player);
@@ -64,7 +66,5 @@ final class MyPlugin extends JavaPlugin implements Listener {
     
 }
 ```
-
-##### As soon as you register a ViewFrame it is available in Bukkit's ServicesManager in case you need to access it from elsewhere.
 
 There is a function called `unregister` in ViewFrame for dynamic unregistering, it is not necessary that you call it in `onDisable` the IF already does it automatically.
