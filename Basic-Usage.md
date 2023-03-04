@@ -2,7 +2,7 @@ Creating views in the Inventory Framework is pretty simple, but of course there 
 
 ## Getting Started
 
-<img src="https://user-images.githubusercontent.com/24600258/222912758-9b20e58a-a639-45fd-9bf1-dd055043105b.png" alt="Preview" align="right">
+<img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
 
 Let's get started and create a simple view, just create a regular class and extend the `View` class.
 
@@ -16,9 +16,9 @@ class CoolView extends View {
 
 When there is no explicitly defined configuration for your view, IF creates an inventory using the current platform standards (Bukkit, Sponge, etc)
 
-To configure your view override the `onInit` method and modify the `config` parameter as you like.
+Configuration is done through the `onInit(ViewConfigBuilder config)` function, override this function to configure your view.
 
-<img src="https://user-images.githubusercontent.com/24600258/189505040-90eeaf8c-c1df-4c7d-b80b-983ba1f121b0.png" alt="Preview" align="right">
+<img src="https://user-images.githubusercontent.com/24600258/222913362-d3a60d29-dc7f-4aef-9447-03f8315e3bc8.png" alt="Preview" align="right">
 
 ```java
 import me.devnatan.inventoryframework.View;
@@ -27,9 +27,7 @@ class CoolView extends View {
 
     @Override
     public void onInit(ViewConfigBuilder config) {
-        config.title("Scooter Turtle")
-            .size(3)
-            .layout(...);
+        config.size(6);
     }
 
 }
