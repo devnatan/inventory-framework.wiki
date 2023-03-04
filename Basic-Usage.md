@@ -102,6 +102,42 @@ class CoolView extends View {
 }
 ```
 
+## Adding items
+
+To add items to the inventory, override the `onFirstRender` function and use the methods suffixed with `slot`.
+
+<img src="https://user-images.githubusercontent.com/24600258/222915384-8ec018d3-78e2-4f96-a6b5-b2869b719995.png" alt="Preview" align="right">
+
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onFirstRender(RenderContext ctx) {
+        ctx.slot(4, new ItemStack(Material.EGG));
+    }
+
+}
+```
+
+It is also possible to define the position of the item based on row and column.
+
+<img src="https://user-images.githubusercontent.com/24600258/222915548-7a588801-fe8a-4b67-8ec6-304b7a22e11e.png" alt="Preview" align="right">
+
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onFirstRender(RenderContext ctx) {
+        ctx.slot(2, 5, new ItemStack(Material.EGG));
+    }
+
+}
+```
+
 # Putting items
 
 To put items in your view, you can put them in the view constructor using the `slot` method. There
