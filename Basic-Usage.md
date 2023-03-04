@@ -123,7 +123,7 @@ class CoolView extends View {
 
 It is also possible to define the position of the item based on row and column.
 
-<img src="https://user-images.githubusercontent.com/24600258/222915548-7a588801-fe8a-4b67-8ec6-304b7a22e11e.png" alt="Preview" align="right">
+<img src="https://user-images.githubusercontent.com/24600258/222915581-81475a4f-99ef-45e8-be13-be95cae4981b.png" alt="Preview" align="right">
 
 ```java
 import me.devnatan.inventoryframework.View;
@@ -133,6 +133,47 @@ class CoolView extends View {
     @Override
     public void onFirstRender(RenderContext ctx) {
         ctx.slot(2, 5, new ItemStack(Material.EGG));
+    }
+
+}
+```
+
+In case you need to add an item to the first or last slot of the inventory, using the `firstSlot` and `lastSlot`.
+
+<img src="https://user-images.githubusercontent.com/24600258/222915740-ea2e2d68-7cc2-434c-a17b-a0183f086aa2.png" alt="Preview" align="right">
+
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onFirstRender(RenderContext ctx) {
+        ctx.firstSlot(new ItemStack(Material.EGG));
+	ctx.lastSlot(new ItemStack(Material.EGG));
+    }
+
+}
+```
+
+Using these functions is **highly recommended** as this function is **based on the container's settings** and is **self-adaptive**, i.e. if you change the type or size of the container or have a conditionally defined size this function **will always set the item in the right place**.
+
+<img src="https://user-images.githubusercontent.com/24600258/222915811-a7ecfec5-600d-4a0d-8d88-cc0364aef8a7.png" alt="Preview" align="right">
+
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.type(ViewType.HOPPER);
+    }
+
+    @Override
+    public void onFirstRender(RenderContext ctx) {
+        ctx.firstSlot(new ItemStack(Material.EGG));
+	ctx.lastSlot(new ItemStack(Material.EGG));
     }
 
 }
