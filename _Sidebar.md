@@ -10,8 +10,6 @@
 * [Pagination](Pagination)
 * Scheduled Updates
 * [Error Handling](Error-Handling)
-* Opening and Closing
-* Registration
 * Navigating Between Views
 * [History Feature](History-Feature)
 
