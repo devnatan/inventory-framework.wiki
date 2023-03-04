@@ -106,6 +106,8 @@ class CoolView extends View {
 
 To add items to the inventory, override the `onFirstRender` function and use the methods suffixed with `slot`.
 
+Item definition functions return a constructor used for [handling interactions](Interaction-Handling) and other things.
+
 <img src="https://user-images.githubusercontent.com/24600258/222915384-8ec018d3-78e2-4f96-a6b5-b2869b719995.png" alt="Preview" align="right">
 
 ```java
