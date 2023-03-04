@@ -5,13 +5,9 @@
 
 ## User Guide
 * [Basic Usage](Basic-Usage)
-* [Interaction Handling](#interaction-handling)
 * [State Management](State-Management)
 * Layouts
 * [Pagination](Pagination)
-* [Pagination (legacy)](Old-Pagination)
-* [Shared Contexts](Shared-Contexts)
-* Emitting and Listening Events (Event Bus)
 * Scheduled Updates
 * [Error Handling](Error-Handling)
 * Opening and Closing
