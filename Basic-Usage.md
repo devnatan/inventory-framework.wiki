@@ -45,6 +45,23 @@ class CoolView extends View {
 }
 ```
 
+IF supports several types of inventory, it is also possible to change them in the configuration. Use `type(ViewType)` on `onInit` and `setType(ViewType)` on `onOpen`
+
+<img src="https://user-images.githubusercontent.com/24600258/222915151-be5dcc80-f668-415e-b77b-e1912a9d1558.png" alt="Preview" align="right">
+
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.type(ViewType.HOPPER);
+    }
+
+}
+```
+
 It is possible to conditionally configure inventory title, size and type via the `onOpen` function, which is called before the inventory is displayed or created for a player.
 
 <img src="https://user-images.githubusercontent.com/24600258/222914518-585be02a-97c3-4a13-9529-57ad94bb5ecf.png" alt="Preview" align="right">
