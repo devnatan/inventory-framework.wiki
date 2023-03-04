@@ -1,6 +1,4 @@
-There are global and component-specific interaction treatments (items are components).
-
-This will send a message whenever the player interacts with the inventory.
+This example will send a message whenever the player interacts with the inventory.
 ```java
 import me.devnatan.inventoryframework.View;
 
