@@ -74,8 +74,8 @@ import me.devnatan.inventoryframework.View;
 class CoolView extends View {
 
     @Override
-    public void onOpen(OpenContext ctx) {
-        ctx.setTitle("Hi, " + ctx.getPlayer().getName() + "!");
+    public void onOpen(OpenContext open) {
+        open.setTitle("Hi, " + ctx.getPlayer().getName() + "!");
     }
 
 }
@@ -114,8 +114,8 @@ import me.devnatan.inventoryframework.View;
 class CoolView extends View {
 
     @Override
-    public void onFirstRender(RenderContext ctx) {
-        ctx.slot(4, new ItemStack(Material.EGG));
+    public void onFirstRender(RenderContext render) {
+        render.slot(4, new ItemStack(Material.EGG));
     }
 
 }
@@ -131,8 +131,8 @@ import me.devnatan.inventoryframework.View;
 class CoolView extends View {
 
     @Override
-    public void onFirstRender(RenderContext ctx) {
-        ctx.slot(2, 5, new ItemStack(Material.EGG));
+    public void onFirstRender(RenderContext render) {
+        render.slot(2, 5, new ItemStack(Material.EGG));
     }
 
 }
@@ -148,9 +148,9 @@ import me.devnatan.inventoryframework.View;
 class CoolView extends View {
 
     @Override
-    public void onFirstRender(RenderContext ctx) {
-        ctx.firstSlot(new ItemStack(Material.EGG));
-	ctx.lastSlot(new ItemStack(Material.EGG));
+    public void onFirstRender(RenderContext render) {
+        render.firstSlot(new ItemStack(Material.EGG));
+	render.lastSlot(new ItemStack(Material.EGG));
     }
 
 }
@@ -171,9 +171,9 @@ class CoolView extends View {
     }
 
     @Override
-    public void onFirstRender(RenderContext ctx) {
-        ctx.firstSlot(new ItemStack(Material.EGG));
-	ctx.lastSlot(new ItemStack(Material.EGG));
+    public void onFirstRender(RenderContext render) {
+        render.firstSlot(new ItemStack(Material.EGG));
+	render.lastSlot(new ItemStack(Material.EGG));
     }
 
 }
@@ -218,34 +218,6 @@ class CoolView extends View {
 
 }
 ```
-
-# Putting items
-
-To put items in your view, you can put them in the view constructor using the `slot` method. There
-are variations of this method you can use, such as:
-
-* ***slot(n)*** at a specified position.
-* ***slot(row, column)*** at `row` and the `column` position.
-* ***firstSlot()*** in the first slot.
-* ***lastSlot()*** in the last slot.
-* [***availableSlot()***](https://github.com/DevNatan/inventory-framework/wiki/Learning-the-Basics#available-slot-fill-v254-beta) in the next available slot (like Inventory's addItem)
-
-<img src="https://user-images.githubusercontent.com/24600258/189505445-928e4cb0-6200-4fab-9cab-8df6d9ca29c9.png" alt="Preview" align="right">
-
-```java
-import me.saiintbrisson.minecraft.View;
-
-class CoolView extends View {
-
-    public CoolView() {
-        super("Scooter Turtle");
-        slot(3, 5, new ItemStack(Material.DIAMOND));
-    }
-
-}
-```
-
-> Slot assignment methods return the position where the item was placed.
 
 # Built-In Options
 
