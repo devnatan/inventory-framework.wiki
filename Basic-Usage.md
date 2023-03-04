@@ -179,6 +179,46 @@ class CoolView extends View {
 }
 ```
 
+Through the `availableSlot` function you can resemble the behavior of the `Inventory.addItem` of Bukkit that sets the item in the next available slot of the inventory.
+
+But, this function does more than just that, it adapts to your view conditions, for example: if you have a layout it sets the item in the next available slot in the layout, now, if you have pagination it sets the item in the next available slot respecting paging limits.
+
+<img src="https://user-images.githubusercontent.com/24600258/222916124-03344bb2-10a0-4c0e-b8ec-c595d07342f4.png" alt="Preview" align="right">
+
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onFirstRender(RenderContext render) {
+        render.firstSlot(new ItemStack(Material.EGG));
+        render.availableSlot(new ItemStack(Material.DIAMOND));
+    }
+
+}
+```
+
+It is especially useful in cases where there is a series of data to be iterated and defined items from this data.
+
+<img src="https://user-images.githubusercontent.com/24600258/222916309-c3ed8e20-5d94-415c-bd47-b4083a86d2f8.png" alt="Preview" align="right">
+
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onFirstRender(RenderContext render) {
+        render.slot(1, new ItemStack(Material.EGG)); // will not be ignored in the iteration below
+
+        for (int i = 1; i <= 5; i++) {
+            render.availableSlot(new ItemStack(Material.DIAMOND, i));
+    }
+
+}
+```
+
 # Putting items
 
 To put items in your view, you can put them in the view constructor using the `slot` method. There
