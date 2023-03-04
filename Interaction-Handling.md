@@ -1,9 +1,5 @@
 There are global and component-specific interaction treatments (items are components).
 
-* [Global](#global)
-* [Individual (per-item)](#per-item)
-
-## Global
 This will send a message whenever the player interacts with the inventory.
 ```java
 import me.devnatan.inventoryframework.View;
@@ -13,6 +9,20 @@ class CoolView extends View {
     @Override
     public void onClick(SlotClickContext slotClick) {
         slotClick.getPlayer().sendMessage("Clicked on " + slotClick.getClickedSlot());
+    }
+
+}
+```
+
+Global clicking can be canceled to prevent player interaction with an item.
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onClick(SlotClickContext slotClick) {
+        slotClick.setCancelled(true);
     }
 
 }
@@ -36,7 +46,6 @@ class CoolView extends View {
 }
 ```
 
-## Individual
 Items have a series of options related to interaction treatment, it is possible to define them individually for each of them
 ```java
 import me.devnatan.inventoryframework.View;
@@ -48,3 +57,16 @@ class CoolView extends View {
 	ctx.firstSlot(new ItemStack(Material.DIAMOND))
 	    .onClick(click -> click.getPlayer().sendMessage("Clicked on diamond"));
     }
+```
+
+Item individual click handlers can also be cancelled
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onFirstRender(RenderContext ctx) {
+	ctx.firstSlot(new ItemStack(Material.DIAMOND)).cancelOnClick();
+    }
+```
