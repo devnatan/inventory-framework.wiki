@@ -62,8 +62,7 @@ class CoolView extends View {
 }
 ```
 
-### Inheritance
-You can inherit pre-made configurations from other places to reuse them in your view.
+You can also inherit pre-made configurations from other places to reuse them in your view.
 
 ```java
 static final ViewConfig defaultConfig = ViewConfigBuilder.create()
