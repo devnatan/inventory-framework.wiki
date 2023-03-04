@@ -128,4 +128,4 @@ class CoolView extends View {
 ```
 
 ## Next Topics
-Learn about [State Management](State-Management) to manipulate data.
+Learn about [State Management](State-Management) to manipulate data in interaction handlers.
