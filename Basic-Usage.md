@@ -220,3 +220,6 @@ class CoolView extends View {
 
 }
 ```
+
+## Next Topics
+See also about [Interaction Handling](Interaction-Handling).
