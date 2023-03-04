@@ -1,10 +1,6 @@
 Creating views in the Inventory Framework is pretty simple, but of course there are more advanced things to be learned over time. On this page you will learn only the basic functionality of a view.
 
-* [Configuration](#configuration)
-* [Rendering Items](#rendering-items)
-* [Interaction Handlers](#interaction-handlers)
-* [Registration](#registration)
-* [Open & Close](#open-and-close)
+## Getting Started
 
 <img src="https://user-images.githubusercontent.com/24600258/189505090-df0c0379-3804-4999-a4f7-4603100826e8.png" alt="Preview" align="right">
 
@@ -19,7 +15,8 @@ class CoolView extends View {
 }
 ```
 
-# Configuration
+---
+
 To configure your view override the `onInit` method and modify the `config` parameter as you like.
 
 <img src="https://user-images.githubusercontent.com/24600258/189505040-90eeaf8c-c1df-4c7d-b80b-983ba1f121b0.png" alt="Preview" align="right">
