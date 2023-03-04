@@ -2,12 +2,11 @@ Creating views in the Inventory Framework is pretty simple, but of course there 
 
 ## Getting Started
 
-<img src="https://user-images.githubusercontent.com/24600258/189505090-df0c0379-3804-4999-a4f7-4603100826e8.png" alt="Preview" align="right">
+<img src="https://user-images.githubusercontent.com/24600258/222912758-9b20e58a-a639-45fd-9bf1-dd055043105b.png" alt="Preview" align="right">
 
 Let's get started and create a simple view, just create a regular class and extend the `View` class.
 
-That's it, you have your view created. By default, the Inventory Framework **creates a view without configuration using platform standards**, so a view without configuration on Bukkit platform will represent a chest with 3 lines.
-
+That's it, you have your view created.
 ```java
 import me.devnatan.inventoryframework.View;
 
@@ -15,7 +14,7 @@ class CoolView extends View {
 }
 ```
 
----
+When there is no explicitly defined configuration for your view, IF creates an inventory using the current platform standards (Bukkit, Sponge, etc)
 
 To configure your view override the `onInit` method and modify the `config` parameter as you like.
 
