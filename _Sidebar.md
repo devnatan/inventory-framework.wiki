@@ -2,6 +2,7 @@
 * [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
 * [Migrating to version 3](Migrating-to-version-3)
 * [Basic Usage](Basic-Usage)
+* [Registration, Open and Close](Registration,-Open-and-Close)
 * [Interaction Handling](Interaction-Handling)
 * [State Management](State-Management)
 * Layouts
