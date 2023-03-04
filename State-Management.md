@@ -1,10 +1,6 @@
 States are used to store data from a context. Previously, this data was obtained and defined through the `get/set` of a context using strings as keys, like a map. 
 
-* **Typed**: No more guessing the type every time you get it.
-* **Centralized**: Only one way to get status for multiple sources like [shared contexts](Shared-Contexts).
-* **Reactive**: Update a state and everything dependent on it automatically update.
-
-###### States API is experimental and is not subject to the general compatibility guarantees, such API may be changed or may be removed completely in any further release.
+States API is experimental and is not subject to the general compatibility guarantees, such API may be changed or may be removed completely in any further release.
 
 ## Mutable State
 
