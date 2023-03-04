@@ -1,9 +1,6 @@
-## Welcome
-* [Introduction](https://github.com/DevNatan/inventory-framework/wiki)
+## User Guide
 * [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
 * [Migrating to version 3](Migrating-to-version-3)
-
-## User Guide
 * [Basic Usage](Basic-Usage)
 * [State Management](State-Management)
 * Layouts
