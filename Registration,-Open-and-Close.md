@@ -40,8 +40,6 @@ final class MyPlugin extends JavaPlugin {
 ```
 
 Now you can open your view for a player, for that, access your ViewFrame instance and call the `open` function.
-
-The signature is as follows:
 ```java
 viewFrame.open(MyView.class, player);
 ```
@@ -66,3 +64,5 @@ final class MyPlugin extends JavaPlugin implements Listener {
     
 }
 ```
+
+There is a function called `unregister` in ViewFrame for dynamic unregistering, it is not necessary that you call it in `onDisable` the IF already does it automatically.
