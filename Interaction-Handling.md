@@ -1,5 +1,9 @@
 There are global and component-specific interaction treatments (items are components).
 
+* [Global](#global)
+* [Individual (per-item)](#per-item)
+
+## Global
 This will send a message whenever the player interacts with the inventory.
 ```java
 import me.devnatan.inventoryframework.View;
@@ -32,6 +36,7 @@ class CoolView extends View {
 }
 ```
 
+## Individual
 Items have a series of options related to interaction treatment, it is possible to define them individually for each of them
 ```java
 import me.devnatan.inventoryframework.View;
