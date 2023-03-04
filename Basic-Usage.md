@@ -1,7 +1,5 @@
 Creating views in the Inventory Framework is pretty simple, but of course there are more advanced things to be learned over time. On this page you will learn only the basic functionality of a view.
 
-## Getting Started
-
 Let's get started and create a simple view, just create a regular class and extend the `View` class.
 
 <img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
