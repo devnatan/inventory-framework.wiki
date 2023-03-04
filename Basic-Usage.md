@@ -30,6 +30,38 @@ class CoolView extends View {
 }
 ```
 
+<img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
+
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.title("Octopus");
+    }
+
+}
+```
+
+It is possible to conditionally configure inventory title, size and type via the `onOpen` function, which is called before the inventory is displayed or created for a player.
+
+<img src="https://user-images.githubusercontent.com/24600258/222914518-585be02a-97c3-4a13-9529-57ad94bb5ecf.png" alt="Preview" align="right">
+
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onOpen(OpenContext ctx) {
+        ctx.setTitle(format("Hi, %s!", ctx.getPlayer().getName()));
+    }
+
+}
+```
+
 ### Inheritance
 You can inherit pre-made configurations from other places to reuse them in your view.
 
