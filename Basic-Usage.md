@@ -45,7 +45,7 @@ class CoolView extends View {
 }
 ```
 
-IF supports several types of inventory, it is also possible to change them in the configuration. Use `type(ViewType)` on `onInit` and `setType(ViewType)` on `onOpen`
+IF supports several types of inventory, it is also possible to change them in the configuration.
 
 <img src="https://user-images.githubusercontent.com/24600258/222915151-be5dcc80-f668-415e-b77b-e1912a9d1558.png" alt="Preview" align="right">
 
