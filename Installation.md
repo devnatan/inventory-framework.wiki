@@ -1,8 +1,6 @@
 Before get started, make sure you have the [JitPack repository](https://jitpack.io) included in your
 build configuration.
 
-[![Jitpack](https://jitpack.io/v/DevNatan/inventory-framework.svg)](https://jitpack.io/#DevNatan/inventory-framework)
-
 ```groovy
 repositories {
     maven { url 'https://jitpack.io' }
