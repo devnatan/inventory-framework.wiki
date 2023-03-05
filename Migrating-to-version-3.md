@@ -99,7 +99,7 @@ public final class PetShopView extends View {
 ### Layout pattern, pagination source
 ###### Before (defined on onRender)
 ```java
-public final class PetShopView extends View {
+public final class PetShopView extends PaginatedView<...> {
 
     @Override
     public void onRender(ViewContext context) {
@@ -142,13 +142,13 @@ public final class PetShopView extends View {
 }
 ```
 
-###### After (no more construtor)
+###### After (no more construtor, only onFirstRender)
 From now on it is only possible to define items in `onFirstRender`. There is no longer any other possible way to define items.
 ```java
 public final class PetShopView extends View {
 
     @Override
-    public void onRender(RenderContext render) {
+    public void onFirstRender(RenderContext render) {
         render.slot(4, 3, new ItemStack(Material.GOLD_INGOT)).closeOnClick();
         render.firstSlot().rendered(() -> new ItemStack(Material.DIAMOND)));
         render.availableSlot(new ItemStack(Material.GOLDEN_AXE));
