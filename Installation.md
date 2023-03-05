@@ -33,7 +33,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation 'com.github.DevNatan:inventory-framework-bukkit:2.5.4-rc.1'
+    implementation 'com.github.DevNatan:inventory-framework-bukkit-api:2.5.4-rc.1'
 }
 ```
 
