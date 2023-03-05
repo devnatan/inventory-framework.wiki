@@ -56,7 +56,7 @@ Previously, options like title, size and type of the inventory were defined in t
 * `onInit` used to set view properties, configure and apply external features, called BEFORE initialization.
 * `onRender` used to define the view items, only once.
 
-#### Options
+### Root Options
 
 ###### Before (root functions are accessible)
 ```java
@@ -68,16 +68,91 @@ public final class PetShopView extends View {
         setLayout(...);
     }
 
+    @Override
+    public void onOpen(OpenViewContext context) {
+        // context-specific
+        context.setContainerTitle("Hello world!");
+    }
+
 }
 ```
 
 ###### After (root functions do not exist, defined only once in configuration)
+For root options use `onInit`, for context-specific options use `modifyConfig()` on `onOpen`
 ```java
 public final class PetShopView extends View {
 
     @Override
-    public void onInit() {
-        withConfig(4, "Pet Shop").cancelOnClick().layout(...);
+    public void onInit(ViewConfigBuilder config) {
+        config.title("Pet Shop").size(4).cancelOnClick().layout(...);
+    }
+
+    @Override
+    public void onOpen(OpenContext open) {
+         // context-specific
+         open.modifyConfig().title("Hello World!");
+    }
+
+}
+```
+
+### Layout pattern, pagination source
+###### Before (defined on onRender)
+```java
+public final class PetShopView extends View {
+
+    @Override
+    public void onRender(ViewContext context) {
+        context.setLayout("...");
+        context.paginated().setSource(...);
+    }
+
+}
+```
+
+###### After (defined onOpen with `modifyConfig()`)
+```java
+public final class PetShopView extends View {
+
+    @Override
+    public void onOpen(OpenContext open) {
+        open.modifyConfig().layout("...");
+    }
+
+}
+```
+
+Pagination now uses [State Management](State-Management), please see [Pagination](Pagination) page on Wiki to learn more about the new way to paginate your views.
+
+### Items renderization
+###### Before (defined on constructor and onRender)
+```java
+public final class PetShopView extends View {
+
+    public PetShopView() {
+        super("Pet Shop");
+        slot(4, 3, new ItemStack(Material.GOLD_INGOT)).closeOnClick();
+        firstSlot().onRender(render -> render.setItem(new ItemStack(Material.DIAMOND)));
+    }
+
+    @Override
+    public void onRender(ViewContext context) {
+        context.availableSlot(new ItemStack(Material.GOLDEN_AXE));
+    }
+
+}
+```
+
+###### After (no more construtor)
+From now on it is only possible to define items in `onFirstRender`. There is no longer any other possible way to define items.
+```java
+public final class PetShopView extends View {
+
+    @Override
+    public void onRender(RenderContext render) {
+        render.slot(4, 3, new ItemStack(Material.GOLD_INGOT)).closeOnClick();
+        render.firstSlot().rendered(() -> new ItemStack(Material.DIAMOND)));
+        render.availableSlot(new ItemStack(Material.GOLDEN_AXE));
     }
 
 }
