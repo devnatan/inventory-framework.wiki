@@ -130,7 +130,6 @@ Pagination now uses [State Management](State-Management), please see [Pagination
 public final class PetShopView extends View {
 
     public PetShopView() {
-        super("Pet Shop");
         slot(4, 3, new ItemStack(Material.GOLD_INGOT)).closeOnClick();
         firstSlot().onRender(render -> render.setItem(new ItemStack(Material.DIAMOND)));
     }
