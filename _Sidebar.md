@@ -1,6 +1,6 @@
+### [Migrating to version 3](Migrating-to-version-3)
 ## User Guide
 * [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
-* [Migrating to version 3](Migrating-to-version-3)
 * [Basic Usage](Basic-Usage)
 * [Layouts/Masks](Layouts)
 * [Interaction Handling](Interaction-Handling)
