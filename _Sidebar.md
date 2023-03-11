@@ -12,6 +12,7 @@
 * [History Feature](History-Feature)
 
 ## Advanced
+* Tooling: IntelliJ Plugin
 * Kotlin DSL
 * [Exceptions](Exceptions)
 * Platform-aware Functionalities
