@@ -3,6 +3,8 @@ Welcome to the inventory-framework wiki!
 **IF** (**I**nventory **F**ramework) is a Bukkit Inventory API framework that allows you to create custom inventories
 with varied interaction treatments that would be almost impossible to create manually by the developer and you'll learn about how IF works internally and how to use it in your projects.
 
+#### [Learn how to migrate your code to v3.0.0](Migrating-to-version-3)
+
 ## Resources
 * [Installation](Installation)
 * [Basic Usage](Basic-Usage)
