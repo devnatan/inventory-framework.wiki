@@ -11,7 +11,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-There are some rules that you need to follow before defining a layout:
+###### Rules for defining a layout
 1. Layout is a `String` array, the size of this array **must be the same number of rows as the inventory**.
 2. Each `String` in the array **must be the length of the number of columns in the inventory**.
 3. There is a reserved character `O` which is the character that represents an item that will be **filled by other view components** such as: pagination and the function `availableSlot(...)` from `onFirstRender`.
