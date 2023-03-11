@@ -62,11 +62,9 @@ class CoolView extends View {
 }
 ```
 
-<br/>
+It is possible to conditionally configure inventory title, size and type via the `onOpen` function, which is called before the inventory is displayed or created for a player.
 
 <img src="https://user-images.githubusercontent.com/24600258/222914518-585be02a-97c3-4a13-9529-57ad94bb5ecf.png" alt="Preview" align="right">
-
-It is possible to conditionally configure inventory title, size and type via the `onOpen` function, which is called before the inventory is displayed or created for a player.
 
 ```java
 import me.devnatan.inventoryframework.View;
