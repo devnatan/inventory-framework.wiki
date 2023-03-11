@@ -9,7 +9,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-#### Rules for defining a layout
+## Rules
 1. Layout is a `String` array, the size of this array **must be the same number of rows as the inventory**.
 2. Each `String` in the array **must be the length of the number of columns in the inventory**.
 3. There is a reserved character `'O'` which is the character that represents an item that will be **filled by other view components** such as: pagination and the function `availableSlot(...)` from `onFirstRender`.
@@ -59,5 +59,5 @@ class LayeredView extends View {
 }
 ```
 
-## Priority over other components
+## Usage by other components
 Layouts **take precedence over other components** and are also used to determine the position of other components on the screen e.g. pagination. If there is **a view with pagination & layout**, pagination **will use the layout to define the position of the current page items**.
