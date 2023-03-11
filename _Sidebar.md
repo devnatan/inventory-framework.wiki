@@ -1,4 +1,3 @@
-### [Migrating to version 3](Migrating-to-version-3)
 ## User Guide
 * [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
 * [Basic Usage](Basic-Usage)
