@@ -37,8 +37,7 @@ class LayeredView extends View {
 }
 ```
 
-But **you are not limited to the `'O'` character** and the `availableSlot(...)` function, you can define any character you want in the layout.\
-Use the `layoutSlot(...)` function to define items that represent a character in the layout.
+But **you are not limited to the `'O'` character** and the `availableSlot(...)` function, you can define any character you want in the layout. Use the `layoutSlot(...)` function to define items that represent a character in the layout.
 
 <img src="https://user-images.githubusercontent.com/24600258/224503728-e8f75df1-78bd-4a9d-87b8-95d214e67a9b.png" alt="Preview" align="right">
 
