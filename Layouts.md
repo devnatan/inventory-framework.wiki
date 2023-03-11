@@ -14,9 +14,7 @@ public void onInit(ViewConfigBuilder config) {
 #### Rules for defining a layout
 1. Layout is a `String` array, the size of this array **must be the same number of rows as the inventory**.
 2. Each `String` in the array **must be the length of the number of columns in the inventory**.
-3. There is a reserved character `O` which is the character that represents an item that will be **filled by other view components** such as: pagination and the function `availableSlot(...)` from `onFirstRender`.
-
-**Let's write a simple layout**
+3. There is a reserved character `'O'` which is the character that represents an item that will be **filled by other view components** such as: pagination and the function `availableSlot(...)` from `onFirstRender`.
 
 <img src="https://user-images.githubusercontent.com/24600258/224503337-f413ca61-231f-499d-b262-b6d5a1f683cb.png" alt="Preview" align="right">
 
@@ -35,6 +33,31 @@ class LayeredView extends View {
     @Override
     public void onFirstRender(RenderContext render) {
          render.availableSlot(new ItemStack(Material.GOLD_INGOT));
+    }
+}
+```
+
+But **you are not limited to the `'O'` character** and the `availableSlot(...)` function, you can define any character you want in the layout.\
+Use the `layoutSlot(...)` function to define items that represent a character in the layout.
+
+<img src="https://user-images.githubusercontent.com/24600258/224503728-e8f75df1-78bd-4a9d-87b8-95d214e67a9b.png" alt="Preview" align="right">
+
+```java
+class LayeredView extends View {
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.size(3).layout(
+	     "  FFFFF  ",
+	     " OOOOOOO ",
+	     "  FFFFF  "
+	);
+    }
+
+    @Override
+    public void onFirstRender(RenderContext render) {
+         render.availableSlot(new ItemStack(Material.GOLD_INGOT));
+         render.layoutSlot('F', new ItemStack(Material.DIAMOND));
     }
 }
 ```
