@@ -10,6 +10,7 @@ import me.devnatan.inventoryframework.View;
 class CoolView extends View {
 }
 ```
+
 <br/>
 
 <img src="https://user-images.githubusercontent.com/24600258/222913542-cb48a56b-3e99-452a-b6f9-800e3be34cfa.png" alt="Preview" align="right">
