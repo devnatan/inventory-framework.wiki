@@ -53,8 +53,8 @@ Previously, options like title, size and type of the inventory were defined in t
 
 * `onInit` used to **set root options**, create states, apply features, etc, called before initialization;
 * `onOpen` used to **configure context-specific options** like container size, title, cancellation things and so on;
-* `onFirstRender` used ONLY to **renderize items**;
-* `onUpdate` used to **listen to updates** (no longer possible to define items in this phase).
+* `onFirstRender` used only to **renderize items** (previously `onRender`);
+* `onUpdate` used to **listen to updates**, no longer possible to define items in this phase.
 
 ### Root Options
 
