@@ -6,7 +6,7 @@ To give you an idea, it had working code from 2016 using the first version of In
 
 Everything that was in the "me.saiintbrisson.minecraft" package has been moved to "me.devnatan.inventoryframework" and subpackages.
 
-An attempt has been made to preserve as many names as possible such as the root View name and context names to make relocation easier.
+An attempt has been made to preserve as many names as possible such as the `View` name and context names to make relocation easier.
 
 ## Platform Features
 
