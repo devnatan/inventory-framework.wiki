@@ -143,7 +143,7 @@ public final class PetShopView extends View {
 ```
 
 ###### After (no more construtor, only onFirstRender)
-From now on it is only possible to define items in `onFirstRender`. There is no longer any other possible way to define items.
+Now it is only possible to define items in `onFirstRender`. There is no longer any other possible way to define items.
 ```java
 public final class PetShopView extends View {
 
