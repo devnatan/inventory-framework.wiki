@@ -51,10 +51,10 @@ Previously it was necessary to use a combination of `context.set`, `context.get`
 
 Previously, options like title, size and type of the inventory were defined in the constructor or in `onRender` sometimes, now, it's all before initialization.
 
-* `onInit` used to set root options, create states, apply features, etc, called before initialization;
-* `onOpen` used to configure context-specific options like container size, title, cancellation things and so on;
-* `onFirstRender` used ONLY to renderize items;
-* `onUpdate` used to handle updates (no longer possible to define items in this phase).
+* `onInit` used to **set root options**, create states, apply features, etc, called before initialization;
+* `onOpen` used to **configure context-specific options** like container size, title, cancellation things and so on;
+* `onFirstRender` used ONLY to **renderize items**;
+* `onUpdate` used to **listen to updates** (no longer possible to define items in this phase).
 
 ### Root Options
 
