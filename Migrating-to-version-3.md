@@ -1,4 +1,4 @@
-The new version 3.0 is especially needed to restructure the project's packages, previously everything was unified in a single package "me.saiintbrisson.minecraft", and also, everything that was created had to be compatible with previous versions so nothing could be changed if it would not break code compatibility. 
+The new version 3.0 is especially needed to restructure the project's packages, previously everything was unified in a single package "me.saiintbrisson.minecraft", also, everything that was created had to be compatible with previous versions so nothing could be changed if it would not break code compatibility. 
 
 To give you an idea, it has working code from 2016 using the first version of Inventory Framework that works perfectly in the latest version 2.5.4-rc.1.
 
