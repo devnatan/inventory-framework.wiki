@@ -58,7 +58,7 @@ class LayeredView extends View {
 
 ## Rules
 * Layout is a `String` array, the size of this array **must be the same number of rows as the inventory**.
-* Each `String` in the array **must be the length of the number of columns in the inventory**.
+* Each `String` in the array **must have the same length as the inventory columns count**.
 
 ## Usage by other components
 Layouts **take precedence over other components** and are also used to determine the position of other components on the screen e.g. pagination. If there is **a view with pagination & layout**, pagination **will use the layout to define the position of the current page items**.
