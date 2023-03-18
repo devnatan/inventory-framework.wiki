@@ -64,3 +64,6 @@ private final State<Pagination> paginationState = pagination(
 | <img src="https://user-images.githubusercontent.com/24600258/226115560-e4977586-b0c9-4b5c-bc00-ad25a87b7063.png" alt="Preview"> | <img src="https://user-images.githubusercontent.com/24600258/226115633-b01f910e-bdc7-4259-803a-e811152fdbaf.png" alt="Preview" align="right"> |
 
 </div>
+
+## Next Topics
+Learn how to simplify, shorten and improve interview navigation using the [History](History-feature) feature.
