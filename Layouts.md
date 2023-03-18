@@ -1,5 +1,6 @@
 Layouts are used to organize the items in a view in an orderly way, draw the spaces where the items will be placed. 
 
+## Usage
 So let's get started, in `onInit()` change the configuration and set the `layout` property
 
 ```java
