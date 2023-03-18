@@ -27,8 +27,8 @@ private final State<Pagination> paginationState = pagination(
     (item, $) -> item.withItem(new ItemStack(PLAYER_HEAD))
 );
 ```
-<br/>
 
+<br/>
 
 The second parameter, `itemFactory` is a [`BiConsumer<T, V>`](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) being `T` what you will use to define your item, it is the same type used to create the items in the [`slot`](Basic-Usage#adding-items), [`layoutSlot`](Layouts), etc., and `V` is the element being paginated, in our case a `String` that's the player name.
 
