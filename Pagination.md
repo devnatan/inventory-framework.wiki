@@ -38,10 +38,10 @@ The second parameter, `itemFactory` is a [`BiConsumer<T, V>`](https://docs.oracl
 ```java
 private final State<Pagination> paginationState = pagination(
     Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
-    (item, playerName) -> item.withItem(createPlayerHead(playerName))
+    (item, playerName) -> item.withItem(createHead(playerName))
 );
 
-private ItemStack createPlayerHead(String name) { ... }
+private ItemStack createHead(String name) { ... }
 ```
 
 ***TIP:** Create a function for creating items that will be paginated to improve readability.*
