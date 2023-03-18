@@ -198,4 +198,4 @@ class CoolView extends View {
 ```
 
 ## Next Topics
-You handle the data very well, congratulations! Now it is necessary to improve the player experience. Organize your screen using [Pagination](Pagination).
+See also about [Interaction Handling](Interaction-Handling) to handle player clicks and [Registration, Open and Close](Registration,-Open-and-Close) to display a view to a player.
