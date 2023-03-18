@@ -2,7 +2,6 @@ IF pagination allows you to display a large amount of data in an inventory by se
 
 Pagination is a state value, that is, you have a paging value for each host, a host can be anything that implements [`StateHost`](https://github.com/DevNatan/inventory-framework/blob/ecfa8107a5cd6ed2e6a9109215b18358496a965c/api/src/main/java/me/devnatan/inventoryframework/state/StateHost.java) like for example: a context. Learn more about [State Management](State-Management).
 
-Now let's practice, create a state with paging value, just like with other states.
 ```java
 final class MyAbsolutelyInsanePaginatedView extends View {
 
@@ -11,7 +10,7 @@ final class MyAbsolutelyInsanePaginatedView extends View {
 }
 ```
 
-To create a pagnation state you have two essential parameters:
+To create a pagination state you have two essential parameters:
 1. `sourceProvider` will be used to define the pagination data, e.g.: a list of things.
 2. `itemFactory` will be used to **create the items that will be displayed** in the view for each paginated element, e.g.: a head of a player.
 
@@ -49,11 +48,12 @@ private ItemStack createHead(String name) { ... }
 ## Working with layouts
 TBD
 
+##### No layout specified
 ```java
 final class MyAbsolutelyInsanePaginatedView extends View {
 
     private final State<Pagination> paginationState = pagination(
-        Arrays.asList("Notch", "DevNatan", "Steve", "GitGrub", "SpiderMan"),
+        Arrays.asList("Notch", "DevNatan", "Steve", "Github", "SpiderMan"),
         (item, playerName) -> item.withItem(createHead(playerName))
     );
 
