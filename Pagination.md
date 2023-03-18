@@ -46,11 +46,9 @@ private ItemStack createHead(String name) { ... }
 ***TIP:** Create a function for creating items that will be paginated to improve readability.*
 
 ## Working with layouts
-TBD
+IF adapts the pagination automatically if there is a defined layout. [Read about how layouts interact with other components](https://github.com/DevNatan/inventory-framework/wiki/Layouts#usage-by-other-components).
 
-##### No layout specified
-
-<img src="https://user-images.githubusercontent.com/24600258/226115560-e4977586-b0c9-4b5c-bc00-ad25a87b7063.png" alt="Preview" align="right">
+Look how this code, similar to the previous examples but with more items, behaves with and without layout.
 
 ```java
 private final State<Pagination> paginationState = pagination(
@@ -59,17 +57,10 @@ private final State<Pagination> paginationState = pagination(
 );
 ```
 
-##### With layout
+<div align="center">
 
-<img src="https://user-images.githubusercontent.com/24600258/226115478-51ef8db3-7060-481a-9a88-fe6cae7e55f0.png" alt="Preview" align="right">
+| No layout | With layout |
+|:-:|:-:|
+| <img src="https://user-images.githubusercontent.com/24600258/226115560-e4977586-b0c9-4b5c-bc00-ad25a87b7063.png" alt="Preview"> | <img src="https://user-images.githubusercontent.com/24600258/226115633-b01f910e-bdc7-4259-803a-e811152fdbaf.png" alt="Preview" align="right"> |
 
-```java
-@Override
-public void onInit(ViewConfigBuilder config) {
-    config.layout(
-        "         ",
-        "  OOOOO  ",
-        "         "
-    );
-}
-```
+</div>
