@@ -171,4 +171,5 @@ userState.get(context);
 </table>
 
 ## Next Topics
-You handle the data very well, congratulations! Now it is necessary to improve the player experience. Organize your screen using [Pagination](Pagination).
+You handle the data very well, congratulations! Now it is necessary to improve the player experience.\
+Organize your screen using [Pagination](Pagination).
