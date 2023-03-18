@@ -31,7 +31,8 @@ private final State<Pagination> paginationState = pagination(
 #### Now, let's display their heads
 The second parameter, `itemFactory` is a [`BiConsumer<T, V>`](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) being `T` what you will use to define your item, it is the same type used to create the items in the [`slot`](Basic-Usage#adding-items), [`layoutSlot`](Layouts), etc., and `V` is the element being paginated, in our case a `String` that's the player name.
 
-<img src="https://user-images.githubusercontent.com/24600258/226114648-de038537-a31c-43f4-8bd8-347871a58ad3.png" alt="Preview" align="right" width="27.6%">
+<img src="https://user-images.githubusercontent.com/24600258/226114778-b32b5c01-550c-424c-92e3-fb570f8c37db.png" alt="Preview" align="right">
+
 
 ```java
 private final State<Pagination> paginationState = pagination(
