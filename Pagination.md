@@ -49,6 +49,20 @@ private ItemStack createHead(String name) { ... }
 TBD
 
 ##### No layout specified
+
+<img src="https://user-images.githubusercontent.com/24600258/226115428-f7d6fb64-f314-4e0d-8ccd-21315a29fad1.png" alt="Preview" align="right">
+
+```java
+private final State<Pagination> paginationState = pagination(
+    Arrays.asList("Notch", "DevNatan", "Steve", "Github", "SpiderMan"),
+    (item, playerName) -> item.withItem(createHead(playerName))
+);
+```
+
+##### With layout
+
+<img src="https://user-images.githubusercontent.com/24600258/226115478-51ef8db3-7060-481a-9a88-fe6cae7e55f0.png" alt="Preview" align="right">
+
 ```java
 final class MyAbsolutelyInsanePaginatedView extends View {
 
