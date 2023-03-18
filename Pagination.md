@@ -20,8 +20,10 @@ To create a pagnation state you have two essential parameters:
 
 ```java
 private final State<Pagination> paginationState = pagination(
-    /* sourceProvider */ Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
-    /*  itemFactory  */ (item) -> item.withItem(new ItemStack(Material.PLAYER_HEAD))
+    /* sourceProvider */
+    Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
+    /*  itemFactory  */
+    (item) -> item.withItem(new ItemStack(Material.PLAYER_HEAD))
 );
 ```
 
