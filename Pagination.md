@@ -50,7 +50,7 @@ TBD
 
 ##### No layout specified
 
-<img src="https://user-images.githubusercontent.com/24600258/226115546-ef4aee13-fa49-48bf-b36b-e0957193f02e.png" alt="Preview" align="right">
+<img src="https://user-images.githubusercontent.com/24600258/226115560-e4977586-b0c9-4b5c-bc00-ad25a87b7063.png" alt="Preview" align="right">
 
 ```java
 private final State<Pagination> paginationState = pagination(
