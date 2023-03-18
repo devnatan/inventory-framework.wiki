@@ -47,3 +47,26 @@ private ItemStack createHead(String name) { ... }
 ***TIP:** Create a function for creating items that will be paginated to improve readability.*
 
 ## Working with layouts
+TBD
+
+```java
+final class MyAbsolutelyInsanePaginatedView extends View {
+
+    private final State<Pagination> paginationState = pagination(
+        Arrays.asList("Notch", "DevNatan", "Steve", "GitGrub", "SpiderMan"),
+        (item, playerName) -> item.withItem(createHead(playerName))
+    );
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.layout(
+            "         ",
+            "  OOOOO  ",
+            "         "
+        )
+    }
+
+    private ItemStack createHead(String name) { ... }
+
+}
+```
