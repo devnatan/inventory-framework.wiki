@@ -45,3 +45,5 @@ private ItemStack createHead(String name) { ... }
 ```
 
 ***TIP:** Create a function for creating items that will be paginated to improve readability.*
+
+## Working with layouts
