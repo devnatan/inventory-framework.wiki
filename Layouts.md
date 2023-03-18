@@ -14,7 +14,7 @@ There is a reserved character `'O'` which is the character that represents an it
 <img src="https://user-images.githubusercontent.com/24600258/224503337-f413ca61-231f-499d-b262-b6d5a1f683cb.png" alt="Preview" align="right">
 
 ```java
-class LayeredView extends View {
+final class LayeredView extends View {
 
     @Override
     public void onInit(ViewConfigBuilder config) {
@@ -37,7 +37,7 @@ But **you are not limited to the `'O'` character** and the `availableSlot(...)` 
 <img src="https://user-images.githubusercontent.com/24600258/224503728-e8f75df1-78bd-4a9d-87b8-95d214e67a9b.png" alt="Preview" align="right">
 
 ```java
-class LayeredView extends View {
+final LayeredView extends View {
 
     @Override
     public void onInit(ViewConfigBuilder config) {
