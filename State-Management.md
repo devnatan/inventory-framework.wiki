@@ -172,4 +172,4 @@ userState.get(context);
 
 ## Next Topics
 You handle the data very well, congratulations! Now it is necessary to improve the player experience.\
-Organize your screen using [Pagination](Pagination).
+Organize your view using [Pagination](Pagination).
