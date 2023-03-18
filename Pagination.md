@@ -24,7 +24,7 @@ In the example below, our data to be paginated is **a list of player names** tha
 ```java
 private final State<Pagination> paginationState = pagination(
     Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
-    (item, playerName) -> item.withItem(new ItemStack(Material.PLAYER_HEAD))
+    (item, $) -> item.withItem(new ItemStack(Material.PLAYER_HEAD))
 );
 ```
 
