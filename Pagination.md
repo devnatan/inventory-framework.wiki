@@ -48,7 +48,7 @@ private ItemStack createHead(String name) { ... }
 ## Working with layouts
 IF adapts the pagination automatically if there is a defined layout. [Read about how layouts interact with other components](Layouts#interactions-by-other-components).
 
-Look how this code, similar to the previous examples but with more items, behaves with and without layout.
+Look how this code similar to the previous examples but with more items behaves with and without layout.
 
 ```java
 private final State<Pagination> paginationState = pagination(
