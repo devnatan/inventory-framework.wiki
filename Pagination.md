@@ -24,6 +24,24 @@ In the example below, our data to be paginated is **a list of player names** tha
 ```java
 private final State<Pagination> paginationState = pagination(
     Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
-    (item) -> item.withItem(new ItemStack(Material.PLAYER_HEAD))
+    (item, playerName) -> item.withItem(new ItemStack(Material.PLAYER_HEAD))
 );
 ```
+
+#### Now, let's display their heads
+The second parameter, `itemFactory` is a [`BiConsumer<T, V>`](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) being `T` what you will use to define your item, it is the same type used to create the items in the [`slot`](Basic-Usage#adding-items), [`layoutSlot`](Layouts), etc., and `V` is the element being paginated.
+
+<img src="https://user-images.githubusercontent.com/24600258/226114590-231fbf49-a4cc-47b4-9b89-f513ef2bf277.png" alt="Preview" align="right">
+
+```java
+private final State<Pagination> paginationState = pagination(
+    Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
+    (item, playerName) -> item.withItem(createHead(playerName))
+);
+
+private ItemStack createHead(String name) {
+    ...
+}
+```
+
+***TIP:** Create a function for creating items that will be paginated to improve readability.*
