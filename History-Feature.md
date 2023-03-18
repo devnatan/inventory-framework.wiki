@@ -19,4 +19,5 @@ viewFrame.install(History)
 TBD
 
 ## Next Topics
-What are you going to do if something unexpected happens while the player has your view open? Prevent catastrophes by [Handling Errors](Error-Handling)!
+What are you going to do if something unexpected happens while the player has your view open?
+Prevent catastrophes like leaks, bugs, dupes by [Handling Errors](Error-Handling)!
