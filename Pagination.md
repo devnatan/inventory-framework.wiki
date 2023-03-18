@@ -24,5 +24,6 @@ private final State<Pagination> paginationState = pagination(
     (item) -> item.withItem(new ItemStack(Material.PLAYER_HEAD))
 );
 ```
+<br/>
 
 In this example, our data to be paginated is **a list of player names** that we provide in the `sourceProvider` parameter, and for **each name we will display a head** provided by the `itemFactory` parameter.
