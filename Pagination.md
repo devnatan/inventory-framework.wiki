@@ -19,16 +19,10 @@ To create a pagnation state you have two essential parameters:
 
 
 ```java
-final class MyAbsolutelyInsanePaginatedView extends View {
-    
-    private final State<Pagination> paginationState = pagination(
-        /* sourceProvider */ Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
-        /*  itemFactory  */ (item) -> item.withItem(new ItemStack(Material.PLAYER_HEAD))
-    );
-}
+private final State<Pagination> paginationState = pagination(
+    /* sourceProvider */ Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
+    /*  itemFactory  */ (item) -> item.withItem(new ItemStack(Material.PLAYER_HEAD))
+);
 ```
-
-![image](https://user-images.githubusercontent.com/24600258/226113985-8bdd6cb4-4ca5-4b14-9dd4-e9009a5bd424.png)
-
 
 In this example, our data to be paginated is **a list of player names** that we provide in the `sourceProvider` parameter, and for **each name we will display a head** provided by the `itemFactory` parameter.
