@@ -17,6 +17,7 @@ To create a pagnation state you have two essential parameters:
 
 <img src="https://user-images.githubusercontent.com/24600258/226113985-8bdd6cb4-4ca5-4b14-9dd4-e9009a5bd424.png" alt="Preview" align="right">
 
+In the example below, our data to be paginated is **a list of player names** that we provide in the `sourceProvider` parameter, and for **each name we will display a head** provided by the `itemFactory` parameter.
 
 ```java
 private final State<Pagination> paginationState = pagination(
@@ -25,5 +26,3 @@ private final State<Pagination> paginationState = pagination(
 );
 ```
 <br/>
-
-In this example, our data to be paginated is **a list of player names** that we provide in the `sourceProvider` parameter, and for **each name we will display a head** provided by the `itemFactory` parameter.
