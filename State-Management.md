@@ -8,8 +8,8 @@ The first state of the IF is the mutable state, the "mutable" is not explicit in
 
 This state has atomic update and can be used for anything whose update will update the inventory container.
 
-```kotlin
-MutableState<Int> counter = mutableState(0);
+```java
+MutableState<Integer> counter = mutableState(0);
 
 counter.get(ctx); // 0
 counter.set(4, ctx);
@@ -23,7 +23,7 @@ A computed state, is a state whose value that is returned when there is an attem
 The declaration is similar to the mutable state one except it asks for a `Supplier` instead of a static initial value.
 
 ```java
-State<Int> randomInt = computedState(ThreadLocalRandom.current()::nextInt);
+State<Integer> randomInt = computedState(ThreadLocalRandom.current()::nextInt);
 
 randomInt.get(holder); // some random number
 randomInt.get(holder); // another random number
