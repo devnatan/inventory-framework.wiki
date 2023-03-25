@@ -121,32 +121,17 @@ The Inventory Framework allows you to use dynamic data, that is, the data is not
 
 ###### See this example: static and dynamic random numbers
 
-<table>
-<thead>
-<th>Static</th>
-<th>Dynamic</th>
-</thead>
-<tbody>
-<tr>
-<td>
+* Static – just number a list of numbers
 
-```java
-paginationState(ThreadLocalRandom.current().nextInt(), ...);
-```
+    ```java
+    paginationState(Arrays.asList(ThreadLocalRandom.current().nextInt()), ...);
+    ```
 
-</td>
-<td>
+* Dynamic – a *factory* of a list of numbers
 
-```java
-paginationState(() -> ThreadLocalRandom.current().nextInt(), ...);
-```
-
-</td>
-</tr>
-</tbody>
-</table>
-
-#### Can you spot the difference?
+    ```java
+    paginationState(() -> ThreadLocalRandom.current().nextInt(), ...);
+    ```
 
 The `sourceProvider` parameter signature for static and dynamic data is different, for **static data you pass a data source directly** as a list of numbers `List<Integer>`, whereas in **dynamic you pass a factory** for a list of numbers `Supplier<List<Integer>>`.
 
@@ -159,21 +144,18 @@ The `sourceProvider` parameter signature for static and dynamic data is differen
 <tr>
 <td>
 
-```java
-public PaginationState paginationState(List<?> sourceProvider, ...)
-```
+* Static – source provider is a `List` of things
 
-</td>
-<td>
+    ```java
+    public PaginationState paginationState(List<?> sourceProvider, ...)
+    ```
 
-```java
-public PaginationState paginationState(Supplier<List<?>> sourceProvider, ...)
-```
+* Dynamic – source provider is a `Supplier`, `Function`, etc... a factory of a `List` of things
 
-</td>
-</tr>
-</tbody>
-</table>
+    ```java
+    public PaginationState paginationState(Supplier<List<?>> sourceProvider, ...)
+    public PaginationState paginationState(Function<IFContext, List<?>> sourceProvider, ...)
+    ```
 
 ## Handling Page Switch
 TBD
