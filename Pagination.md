@@ -14,7 +14,7 @@ To create a pagination state you have two essential parameters:
 1. `sourceProvider` will be used to define the **pagination data**, e.g.: a list of things.
 2. `itemFactory` will be used to **create the items that will be displayed** in the view for each paginated element, e.g.: a head of a player.
 
-## Composition## 
+## Composition
 
 In the example below, our data to be paginated is **a list of player names** that we provide in the `sourceProvider` parameter, and for **each name we will display a head** provided by the `itemFactory` parameter.
 
@@ -114,7 +114,66 @@ final class OctopusView extends View {
 ```
 
 ## Dynamic Source Provider
-TBD
+
+In the [Composition](#Composition) topic I showed you a pagination with a list of names, a static list of player names but we know that in the real world we have several types of data besides static like dynamic.
+
+The Inventory Framework allows you to use dynamic data, that is, the data is not defined statically but taken from a continuous source.
+
+###### See this example: static and dynamic random numbers
+
+<table>
+<thead>
+<th>Static</th>
+<th>Dynamic</th>
+</thead>
+<tbody>
+<tr>
+<td>
+
+```java
+paginationState(ThreadLocalRandom.current().nextInt(), ...);
+```
+
+</td>
+<td>
+
+```java
+paginationState(() -> ThreadLocalRandom.current().nextInt(), ...);
+```
+
+</td>
+</tr>
+</tbody>
+</table>
+
+#### Can you spot the difference?
+
+The `sourceProvider` parameter signature for static and dynamic data is different, for **static data you pass a data source directly** as a list of numbers `List<Integer>`, whereas in **dynamic you pass a factory** for a list of numbers `Supplier<List<Integer>>`.
+
+<table>
+<thead>
+<th>Static</th>
+<th>Dynamic</th>
+</thead>
+<tbody>
+<tr>
+<td>
+
+```java
+public PaginationState paginationState(List<?> sourceProvider, ...)
+```
+
+</td>
+<td>
+
+```java
+public PaginationState paginationState(Supplier<List<?>> sourceProvider, ...)
+```
+
+</td>
+</tr>
+</tbody>
+</table>
 
 ## Handling Page Switch
 TBD
