@@ -5,7 +5,7 @@ Pagination is a state value, that is, you have a paging value for each host, a h
 ```java
 final class MyAbsolutelyInsanePaginatedView extends View {
 
-    private final State<Pagination> paginationState = pagination(...);
+    private final PaginationState paginationState = paginationState(...);
 
 }
 ```
@@ -21,7 +21,7 @@ In the example below, our data to be paginated is **a list of player names** tha
 <img src="https://user-images.githubusercontent.com/24600258/226113985-8bdd6cb4-4ca5-4b14-9dd4-e9009a5bd424.png" alt="Preview" align="right">
 
 ```java
-private final State<Pagination> paginationState = pagination(
+private final PaginationState paginationState = paginationState(
     Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
     (item, $) -> item.withItem(new ItemStack(PLAYER_HEAD))
 );
@@ -35,7 +35,7 @@ The second parameter, `itemFactory` is a [`BiConsumer<T, V>`](https://docs.oracl
 <img src="https://user-images.githubusercontent.com/24600258/226114778-b32b5c01-550c-424c-92e3-fb570f8c37db.png" alt="Preview" align="right">
 
 ```java
-private final State<Pagination> paginationState = pagination(
+private final PaginationState paginationState = paginationState(
     Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
     (item, playerName) -> item.withItem(createHead(playerName))
 );
@@ -51,7 +51,7 @@ IF adapts the pagination automatically if there is a defined layout. [Read about
 Look how this code similar to the previous examples but with more items behaves with and without layout.
 
 ```java
-private final State<Pagination> paginationState = pagination(
+private final PaginationState paginationState = paginationState(
     Arrays.asList("Notch", "DevNatan", "Steve", "Github", "SpiderMan"),
     (item, playerName) -> item.withItem(createHead(playerName))
 );
