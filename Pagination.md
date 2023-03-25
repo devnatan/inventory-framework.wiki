@@ -115,38 +115,35 @@ final class OctopusView extends View {
 
 ## Dynamic Source Provider
 
-In the [Composition](#Composition) topic I showed you a pagination with a list of names, a static list of player names but we know that in the real world we have several types of data besides static like dynamic.
+In the [Composition](#Composition) topic I showed you a pagination with a list of names, a static list of player names but we know that in the real world we have several types of data besides static like dynamic. Inventory Framework allows you to use dynamic data, that is, the data is not defined statically but taken from a continuous source.
 
-The Inventory Framework allows you to use dynamic data, that is, the data is not defined statically but taken from a continuous source.
+Straight to the point, to **create dynamic paging just provide a data factory instead of the data directly**, that is:\
+instead of passing a `List<...>`, provide `Supplier<List<...>>` , `Factory<List<...>>`**
 
-###### See this example: static and dynamic random numbers
+###### Let's see a real world example of dynamic pagination data
 
-* Static – just number a list of numbers
+This is a view that displays the list of players online on the server.\
+Obviously players join and leave the server constantly so we couldn't use static data.
 
-    ```java
-    paginationState(Arrays.asList(ThreadLocalRandom.current().nextInt()), ...);
-    ```
+Pay close attention to the minimal difference between static and dynamic pagination data.
 
-* Dynamic – a *factory* of a list of numbers
+##### Static
+This data will be the same data that will be used throughout the life cycle of that state, if players leave and enter the server nothing will change, as it is the data provided from a moment in time, that is, it will be the same data throughout life.
+```java
+private final PaginationState paginationState = paginationState(
+    Bukkit.getOnlinePlayers(),
+    (item, value) ->
+);
+```
 
-    ```java
-    paginationState(() -> ThreadLocalRandom.current().nextInt(), ...);
-    ```
+##### Dynamic
 
-The `sourceProvider` parameter signature for static and dynamic data is different, for **static data you pass a data source directly** as a list of numbers `List<Integer>`, whereas in **dynamic you pass a factory** for a list of numbers `Supplier<List<Integer>>`.
-
-* Static – source provider is a `List` of things
-
-    ```java
-    public PaginationState paginationState(List<?> sourceProvider, ...)
-    ```
-
-* Dynamic – source provider is a `Supplier`, `Function`, etc... a factory of a `List` of things
-
-    ```java
-    public PaginationState paginationState(Supplier<List<?>> sourceProvider, ...)
-    public PaginationState paginationState(Function<IFContext, List<?>> sourceProvider, ...)
-    ```
+```java
+private final PaginationState paginationState = paginationState(
+    () -> Bukkit.getOnlinePlayers(),
+    (item, value) ->
+);
+```
 
 ## Handling Page Switch
 TBD
