@@ -135,15 +135,6 @@ The Inventory Framework allows you to use dynamic data, that is, the data is not
 
 The `sourceProvider` parameter signature for static and dynamic data is different, for **static data you pass a data source directly** as a list of numbers `List<Integer>`, whereas in **dynamic you pass a factory** for a list of numbers `Supplier<List<Integer>>`.
 
-<table>
-<thead>
-<th>Static</th>
-<th>Dynamic</th>
-</thead>
-<tbody>
-<tr>
-<td>
-
 * Static – source provider is a `List` of things
 
     ```java
