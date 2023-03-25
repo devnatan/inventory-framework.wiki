@@ -5,7 +5,7 @@ Pagination is a state value, that is, you have a paging value for each host, a h
 ```java
 final class MyAbsolutelyInsanePaginatedView extends View {
 
-    private final PaginationState paginationState = paginationState(...);
+    private final PaginationState paginationState = paginationState(sourceProvider, itemFactory);
 
 }
 ```
