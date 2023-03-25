@@ -11,7 +11,7 @@ final class MyAbsolutelyInsanePaginatedView extends View {
 ```
 
 To create a pagination state you have two essential parameters:
-1. `sourceProvider` will be used to define the pagination data, e.g.: a list of things.
+1. `sourceProvider` will be used to define the **pagination data**, e.g.: a list of things.
 2. `itemFactory` will be used to **create the items that will be displayed** in the view for each paginated element, e.g.: a head of a player.
 
 ## Example usage
