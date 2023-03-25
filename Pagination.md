@@ -66,8 +66,52 @@ private final PaginationState paginationState = paginationState(
 
 </div>
 
+## Dive into `Pagination`
+
+Like other states, PaginationState exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20), which is where the paging data of a context is stored.
+
+```java
+final Pagination pagination = paginationState.get(context);
+```
+
+It contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. Dive into this class to discover the possibilities of what to do with pagination for a context.
+
 ## Navigation
-TBD
+
+Browsing is no secret and there are some very explicitly named functions for it.
+* `back()` Return to previous page if available.
+* `advance()` Advances to the next page if any.
+* `switchTo(n)` Jumps to a specific page index.
+
+###### Replicating version 2 behavior
+
+In version 2 and earlier there were specific functions to create navigation for pagination like `<` and `>` in the layout and other predefined things, that doesn't exist anymore.
+
+If you want to replicate the behavior of previous versions you can use `layoutSlot`.\
+`<` will be the "navigate backwards" item and `>` the "navigate forward" one
+```java
+final class OctopusView extends View {
+
+    private final PaginationState paginationState = paginationState(...);
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.size(3).layout(
+	     " OOOOOOO ",
+	     " OOOOOOO ",
+	     "   < >    "
+	);
+    }
+
+    @Override
+    public void onFirstRender(RenderContext render) {
+        final Pagination pagination = paginationState.get(render);
+
+        render.layoutSlot('<').onClick(pagination::back);
+        render.layoutSlot('>').onClick(pagination::advance);
+    }
+}
+```
 
 ## Dynamic Source Provider
 TBD
