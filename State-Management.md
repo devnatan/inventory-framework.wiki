@@ -33,9 +33,9 @@ class ExampleView extends View {
     @Override
     public void onFirstRender(RenderContext render) {
         render.firstSlot()
-            .watch(counterState) // Triggers update every time `counterState` updates
-            .rendered(() -> new ItemStack(Material.DIAMOND, counterState.get(render))) // Dynamic renderization
-            .onClick(counterState::increment) // Increments state by one
+            .watch(counterState)
+            .rendered(() -> new ItemStack(Material.DIAMOND, counterState.get(render)))
+            .onClick(counterState::increment)
             
     }
 
