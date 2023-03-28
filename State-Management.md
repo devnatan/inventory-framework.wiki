@@ -16,6 +16,34 @@ counter.set(4, ctx);
 counter.get(ctx); // 4
 ```
 
+###### Real-world example
+<img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
+
+1. `watch` Will **trigger a update** (re-render) on item every time `counterState` is updated.
+2. `rendered`  Dynamic renderization so the item is **always up to date with the new state value**.
+3. `counterState::increment` **Increments state value** by 1 everyone the player clicks on it
+
+```java
+class ExampleView extends View {
+
+    private final MutableIntState counterState = mutableIntState();
+
+    @Override
+    public void onFirstRender(RenderContext render) {
+        render.firstSlot()
+            .watch(counterState) // Triggers update every time `counterState` updates
+            .rendered(() -> new ItemStack(Material.DIAMOND, counterState.get(render))) // Dynamic renderization
+            .onClick(counterState::increment) // Increments state by one
+            
+    }
+
+}
+```
+
+<br/>
+
+<br/>
+
 ## Computed State
 
 A computed state, is a state whose value that is returned when there is an attempt to obtain the value of that state is computed from its initial value.
