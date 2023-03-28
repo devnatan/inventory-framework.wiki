@@ -34,7 +34,10 @@ class ExampleView extends View {
     public void onFirstRender(RenderContext render) {
         render.firstSlot()
             .watch(counterState)
-            .rendered(() -> new ItemStack(Material.DIAMOND, counterState.get(render)))
+            .rendered(() -> new ItemStack(
+                /* type */ Material.DIAMOND,
+                /* amount */ counterState.get(render)
+            ))
             .onClick(counterState::increment)
             
     }
