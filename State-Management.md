@@ -9,11 +9,11 @@ The first state of the IF is the mutable state, the "mutable" is not explicit in
 This state has atomic update and can be used for anything whose update will update the inventory container.
 
 ```java
-MutableState<Integer> counter = mutableState(0);
+MutableState<String> textState = mutableState("");
 
-counter.get(ctx); // 0
-counter.set(4, ctx);
-counter.get(ctx); // 4
+textState.get(context); // ""
+textState.set("abc", context);
+textState.get(context); // "abc"
 ```
 
 **Real-world example**
