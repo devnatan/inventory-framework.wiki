@@ -69,7 +69,9 @@ public void onFirstRender(RenderContext render) {
     render.firstSlot(new ItemStack(Material.ARROW))
         .onClick(click -> {
             int randomNumber = randomNumberState.get(click);
-            click.getPlayer().sendMessage("Number: " + randomNumber);   
+            Player player = click.getPlayer();
+            
+            player.sendMessage("Number: " + randomNumber);   
         });
 }
 ```
