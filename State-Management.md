@@ -66,10 +66,11 @@ private final State<Integer> randomNumberState =
 
 @Override
 public void onFirstRender(RenderContext render) {
-    render.firstSlot(new ItemStack(Material.ARROW)).onClick(click -> {
-        int randomNumber = randomNumberState.get(click);
-        click.getPlayer().sendMessage("Number: " + randomNumber);   
-    });
+    render.firstSlot(new ItemStack(Material.ARROW))
+        .onClick(click -> {
+            int randomNumber = randomNumberState.get(click);
+            click.getPlayer().sendMessage("Number: " + randomNumber);   
+        });
 }
 ```
 
