@@ -16,7 +16,8 @@ counter.set(4, ctx);
 counter.get(ctx); // 4
 ```
 
-###### Real-world example
+**Real-world example**
+
 A counter whose value increases each time the player clicks on the item.
 
 1. `watch` Will **trigger a update** (re-render) on item **every time `counterState` value changes**.
@@ -53,7 +54,8 @@ randomNumberState.get(host); // some random number
 randomNumberState.get(host); // another random number
 ```
 
-###### Real-world example
+**Real-world example**
+
 An item that sends a random number to the player with each click.
 
 As it is a computed state each time the value is obtained a new value will be computed based on the factory provided when creating the state, in our case `ThreadLocalRandom.current()::nextInt`.
