@@ -19,7 +19,7 @@ counter.get(ctx); // 4
 ###### Real-world example
 A counter whose value increases each time the player clicks on the item.
 
-1. `watch` Will **trigger a update** (re-render) on item every time `counterState` is updated.
+1. `watch` Will **trigger a update** (re-render) on item **every time `counterState` is updated**.
 2. `rendered`  Dynamic renderization so the item is **always up to date with the new state value**.
 3. `counterState::increment` **Increments state value** by 1 everyone the player clicks on it
 
