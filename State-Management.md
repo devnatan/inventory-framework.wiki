@@ -26,22 +26,17 @@ A counter whose value increases each time the player clicks on the item.
 <img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
 
 ```java
-class ExampleView extends View {
+private final MutableIntState counter = mutableIntState();
 
-    private final MutableIntState counter = mutableIntState();
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-        render.firstSlot()
-            .watch(counter)
-            .rendered(() -> new ItemStack(
-                /* type */ Material.DIAMOND,
-                /* amount */ counter.get(render)
-            ))
-            .onClick(counterState::increment)
-            
-    }
-
+@Override
+public void onFirstRender(RenderContext render) {
+    render.firstSlot()
+        .watch(counter)
+        .rendered(() -> new ItemStack(
+            /* type */ Material.DIAMOND,
+            /* amount */ counter.get(render)
+        ))
+        .onClick(counterState::increment);   
 }
 ```
 
