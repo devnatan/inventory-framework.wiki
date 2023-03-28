@@ -17,11 +17,13 @@ counter.get(ctx); // 4
 ```
 
 ###### Real-world example
-<img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
+A counter whose value increases each time the player clicks on the item.
 
 1. `watch` Will **trigger a update** (re-render) on item every time `counterState` is updated.
 2. `rendered`  Dynamic renderization so the item is **always up to date with the new state value**.
 3. `counterState::increment` **Increments state value** by 1 everyone the player clicks on it
+
+<img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
 
 ```java
 class ExampleView extends View {
