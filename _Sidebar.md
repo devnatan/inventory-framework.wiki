@@ -14,16 +14,3 @@
 ## Advanced
 * Tooling: IntelliJ Plugin
 * Kotlin DSL
-* [Exceptions](Exceptions)
-* Platform-aware Functionalities
-* [Features System](Features-System)
-* Good Pratices
-
-## Technical Details
-* [Architecture](Architecture)
-* Scopes
-* Terminology
-
-## Internals
-* Pipelines
-* Containers
