@@ -26,23 +26,19 @@ A counter whose value increases each time the player clicks on the item.
 <img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
 
 ```java
-private final MutableIntState counter = mutableIntState();
+private final MutableIntState counterState = mutableIntState();
 
 @Override
 public void onFirstRender(RenderContext render) {
     render.firstSlot()
-        .watch(counter)
+        .watch(counterState)
         .rendered(() -> new ItemStack(
             /* type */ Material.DIAMOND,
-            /* amount */ counter.get(render)
+            /* amount */ counterState.get(render)
         ))
         .onClick(counterState::increment);   
 }
 ```
-
-<br/>
-
-<br/>
 
 ## Computed State
 
@@ -51,10 +47,30 @@ A computed state, is a state whose value that is returned when there is an attem
 The declaration is similar to the mutable state one except it asks for a `Supplier` instead of a static initial value.
 
 ```java
-State<Integer> randomInt = computedState(ThreadLocalRandom.current()::nextInt);
+State<Integer> randomNumberState = computedState(ThreadLocalRandom.current()::nextInt);
 
-randomInt.get(holder); // some random number
-randomInt.get(holder); // another random number
+randomNumberState.get(host); // some random number
+randomNumberState.get(host); // another random number
+```
+
+###### Real-world example
+An item that sends a random number to the player with each click.
+
+As it is a computed state each time the value is obtained a new value will be computed based on the factory provided when creating the state, in our case `ThreadLocalRandom.current()::nextInt`.
+
+<img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
+
+```java
+private final State<Integer> randomNumberState =
+    computedState(ThreadLocalRandom.current()::nextInt);
+
+@Override
+public void onFirstRender(RenderContext render) {
+    render.firstSlot(new ItemStack(Material.ARROW)).onClick(click -> {
+        int randomNumber = randomNumberState.get(click);
+        click.getPlayer().sendMessage("Number: " + randomNumber);   
+    });
+}
 ```
 
 ## Lazy State
