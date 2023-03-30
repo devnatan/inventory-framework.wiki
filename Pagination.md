@@ -5,7 +5,7 @@ Pagination is a state value, that is, you have a paging value for each host, a h
 ```java
 final class MyAbsolutelyInsanePaginatedView extends View {
 
-    private final PaginationState paginationState = paginationState(sourceProvider, itemFactory);
+    private final State<Pagination> paginationState = paginationState(sourceProvider, itemFactory);
 
 }
 ```
@@ -21,7 +21,7 @@ In the example below, our data to be paginated is **a list of player names** tha
 <img src="https://user-images.githubusercontent.com/24600258/226113985-8bdd6cb4-4ca5-4b14-9dd4-e9009a5bd424.png" alt="Preview" align="right">
 
 ```java
-private final PaginationState paginationState = paginationState(
+private final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
     (item, $) -> item.withItem(new ItemStack(PLAYER_HEAD))
 );
@@ -35,7 +35,7 @@ The second parameter, `itemFactory` is a [`BiConsumer<T, V>`](https://docs.oracl
 <img src="https://user-images.githubusercontent.com/24600258/226114778-b32b5c01-550c-424c-92e3-fb570f8c37db.png" alt="Preview" align="right">
 
 ```java
-private final PaginationState paginationState = paginationState(
+private final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
     (item, playerName) -> item.withItem(createHead(playerName))
 );
@@ -52,7 +52,7 @@ IF adapts the pagination automatically if there is a defined layout.\
 Look how this code similar to the previous examples but with more items behaves with and without layout.
 
 ```java
-private final PaginationState paginationState = paginationState(
+private final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "DevNatan", "Steve", "Github", "SpiderMan"),
     (item, playerName) -> item.withItem(createHead(playerName))
 );
@@ -71,7 +71,7 @@ private final PaginationState paginationState = paginationState(
 Like other states, PaginationState exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20), which is where the paging data of a context is stored.
 
 ```java
-final Pagination pagination = paginationState.get(context);
+final State<Pagination> pagination = paginationState.get(context);
 ```
 
 It contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. Dive into this class to discover the possibilities of what to do with pagination for a context.
@@ -83,16 +83,61 @@ Browsing is no secret and there are some very explicitly named functions for it.
 * `advance()` Advances to the next page if any.
 * `switchTo(n)` Jumps to a specific page index.
 
+**Real-world example**
+
+<img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
+
+```java
+final class NavigableView extends View {
+
+    private final State<Pagination> paginationState = paginationState(...);
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.size(6)
+	    .title("Navigable view")
+	    .cancelOnClick()
+	    .layout(
+		"         ",
+		" OOOOOOO ",
+		" OOOOOOO ",
+		" OOOOOOO ",
+		"   < >   ",
+		"         "
+	);
+    }
+
+    @Override
+    public void onFirstRender(RenderContext render) {
+        Pagination pagination = paginationState.get(render);
+		
+	render.layoutSlot('<', new ItemStack(Material.ARROW)).onClick(pagination::back);
+	render.layoutSlot('>', new ItemStack(Material.ARROW)).onClick(pagination::advance);
+    }
+
+}
+```
+
 ###### Replicating version 2 behavior
 
 In version 2 and earlier there were specific functions to create navigation for pagination like `<` and `>` in the layout and other predefined things, that doesn't exist anymore.
 
 If you want to replicate the behavior of previous versions you can use `layoutSlot`.\
-`<` will be the "navigate backwards" item and `>` the "navigate forward" one
+`<` will be the "navigate backwards" item and `>` the "navigate forward" one.
+
+<table>
+<thead>
+<th>Before</th>
+<th>After</th>
+</thead>
+<tbody>
+<tr>
+<td>
+
 ```java
 final class OctopusView extends View {
 
-    private final PaginationState paginationState = paginationState(...);
+    private final State<Pagination> paginationState = paginationState(...);
 
     @Override
     public void onInit(ViewConfigBuilder config) {
@@ -112,6 +157,38 @@ final class OctopusView extends View {
     }
 }
 ```
+
+</td>
+<td>
+
+```java
+final class OctopusView extends View {
+
+    private final State<Pagination> paginationState = paginationState(...);
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.size(3).layout(
+	     " OOOOOOO ",
+	     " OOOOOOO ",
+	     "   < >    "
+	);
+    }
+
+    @Override
+    public void onFirstRender(RenderContext render) {
+        final Pagination pagination = paginationState.get(render);
+
+        render.layoutSlot('<').onClick(pagination::back);
+        render.layoutSlot('>').onClick(pagination::advance);
+    }
+}
+```
+
+</td>
+</tr>
+</tbody>
+</table>
 
 ## Dynamic Source Provider
 
