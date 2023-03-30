@@ -135,25 +135,24 @@ If you want to replicate the behavior of previous versions you can use `layoutSl
 <td>
 
 ```java
-final class OctopusView extends View {
+final class MyPaginatedView extends PaginatedView<...> {
 
-    private final State<Pagination> paginationState = paginationState(...);
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.size(3).layout(
+    public OctopusView() {
+        super(3, "My Paginated View")
+        setSource(...);
+        setLayout(
 	     " OOOOOOO ",
 	     " OOOOOOO ",
 	     "   < >    "
-	);
-    }
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-        final Pagination pagination = paginationState.get(render);
-
-        render.layoutSlot('<').onClick(pagination::back);
-        render.layoutSlot('>').onClick(pagination::advance);
+        );
+        setPreviousPageItem((context, item) -> {
+            item.withItem(new ItemStack(Material.ARROW))
+                .onClick(click -> click.paginated().switchToPreviousPage());
+        });
+        setNextPageItem((context, item) -> {
+            item.withItem(new ItemStack(Material.ARROW))
+                .onClick(click -> click.paginated().switchToNextPage());
+        });
     }
 }
 ```
@@ -162,13 +161,13 @@ final class OctopusView extends View {
 <td>
 
 ```java
-final class OctopusView extends View {
+final class MyPaginatedView extends View {
 
     private final State<Pagination> paginationState = paginationState(...);
 
     @Override
     public void onInit(ViewConfigBuilder config) {
-        config.size(3).layout(
+        config.size(3).title("My Paginated View").layout(
 	     " OOOOOOO ",
 	     " OOOOOOO ",
 	     "   < >    "
