@@ -167,10 +167,12 @@ final class MyPaginatedView extends View {
 
     @Override
     public void onInit(ViewConfigBuilder config) {
-        config.size(3).title("My Paginated View").layout(
-	     " OOOOOOO ",
-	     " OOOOOOO ",
-	     "   < >    "
+        config.size(3)
+            .title("My Paginated View")
+            .layout(
+	        " OOOOOOO ",
+	        " OOOOOOO ",
+	        "   < >    "
 	);
     }
 
