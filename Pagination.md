@@ -1,6 +1,6 @@
-IF pagination allows you to display a large amount of data in an inventory by separating it into pages.
+Pagination allows you to display a large amount of data in an inventory by separating it into pages.
 
-Pagination is a state value, that is, you have a paging value for each host, a host can be anything that implements [`StateHost`](https://github.com/DevNatan/inventory-framework/blob/ecfa8107a5cd6ed2e6a9109215b18358496a965c/api/src/main/java/me/devnatan/inventoryframework/state/StateHost.java) like for example: a context. Learn more about [State Management](State-Management).
+`Pagination` is a state value, that is, you have a paging value for each host, a host can be anything that implements [`StateHost`](https://github.com/DevNatan/inventory-framework/blob/ecfa8107a5cd6ed2e6a9109215b18358496a965c/api/src/main/java/me/devnatan/inventoryframework/state/StateHost.java) like for example: a context. Learn more about [State Management](State-Management).
 
 ```java
 private final State<Pagination> paginationState = paginationState(sourceProvider, itemFactory);
@@ -79,10 +79,9 @@ Browsing is no secret and there are some very explicitly named functions for it.
 * `advance()` Advances to the next page if any.
 * `switchTo(n)` Jumps to a specific page index.
 
-#### Replicating legacy code behavior
+### Replicating legacy code behavior
 
-In version 2 and earlier there were specific functions to create navigation for pagination like `<` and `>` in the layout and other predefined things, that doesn't exist anymore.\
-If you want to replicate the behavior of previous versions you can use `layoutSlot`. `<` will be the "navigate backwards" item and `>` the "navigate forward" one.
+In version 2 and earlier there were specific ways to create navigation for pagination like `<` and `>` in the layout and other predefined things, that doesn't exist anymore.\ If you want to **replicate the behavior of previous versions** you can use `layoutSlot`. `<` will be the "previous page item" item and `>` the "next page item" one.
 
 ###### Before & After (version 2 and earlier vs. version 3)
 
