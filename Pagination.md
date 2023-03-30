@@ -118,18 +118,14 @@ final class NavigableView extends View {
 }
 ```
 
-###### Replicating version 2 behavior
+#### Replicating legacy code behavior
 
-In version 2 and earlier there were specific functions to create navigation for pagination like `<` and `>` in the layout and other predefined things, that doesn't exist anymore.
+In version 2 and earlier there were specific functions to create navigation for pagination like `<` and `>` in the layout and other predefined things, that doesn't exist anymore.\
+If you want to replicate the behavior of previous versions you can use `layoutSlot`. `<` will be the "navigate backwards" item and `>` the "navigate forward" one.
 
-If you want to replicate the behavior of previous versions you can use `layoutSlot`.\
-`<` will be the "navigate backwards" item and `>` the "navigate forward" one.
+###### Before & After (version 2 and earlier vs. version 3)
 
 <table>
-<thead>
-<th>Before</th>
-<th>After</th>
-</thead>
 <tbody>
 <tr>
 <td>
@@ -137,7 +133,7 @@ If you want to replicate the behavior of previous versions you can use `layoutSl
 ```java
 final class MyPaginatedView extends PaginatedView<...> {
 
-    public OctopusView() {
+    public MyPaginatedView() {
         super(3, "My Paginated View")
         setSource(...);
         setLayout(
@@ -167,19 +163,16 @@ final class MyPaginatedView extends View {
 
     @Override
     public void onInit(ViewConfigBuilder config) {
-        config.size(3)
-            .title("My Paginated View")
-            .layout(
-	        " OOOOOOO ",
-	        " OOOOOOO ",
-	        "   < >    "
+        config.size(3).title("My Paginated View").layout(
+	    " OOOOOOO ",
+	    " OOOOOOO ",
+	    "   < >    "
 	);
     }
 
     @Override
     public void onFirstRender(RenderContext render) {
         final Pagination pagination = paginationState.get(render);
-
         render.layoutSlot('<').onClick(pagination::back);
         render.layoutSlot('>').onClick(pagination::advance);
     }
