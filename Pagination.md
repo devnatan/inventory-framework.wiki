@@ -3,18 +3,14 @@ IF pagination allows you to display a large amount of data in an inventory by se
 Pagination is a state value, that is, you have a paging value for each host, a host can be anything that implements [`StateHost`](https://github.com/DevNatan/inventory-framework/blob/ecfa8107a5cd6ed2e6a9109215b18358496a965c/api/src/main/java/me/devnatan/inventoryframework/state/StateHost.java) like for example: a context. Learn more about [State Management](State-Management).
 
 ```java
-final class MyAbsolutelyInsanePaginatedView extends View {
-
-    private final State<Pagination> paginationState = paginationState(sourceProvider, itemFactory);
-
-}
+private final State<Pagination> paginationState = paginationState(sourceProvider, itemFactory);
 ```
 
 To create a pagination state you have two essential parameters:
 1. `sourceProvider` will be used to define the **pagination data**, e.g.: a list of things.
 2. `itemFactory` will be used to **create the items that will be displayed** in the view for each paginated element, e.g.: a head of a player.
 
-## Signature
+## Parameters
 
 In the example below, our data to be paginated is **a list of player names** that we provide in the `sourceProvider` parameter, and for **each name we will display a head** provided by the `itemFactory` parameter.
 
@@ -82,41 +78,6 @@ Browsing is no secret and there are some very explicitly named functions for it.
 * `back()` Return to previous page if available.
 * `advance()` Advances to the next page if any.
 * `switchTo(n)` Jumps to a specific page index.
-
-**Real-world example**
-
-<img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
-
-```java
-final class NavigableView extends View {
-
-    private final State<Pagination> paginationState = paginationState(...);
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.size(6)
-	    .title("Navigable view")
-	    .cancelOnClick()
-	    .layout(
-		"         ",
-		" OOOOOOO ",
-		" OOOOOOO ",
-		" OOOOOOO ",
-		"   < >   ",
-		"         "
-	);
-    }
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-        Pagination pagination = paginationState.get(render);
-		
-	render.layoutSlot('<', new ItemStack(Material.ARROW)).onClick(pagination::back);
-	render.layoutSlot('>', new ItemStack(Material.ARROW)).onClick(pagination::advance);
-    }
-
-}
-```
 
 #### Replicating legacy code behavior
 
