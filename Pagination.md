@@ -2,15 +2,15 @@ Pagination allows you to display a large amount of data in an inventory by separ
 
 `Pagination` is a state value, that is, you have a paging value for each host, a host can be anything that implements [`StateHost`](https://github.com/DevNatan/inventory-framework/blob/ecfa8107a5cd6ed2e6a9109215b18358496a965c/api/src/main/java/me/devnatan/inventoryframework/state/StateHost.java) like for example: a context. Learn more about [State Management](State-Management).
 
-```java
-private final State<Pagination> paginationState = paginationState(sourceProvider, itemFactory);
-```
+## Parameters
 
 To create a pagination state you have two essential parameters:
 1. `sourceProvider` will be used to define the **pagination data**, e.g.: a list of things.
 2. `itemFactory` will be used to **create the items that will be displayed** in the view for each paginated element, e.g.: a head of a player.
 
-## Parameters
+```java
+private final State<Pagination> paginationState = paginationState(sourceProvider, itemFactory);
+```
 
 In the example below, our data to be paginated is **a list of player names** that we provide in the `sourceProvider` parameter, and for **each name we will display a head** provided by the `itemFactory` parameter.
 
