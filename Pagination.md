@@ -74,10 +74,10 @@ It contains several functions such as the number and index of the current page, 
 
 ## Navigation
 
-Browsing is no secret and there are some very explicitly named functions for it.
-* `back()` Return to previous page if available.
+Navigation is no secret and there are some very explicitly named functions for it.
+* `back()` Backs to the previous page if available.
 * `advance()` Advances to the next page if any.
-* `switchTo(n)` Jumps to a specific page index.
+* `switchTo(n)` Jumps to a specific page *index* - not page number, index.
 
 ### Replicating legacy code behavior
 
