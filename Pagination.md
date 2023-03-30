@@ -81,7 +81,9 @@ Browsing is no secret and there are some very explicitly named functions for it.
 
 ### Replicating legacy code behavior
 
-In version 2 and earlier there were specific ways to create navigation for pagination like `<` and `>` in the layout and other predefined things, that doesn't exist anymore.\ If you want to **replicate the behavior of previous versions** you can use `layoutSlot`. `<` will be the "previous page item" item and `>` the "next page item" one.
+In version 2 and earlier there were specific ways to create navigation for pagination like `<` and `>` in the layout and other predefined things, that doesn't exist anymore.
+
+If you want to **replicate the behavior of previous versions** you can use `layoutSlot`. `<` will be the "previous page item" item and `>` the "next page item" one.
 
 ###### Before & After (version 2 and earlier vs. version 3)
 
