@@ -1,6 +1,4 @@
-States are used to store data from a context. Previously, this data was obtained and defined through the `get/set` of a context using strings as keys, like a map. 
-
-States API is experimental and is not subject to the general compatibility guarantees, such API may be changed or may be removed completely in any further release.
+States are used to store data for a context.
 
 ## Mutable State
 
