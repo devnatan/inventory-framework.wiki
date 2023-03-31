@@ -70,17 +70,16 @@ As it is a computed state each time the value is obtained a new value will be co
 
 ```java
 private final State<Integer> randomNumberState =
-    computedState(ThreadLocalRandom.current()::nextInt);
+    computedState(() -> ThreadLocalRandom.current().nextInt(1, 64));
 
 @Override
 public void onFirstRender(RenderContext render) {
-    render.firstSlot(new ItemStack(Material.ARROW))
-        .onClick(click -> {
-            int randomNumber = randomNumberState.get(click);
-            Player player = click.getPlayer();
-            
-            player.sendMessage("Number: " + randomNumber);   
-        });
+    render.firstSlot()
+        .onRender(slotRender -> slotRender(new ItemStack(
+            Material.DIAMOND,
+            randomNumberState.get(slotRender))
+        ))
+        .onClick(IFContext::updateSlot);
 }
 ```
 
