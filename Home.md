@@ -12,7 +12,6 @@ with varied interaction treatments that would be almost impossible to create man
 
 ## Help & Community
 * [Issue Track](https://github.com/DevNatan/inventory-framework)
-* [Discord](https://discord.gg/pAz7HTSwEp)
 
 ## Versions Compatibility
 This project initially developed only for version MC 1.8.8, but over time support for newer
@@ -28,7 +27,8 @@ Here is the compatibility table, see if your version is compatible before trying
 |------------|--------------------|----------------|
 | 1.8        | v1.0               | ✅ Supported  |
 | 1.9        | v2.4.0             | ✅ Supported  |
-| 1.10–1.19  | v2.5.0             | ✅ Supported  |
+| 1.10–1.18  | v2.5.0             | ✅ Supported  |
+| 1.19       | v3.0.0             | ✅ Supported  |
 
 ## Third-Party
 IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible,
