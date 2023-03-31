@@ -79,7 +79,61 @@ Navigation is no secret and there are some very explicitly named functions for i
 * `advance()` Advances to the next page if any.
 * `switchTo(n)` Jumps to a specific page *index* - not page number, index.
 
-### Replicating legacy code behavior
+```java
+@Override
+public void onFirstRender(RenderContext render) {
+    Pagination pagination = paginationState.get(render);
+
+    render.firstSlot(new ItemStack(Material.ARROW))
+        .cancelOnClick()
+        .onClick(pagination::back);
+
+    render.lastSlot(new ItemStack(Material.ARROW))
+        .cancelOnClick()
+        .onClick(pagination::advance);
+}
+```
+
+## Dynamic Source Provider
+
+In the [Composition](#Composition) topic I showed you a pagination with a list of names, a static list of player names but we know that in the real world we have several types of data besides static like dynamic. Inventory Framework allows you to use dynamic data, that is, the data is not defined statically but taken from a continuous source.
+
+Straight to the point, to **create dynamic paging just provide a data factory instead of the data directly**, that is:\
+instead of passing a `List<...>`, provide `Supplier<List<...>>` , `Factory<List<...>>`**
+
+###### Let's see a real world example of dynamic pagination data
+
+This is a view that displays the list of players online on the server.\
+Obviously players join and leave the server constantly so we couldn't use static data.
+
+Pay close attention to the minimal difference between static and dynamic pagination data.
+
+##### Static
+This data will be the same data that will be used throughout the life cycle of that state, if players leave and enter the server nothing will change, as it is the data provided from a moment in time, that is, it will be the same data throughout life.
+```java
+private final PaginationState paginationState = paginationState(
+    Bukkit.getOnlinePlayers(),
+    (item, value) ->
+);
+```
+
+##### Dynamic
+
+```java
+private final PaginationState paginationState = paginationState(
+    () -> Bukkit.getOnlinePlayers(),
+    (item, value) ->
+);
+```
+
+## Handling Page Switch
+TBD
+
+## Multiple paginations
+
+TBD
+
+## Replicating legacy code behavior
 
 In version 2 and earlier there were specific ways to create navigation for pagination like `<` and `>` in the layout and other predefined things, that doesn't exist anymore.
 
@@ -145,41 +199,6 @@ final class MyPaginatedView extends View {
 </tr>
 </tbody>
 </table>
-
-## Dynamic Source Provider
-
-In the [Composition](#Composition) topic I showed you a pagination with a list of names, a static list of player names but we know that in the real world we have several types of data besides static like dynamic. Inventory Framework allows you to use dynamic data, that is, the data is not defined statically but taken from a continuous source.
-
-Straight to the point, to **create dynamic paging just provide a data factory instead of the data directly**, that is:\
-instead of passing a `List<...>`, provide `Supplier<List<...>>` , `Factory<List<...>>`**
-
-###### Let's see a real world example of dynamic pagination data
-
-This is a view that displays the list of players online on the server.\
-Obviously players join and leave the server constantly so we couldn't use static data.
-
-Pay close attention to the minimal difference between static and dynamic pagination data.
-
-##### Static
-This data will be the same data that will be used throughout the life cycle of that state, if players leave and enter the server nothing will change, as it is the data provided from a moment in time, that is, it will be the same data throughout life.
-```java
-private final PaginationState paginationState = paginationState(
-    Bukkit.getOnlinePlayers(),
-    (item, value) ->
-);
-```
-
-##### Dynamic
-
-```java
-private final PaginationState paginationState = paginationState(
-    () -> Bukkit.getOnlinePlayers(),
-    (item, value) ->
-);
-```
-
-## Handling Page Switch
-TBD
 
 ## Next Topics
 Learn how to simplify, shorten and improve interview navigation using the [History](History-feature) feature.
