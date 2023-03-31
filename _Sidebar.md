@@ -9,7 +9,6 @@
 * Scheduled Updates
 * [Error Handling](Error-Handling)
 * Navigating Between Views
-* [History Feature](History-Feature)
 
 ## Advanced
 * Tooling: IntelliJ Plugin
