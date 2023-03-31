@@ -58,7 +58,9 @@ An item that sends a random number to the player with each click.
 
 As it is a computed state each time the value is obtained a new value will be computed based on the factory provided when creating the state, in our case `ThreadLocalRandom.current()::nextInt`.
 
-<img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
+<p align="right">
+    <img src="https://user-images.githubusercontent.com/24600258/229241114-bd209301-7520-45a8-a038-160bd7f73585.gif" alt="Preview" align="right">
+</p>
 
 ```java
 private final State<Integer> randomNumberState =
