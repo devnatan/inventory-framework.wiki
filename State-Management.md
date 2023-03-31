@@ -66,7 +66,7 @@ As it is a computed state each time the value is obtained a new value will be co
 </th>
 <tbody>
 <tr>
-<td width="55%">
+<td width="50%">
 
 ```java
 private final State<Integer> randomNumberState =
@@ -78,7 +78,7 @@ public void onFirstRender(RenderContext render) {
         .onRender(slotRender -> slotRender(new ItemStack(
             /* type */ Material.DIAMOND,
             /* amount */ randomNumberState.get(slotRender)
-        ))0
+        ))
         .onClick(IFContext::updateSlot);
 }
 ```
