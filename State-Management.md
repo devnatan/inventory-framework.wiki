@@ -76,9 +76,9 @@ private final State<Integer> randomNumberState =
 public void onFirstRender(RenderContext render) {
     render.firstSlot()
         .onRender(slotRender -> slotRender(new ItemStack(
-            Material.DIAMOND,
-            randomNumberState.get(slotRender))
-        ))
+            /* type */ Material.DIAMOND,
+            /* amount */ randomNumberState.get(slotRender)
+        ))0
         .onClick(IFContext::updateSlot);
 }
 ```
