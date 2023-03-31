@@ -9,7 +9,6 @@ with varied interaction treatments that would be almost impossible to create man
 * [Installation](Installation)
 * [Basic Usage](Basic-Usage)
 * [Releases](https://github.com/DevNatan/inventory-framework/releases)
-* [Examples](https://github.com/DevNatan/inventory-framework/tree/main/examples)
 
 ## Help & Community
 * [Issue Track](https://github.com/DevNatan/inventory-framework)
