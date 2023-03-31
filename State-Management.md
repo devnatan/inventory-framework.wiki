@@ -61,7 +61,7 @@ As it is a computed state each time the value is obtained a new value will be co
 <table>
 <thead>
 <th>Code</th>
-<th>Preview</th>## 
+<th>Preview</th>
 </thead>
 </th>
 <tbody>
