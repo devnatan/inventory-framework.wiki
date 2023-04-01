@@ -77,6 +77,14 @@ IF adapts the pagination automatically if there is a defined layout.\
 
 Look how this code similar to the previous examples but with more items behaves with and without layout.
 
+<div align="center">
+
+| No layout | With layout |
+|:-:|:-:|
+| <img src="https://user-images.githubusercontent.com/24600258/226115560-e4977586-b0c9-4b5c-bc00-ad25a87b7063.png" alt="Preview"> | <img src="https://user-images.githubusercontent.com/24600258/226115633-b01f910e-bdc7-4259-803a-e811152fdbaf.png" alt="Preview" align="right"> |
+
+</div>
+
 ```java
 State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "DevNatan", "Steve", "Github", "SpiderMan"),
@@ -92,14 +100,6 @@ public void onInit(ViewConfigBuilder config) {
     );
 }
 ```
-
-<div align="center">
-
-| No layout | With layout |
-|:-:|:-:|
-| <img src="https://user-images.githubusercontent.com/24600258/226115560-e4977586-b0c9-4b5c-bc00-ad25a87b7063.png" alt="Preview"> | <img src="https://user-images.githubusercontent.com/24600258/226115633-b01f910e-bdc7-4259-803a-e811152fdbaf.png" alt="Preview" align="right"> |
-
-</div>
 
 ## Navigation
 
