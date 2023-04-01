@@ -181,13 +181,15 @@ In the example of this topic, we will render **two paginations side by side**, t
 
 ```java
 private final State<Pagination> leftPagination = 
-    buildPaginationState(...)
+    buildPaginationState(sourceProvider)
         .layoutTarget('L')
+        .itemFactory((item, value) -> item.withItem(new ItemStack(Material.GOLD_INGOT)))
         .build();
 
 private final State<Pagination> rightPagination = 
-    buildPaginationState(...)
+    buildPaginationState(sourceProvider)
         .layoutTarget('R')
+        .itemFactory((item, value) -> item.withItem(new ItemStack(Material.IRON_INGOT)))
         .build();
 
 @Override
