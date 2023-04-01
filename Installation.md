@@ -1,46 +1,15 @@
-Before get started, make sure you have the [JitPack repository](https://jitpack.io) included in your
-build configuration.
-
-```groovy
-repositories {
-    maven { url 'https://jitpack.io' }
-}
-```
-
-##### Bundle
-
-The IF BOM includes all modules available on all platforms and all feature modules in the project except those that are
-executable.
-
 ```groovy
 dependencies {
-    implementation 'com.github.DevNatan:inventory-framework:2.5.4-rc.1'
+    implementation 'me.devnatan:inventory-framework:3.0.0-beta'
 }
-```
-
-```xml
-
-<dependency>
-    <groupId>com.github.DevNatan</groupId>
-    <artifactId>inventory-framework</artifactId>
-    <version>2.5.4-rc.1</version>
-</dependency>
 ```
 
 ##### Bukkit Platform
 
 ```groovy
 dependencies {
-    implementation 'com.github.DevNatan:inventory-framework-bukkit-api:2.5.4-rc.1'
+    implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-beta'
 }
-```
-
-```xml
-<dependency>
-    <groupId>com.github.DevNatan</groupId>
-    <artifactId>inventory-framework-bukkit-api</artifactId>
-    <version>2.5.4.rc.1</version>
-</dependency>
 ```
 
 ## Preventing Library Conflicts
