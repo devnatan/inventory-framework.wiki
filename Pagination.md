@@ -151,7 +151,7 @@ private final PaginationState paginationState = paginationState(
 Handling of page switching is something little used so it is not accessible directly in the quick function `paginationState`, it will be necessary to use the advanced pagination builder for that `buildPaginationState`.
 
 ```java
-private final State<Pagination> paginationState = buildPaginationState(new ArrayList<>())
+private final State<Pagination> paginationState = buildPaginationState(...)
     .onPageSwitch((context, pagination) -> {
         // ... do something on page switch ...		
     })
