@@ -1,4 +1,3 @@
-## User Guide
 * [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
 * [Basic Usage](Basic-Usage)
 * [Interaction Handling](Interaction-Handling)
@@ -9,7 +8,3 @@
 * Scheduled Updates
 * [Error Handling](Error-Handling)
 * Navigating Between Views
-
-## Advanced
-* Tooling: IntelliJ Plugin
-* Kotlin DSL
