@@ -5,7 +5,7 @@ dependencies {
 }
 ```
 
-### Bukkit Platform
+## Bukkit Platform
 
 ```groovy
 dependencies {
@@ -13,7 +13,7 @@ dependencies {
 }
 ```
 
-## Preventing Library Conflicts
+#### Preventing Library Conflicts
 
 There is a good chance that the inventory-framework library will be used in different plugins within
 your server, these plugins share the same classpath, if a plugin is using a different version of the
