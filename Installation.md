@@ -25,5 +25,6 @@ that plugin.
    ```yaml
    depend: [ InventoryFramework ]
    ```
-3. **Note:** When you have the IF in your plugins you shouldn't compile them together with your projects, but put them as a `compileOnly` and `runtimeOnly` dependency in Gradle and scoped `provided` in Maven.
-4. Put the downloaded platform plugin in your `plugins` directory.
+3. Put the downloaded platform plugin in your `plugins` directory.
+
+> **Note:** When you have the IF in your plugins you shouldn't compile them together with your projects, but put them as a `compileOnly` and `runtimeOnly` dependency in Gradle and scoped `provided` in Maven.
