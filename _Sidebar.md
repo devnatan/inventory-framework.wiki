@@ -2,12 +2,12 @@
 * [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
 * [Basic Usage](Basic-Usage)
 * [Interaction Handling](Interaction-Handling)
-* [State Management](State-Management)
 * [Registration, Open and Close](Registration,-Open-and-Close)
 * Navigating Between Views
-* [Error Handling](Error-Handling)
 
 ## Features
+* [State Management](State-Management)
 * [Layouts](Layouts)
 * [Pagination](Pagination)
 * Scheduled Updates
+* [Error Handling](Error-Handling)
