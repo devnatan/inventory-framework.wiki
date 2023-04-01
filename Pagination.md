@@ -12,9 +12,7 @@ Pagination allows you to display a large amount of data in an inventory by separ
 
 ## Introduction
 
-[`Pagination`](#dive-into-pagination) is a state value, that is, you have a pagination value for each host, a host can be anything that implements [`StateHost`](https://github.com/DevNatan/inventory-framework/blob/ecfa8107a5cd6ed2e6a9109215b18358496a965c/api/src/main/java/me/devnatan/inventoryframework/state/StateHost.java) like for example: a context. Learn more about [State Management](State-Management). Like other states, PaginationState exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20), which is where the pagination data of a context is stored.
-
-It contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. Dive into this class to discover the possibilities of what to do with pagination for a context.
+PaginationState exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20), which is where the pagination data of a context is stored, it contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. Dive into this class to discover the possibilities of what to do with pagination for a context.
 
 ```java
 final State<Pagination> pagination = paginationState.get(context);
