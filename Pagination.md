@@ -96,9 +96,9 @@ private final State<Pagination> paginationState = paginationState(
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.layout(
-        "        ",
-        "  OOOO  ",
-        "        "
+        "         ",
+        "  OOOOO  ",
+        "         "
     );
 }
 ```
