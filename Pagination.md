@@ -77,22 +77,12 @@ IF adapts the pagination automatically if there is a defined layout.\
 
 Look how this code similar to the previous examples but with more items behaves with and without layout.
 
-<table>
-<tbody>
-<tr>
-<td>
-
 ```java
 State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "DevNatan", "Steve", "Github", "SpiderMan"),
     (item, playerName) -> item.withItem(createHead(playerName))
 );
-```
 
-</td>
-<td>
-
-```java
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.layout(
@@ -102,12 +92,6 @@ public void onInit(ViewConfigBuilder config) {
     );
 }
 ```
-
-</td>
-</tr>
-</tbody>
-</table>
-
 
 <div align="center">
 
