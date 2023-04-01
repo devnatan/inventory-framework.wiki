@@ -1,4 +1,4 @@
-## User Guide
+### User Guide
 * [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
 * [Basic Usage](Basic-Usage)
 * [Interaction Handling](Interaction-Handling)
