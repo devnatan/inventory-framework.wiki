@@ -85,6 +85,7 @@ Look how this code similar to the previous examples but with more items behaves 
 
 </div>
 
+**Code used in "with layout" example**
 ```java
 State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "DevNatan", "Steve", "Github", "SpiderMan"),
@@ -95,7 +96,7 @@ State<Pagination> paginationState = paginationState(
 public void onInit(ViewConfigBuilder config) {
     config.layout(
         "        ",
-        " OOOOOO ",
+        "  OOOO  ",
         "        "
     );
 }
