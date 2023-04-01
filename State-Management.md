@@ -115,7 +115,7 @@ For example: if the object that holds it is a ViewContext, the initial value of 
 <T> State<T> initialState(String! key)
 ```
 
-##### Example of using the initial state to store the id of an object initially defined when opening a context container
+**Example of using the initial state to store the id of an object initially defined when opening a context container**
 
 ```java
 State<String> someId = initialState("some-id");
