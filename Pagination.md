@@ -178,12 +178,12 @@ As stated in the [Introduction](#introduction), pagination is a component and as
 In the example of this topic, we will render **two paginations side by side**, the one on the **left side as "L"** and the one on the **right side as "R"**.
 
 ```java
-private final State<Pagination> leftPagination = buildPaginationState(sourceProvider)
+private final State<Pagination> leftPaginationState = buildPaginationState(sourceProvider)
     .layoutTarget('L')
     .itemFactory((item, value) -> item.withItem(new ItemStack(Material.GOLD_INGOT)))
     .build();
 
-private final State<Pagination> rightPagination = buildPaginationState(sourceProvider)
+private final State<Pagination> rightPaginationState = buildPaginationState(sourceProvider)
     .layoutTarget('R')
     .itemFactory((item, value) -> item.withItem(new ItemStack(Material.IRON_INGOT)))
     .build();
