@@ -175,9 +175,7 @@ private final State<Pagination> paginationState = buildPaginationState(...)
 
 As stated in the [Introduction](#introduction), pagination is a component and as it is possible to have multiple components in the view you can have multiple paginations as well. You just **need to define the target layout character for each pagination**.
 
-In the example of this topic, we will render **two paginations side by side**, the one on the **left side as 'L'** and the one on the **right side as 'R'**.
-
-<img src="https://user-images.githubusercontent.com/24600258/229307458-e9611ef6-31b7-482c-80d3-26d8cc7a0dda.png" alt="Preview" align="right">
+In the example of this topic, we will render **two paginations side by side**, the one on the **left side as "L"** and the one on the **right side as "R"**.
 
 ```java
 private final State<Pagination> leftPagination = 
@@ -191,7 +189,13 @@ private final State<Pagination> rightPagination =
         .layoutTarget('R')
         .itemFactory((item, value) -> item.withItem(new ItemStack(Material.IRON_INGOT)))
         .build();
+```
 
+And then just create a layout that contains both "L" and "R" characters
+
+<img src="https://user-images.githubusercontent.com/24600258/229307458-e9611ef6-31b7-482c-80d3-26d8cc7a0dda.png" alt="Preview" align="right">
+
+```java
 @Override
 public void onInit(ViewConfigBuilder config) {
      config.size(5).layout(
