@@ -10,4 +10,4 @@
 * [Layouts](Layouts)
 * [Pagination](Pagination)
 * Scheduled Updates
-* [Error Handling](Error-Handling)
+* Error Handling
