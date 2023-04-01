@@ -180,13 +180,15 @@ In the example of this topic, we will render **two paginations side by side**, t
 <img src="https://user-images.githubusercontent.com/24600258/229307458-e9611ef6-31b7-482c-80d3-26d8cc7a0dda.png" alt="Preview" align="right">
 
 ```java
-private final State<Pagination> leftPagination = buildPaginationState(...)
-    .layoutTarget('L')
-    .build();
+private final State<Pagination> leftPagination = 
+    buildPaginationState(...)
+        .layoutTarget('L')
+        .build();
 
-private final State<Pagination> rightPagination = buildPaginationState(...)
-    .layoutTarget('R')
-    .build();
+private final State<Pagination> rightPagination = 
+    buildPaginationState(...)
+        .layoutTarget('R')
+        .build();
 
 @Override
 public void onInit(ViewConfigBuilder config) {
