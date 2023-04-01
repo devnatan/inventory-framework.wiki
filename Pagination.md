@@ -1,4 +1,4 @@
-Pagination allows you to display a large amount of data in an inventory by separating it into pages.
+Pagination allows you to display a large amount of data in an view by separating it into pages.
 
 ## Table of Contents
 * [Introduction](#introduction)
