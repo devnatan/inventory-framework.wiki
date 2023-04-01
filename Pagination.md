@@ -2,7 +2,7 @@ Pagination allows you to display a large amount of data in an inventory by separ
 
 ## Table of Contents
 * [Introduction](#introduction)
-* [Getting Started](#getting-started)
+* [Quick Start](#quick-start)
 * [Working with Layouts](#working-with-layouts)
 * [Navigation](#navigation)
 * [Dynamic Pagination](#dynamic-pagination)
@@ -32,7 +32,7 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
-## Getting Started
+## Quick Start
 
 To create a pagination state you have two essential parameters:
 1. `sourceProvider` will be used to define the **pagination data**, e.g.: a list of things.
