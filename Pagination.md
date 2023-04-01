@@ -173,9 +173,7 @@ private final State<Pagination> paginationState = buildPaginationState(...)
 
 ## Multiple paginations
 
-As stated in the [Introduction](#introduction), pagination is a component and as it is possible to have multiple components in the view you can have multiple paginations as well.
-
-You just need to define the target layout character for each pagination.
+As stated in the [Introduction](#introduction), pagination is a component and as it is possible to have multiple components in the view you can have multiple paginations as well. You just **need to define the target layout character for each pagination**.
 
 In the example of this topic, we will render **two paginations side by side**, the one on the **left side as 'L'** and the one on the **right side as 'R'**.
 
