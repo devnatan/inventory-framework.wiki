@@ -5,8 +5,9 @@
 * [State Management](State-Management)
 * [Registration, Open and Close](Registration,-Open-and-Close)
 * Navigating Between Views
-* Features
-  * [Layouts](Layouts)
-  * [Pagination](Pagination)
-  * Scheduled Updates
 * [Error Handling](Error-Handling)
+
+### Features
+* [Layouts](Layouts)
+* [Pagination](Pagination)
+* Scheduled Updates
