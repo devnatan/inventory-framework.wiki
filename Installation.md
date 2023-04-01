@@ -1,5 +1,4 @@
-Framework artifact, represents the [`framework`](https://github.com/DevNatan/inventory-framework/tree/main/framework) module, it's not a bundle.\
-You will still need the artifact for your current platform.
+Framework artifact, represents the [`framework`](https://github.com/DevNatan/inventory-framework/tree/main/framework) module, it's not a bundle. You will still need the artifact for your current platform.
 ```groovy
 dependencies {
     implementation 'me.devnatan:inventory-framework:3.0.0-beta'
