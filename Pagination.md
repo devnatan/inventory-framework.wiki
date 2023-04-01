@@ -1,7 +1,5 @@
 Pagination allows you to display a large amount of data in an inventory by separating it into pages.
 
-[`Pagination`](#dive-into-pagination) is a state value, that is, you have a paging value for each host, a host can be anything that implements [`StateHost`](https://github.com/DevNatan/inventory-framework/blob/ecfa8107a5cd6ed2e6a9109215b18358496a965c/api/src/main/java/me/devnatan/inventoryframework/state/StateHost.java) like for example: a context. Learn more about [State Management](State-Management).
-
 ## Table of Contents
 * [Introduction](#introduction)
 * [Getting Started](#getting-started)
@@ -14,15 +12,25 @@ Pagination allows you to display a large amount of data in an inventory by separ
 
 ## Introduction
 
-First, like other states, PaginationState exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20), which is where the paging data of a context is stored.
+[`Pagination`](#dive-into-pagination) is a state value, that is, you have a pagination value for each host, a host can be anything that implements [`StateHost`](https://github.com/DevNatan/inventory-framework/blob/ecfa8107a5cd6ed2e6a9109215b18358496a965c/api/src/main/java/me/devnatan/inventoryframework/state/StateHost.java) like for example: a context. Learn more about [State Management](State-Management). Like other states, PaginationState exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20), which is where the pagination data of a context is stored.
+
+It contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. Dive into this class to discover the possibilities of what to do with pagination for a context.
 
 ```java
 final State<Pagination> pagination = paginationState.get(context);
 ```
 
-It contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. Dive into this class to discover the possibilities of what to do with pagination for a context.
+`Pagination` in addition to being a state value is also a [`ComponentComposition`](https://github.com/DevNatan/inventory-framework/blob/83409518902ec406f06a628ea90321a3385e65a5/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java) whose each child component represents a paginated element. So, it is possible to access it directly through the listing of components of the rendering context.
 
-`Pagination` in addition to being a state value is also a [`ComponentComposition`](https://github.com/DevNatan/inventory-framework/blob/83409518902ec406f06a628ea90321a3385e65a5/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java) whose each child component represents a paginated element.
+```java
+@Override
+public void onFirstRender(RenderContext render) {
+    Pagination pagination = (Pagination) render.getComponents().stream()
+	.filter(component -> component instanceof Pagination)
+	.findFirst()
+        .get();
+}
+```
 
 ## Getting Started
 
@@ -110,7 +118,7 @@ public void onFirstRender(RenderContext render) {
 
 In the [Composition](#Composition) topic I showed you a pagination with a list of names, a static list of player names but we know that in the real world we have several types of data besides static like dynamic. Inventory Framework allows you to use dynamic data, that is, the data is not defined statically but taken from a continuous source.
 
-Straight to the point, to **create dynamic paging just provide a data factory instead of the data directly**, that is:\
+Straight to the point, to **create dynamic pagination just provide a data factory instead of the data directly**, that is:\
 instead of passing a `List<...>`, provide `Supplier<List<...>>` , `Factory<List<...>>`**
 
 ###### Let's see a real world example of dynamic pagination data
