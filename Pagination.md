@@ -177,6 +177,8 @@ As stated in the [Introduction](#introduction), pagination is a component and as
 
 In the example of this topic, we will render **two paginations side by side**, the one on the **left side as 'L'** and the one on the **right side as 'R'**.
 
+<img src="https://user-images.githubusercontent.com/24600258/229307458-e9611ef6-31b7-482c-80d3-26d8cc7a0dda.png" alt="Preview" align="right">
+
 ```java
 private final State<Pagination> leftPagination = buildPaginationState(...)
     .layoutTarget('L')
