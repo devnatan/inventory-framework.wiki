@@ -7,7 +7,7 @@
 * Navigating Between Views
 * [Error Handling](Error-Handling)
 
-### Features
+## Features
 * [Layouts](Layouts)
 * [Pagination](Pagination)
 * Scheduled Updates
