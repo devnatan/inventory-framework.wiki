@@ -58,7 +58,7 @@ Previously, options like title, size and type of the inventory were defined in t
 
 ### Root Options
 
-###### Before (root functions are accessible)
+**Before (root functions are accessible)**
 ```java
 public final class PetShopView extends View {
 
@@ -77,7 +77,8 @@ public final class PetShopView extends View {
 }
 ```
 
-###### After (root functions do not exist, defined only once in configuration)
+**After (root functions do not exist, defined only once in configuration)**
+
 For root options use `onInit`, for context-specific options use `modifyConfig()` on `onOpen`
 ```java
 public final class PetShopView extends View {
@@ -97,7 +98,7 @@ public final class PetShopView extends View {
 ```
 
 ### Layout pattern, pagination source
-###### Before (defined on onRender)
+**Before (defined on onRender)**
 ```java
 public final class PetShopView extends PaginatedView<...> {
 
@@ -110,7 +111,7 @@ public final class PetShopView extends PaginatedView<...> {
 }
 ```
 
-###### After (defined onOpen with `modifyConfig()`)
+**After (defined onOpen with `modifyConfig()`)**
 ```java
 public final class PetShopView extends View {
 
@@ -125,7 +126,7 @@ public final class PetShopView extends View {
 Pagination now uses [State Management](State-Management), please see [Pagination](Pagination) page on Wiki to learn more about the new way to paginate your views.
 
 ### Items renderization
-###### Before (defined on constructor and onRender)
+**Before (defined on constructor and onRender)**
 ```java
 public final class PetShopView extends View {
 
@@ -142,7 +143,8 @@ public final class PetShopView extends View {
 }
 ```
 
-###### After (no more construtor, only onFirstRender)
+**After (no more construtor, only onFirstRender)**
+
 Now it is only possible to define items in `onFirstRender`. There is no longer any other possible way to define items.
 ```java
 public final class PetShopView extends View {
