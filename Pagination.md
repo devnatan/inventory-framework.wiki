@@ -85,7 +85,7 @@ Look how this code similar to the previous examples but with more items behaves 
 
 </div>
 
-<p align="center"><b>Code used in "with layout" example</b></p>
+<h6 align="center"><b>Code used in "with layout" example</b></h6>
 
 ```java
 private final State<Pagination> paginationState = paginationState(
