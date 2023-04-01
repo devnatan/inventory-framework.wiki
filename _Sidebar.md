@@ -6,8 +6,8 @@
 * Navigating Between Views
 
 ## Features
-* [State Management](State-Management)
 * [Layouts](Layouts)
+* [State Management](State-Management)
 * [Pagination](Pagination)
 * Scheduled Updates
 * Error Handling
