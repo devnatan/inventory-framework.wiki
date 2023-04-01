@@ -208,7 +208,22 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-> The test source provider used on this example was `IntStream.rangeClosed(0, 100).boxed().collect(Collectors.toList())`.
+Navigation is done in the same way as normal pagination, add an item to it and navigate as usual.
+```java
+@Override
+public void onFirstRender(RenderContext render) {
+    Pagination leftPagination = leftPaginationState.get(render);
+    Pagination rightPagination = rightPaginationState.get(render);
+
+    // Manipulate "L" pagination navigation
+    render.slot(...).onClick(leftPagination::back)
+    render.slot(...).onClick(leftPagination::advance)
+
+    // Manipulate "R" pagination navigation
+    render.slot(...).onClick(rightPagination::back)
+    render.slot(...).onClick(rightPagination::advance)
+}
+```
 
 ## Replicating Legacy Behavior
 
