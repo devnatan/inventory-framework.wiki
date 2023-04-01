@@ -173,7 +173,34 @@ private final State<Pagination> paginationState = buildPaginationState(...)
 
 ## Multiple paginations
 
-TBD
+As stated in the [Introduction](#introduction), pagination is a component and as it is possible to have multiple components in the view you can have multiple paginations as well.
+
+You just need to define the target layout character for each pagination.
+
+In the example of this topic, we will render **two paginations side by side**, the one on the **left side as 'L'** and the one on the **right side as 'R'**.
+
+```java
+private final State<Pagination> leftPagination = buildPaginationState(...)
+    .layoutTarget('L')
+    .build();
+
+private final State<Pagination> rightPagination = buildPaginationState(...)
+    .layoutTarget('R')
+    .build();
+
+@Override
+public void onInit(ViewConfigBuilder config) {
+     config.size(5).layout(
+	 "         ",
+	 " LLL RRR ",
+	 " LLL RRR ",
+	 " LLL RRR ",
+	 "         "
+    );
+}
+```
+
+> The test source provider used on this example was `IntStream.rangeClosed(0, 100).boxed().collect(Collectors.toList())`.
 
 ## Replicating Legacy Behavior
 
