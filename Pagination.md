@@ -85,9 +85,10 @@ Look how this code similar to the previous examples but with more items behaves 
 
 </div>
 
-**Code used in "with layout" example**
+<p align="center"><b>Code used in "with layout" example</b></p>
+
 ```java
-State<Pagination> paginationState = paginationState(
+private final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "DevNatan", "Steve", "Github", "SpiderMan"),
     (item, playerName) -> item.withItem(createHead(playerName))
 );
