@@ -2,7 +2,16 @@ Pagination allows you to display a large amount of data in an inventory by separ
 
 [`Pagination`](#dive-into-pagination) is a state value, that is, you have a paging value for each host, a host can be anything that implements [`StateHost`](https://github.com/DevNatan/inventory-framework/blob/ecfa8107a5cd6ed2e6a9109215b18358496a965c/api/src/main/java/me/devnatan/inventoryframework/state/StateHost.java) like for example: a context. Learn more about [State Management](State-Management).
 
-## Parameters
+* [Getting Started](#getting-started)
+* [Working with Layouts](#working-with-layouts)
+* [Dive into `Pagination`](#dive-into-pagination)
+* [Navigation](#navigation)
+* [Dynamic Pagination](#dynamic-pagination)
+* [Handling Page Switch](#handling-page-switch)
+* [Multiple Paginations](#multiple-paginations)
+* [Replicating Legacy Behavior](#replicating-legacy-behavior)
+
+## Getting Started
 
 To create a pagination state you have two essential parameters:
 1. `sourceProvider` will be used to define the **pagination data**, e.g.: a list of things.
@@ -94,7 +103,7 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
-## Dynamic Source Provider
+## Dynamic Pagination
 
 In the [Composition](#Composition) topic I showed you a pagination with a list of names, a static list of player names but we know that in the real world we have several types of data besides static like dynamic. Inventory Framework allows you to use dynamic data, that is, the data is not defined statically but taken from a continuous source.
 
@@ -133,7 +142,7 @@ TBD
 
 TBD
 
-## Replicating legacy code behavior
+## Replicating Legacy Behavior
 
 In version 2 and earlier there were specific ways to create navigation for pagination like `<` and `>` in the layout and other predefined things, that doesn't exist anymore.
 
