@@ -11,3 +11,5 @@
 * [Pagination](Pagination)
 * Scheduled Updates
 * Error Handling
+
+## Examples
