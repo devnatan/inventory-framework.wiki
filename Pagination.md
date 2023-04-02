@@ -225,13 +225,8 @@ In version 2 and earlier there were specific ways to create navigation for pagin
 
 If you want to **replicate the behavior of previous versions** you can use `layoutSlot`. `<` will be the "previous page item" item and `>` the "next page item" one.
 
-<table align="center">
-<thead>
-<th>Before (v2 and earlier) & After (v3)</th>
-</thead>
-<tbody>
-<tr>
-<td>
+<details>
+  <summary>Before - version 2 and earlier</summary>
 
 ```java
 final class MyPaginatedView extends PaginatedView<...> {
@@ -256,10 +251,10 @@ final class MyPaginatedView extends PaginatedView<...> {
 }
 ```
 
-</td>
-</tr>
-<tr>
-<td>
+</details>
+
+<details>
+  <summary>After - version 3</summary>
 
 ```java
 final class MyPaginatedView extends View {
@@ -284,10 +279,7 @@ final class MyPaginatedView extends View {
 }
 ```
 
-</td>
-</tr>
-</tbody>
-</table>
+</details>
 
 
 ## Next Topics
