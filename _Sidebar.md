@@ -13,4 +13,4 @@
 * Error Handling
 
 ## Examples
-* [Counter Example](Counter-Example)
+* [Counter](Counter-Example)
