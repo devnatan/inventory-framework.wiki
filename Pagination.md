@@ -86,7 +86,7 @@ Look how this code similar to the previous examples but with more items behaves 
 
 </div>
 
-<h6 align="center"><b>Code used in "with layout" example</b></h6>
+<p align="center"><b>Code used in "with layout" example</b></p>
 
 ```java
 private final State<Pagination> paginationState = paginationState(
@@ -133,8 +133,10 @@ The only difference between non-chunked dynamic pagination and static pagination
 Straight to the point, to **create dynamic pagination just provide a data factory instead of the data directly**, that is:\
 instead of passing a `List<...>`, provide `Supplier<List<...>>` , `Factory<List<...>>`**
 
-### Static
+**Static signature**
+
 This data will be the same data that will be used throughout the life cycle of that state, if players leave and enter the server nothing will change, as it is the data provided from a moment in time, that is, it will be the same data throughout life.
+
 ```java
 private final PaginationState paginationState = paginationState(
     Bukkit.getOnlinePlayers(),
@@ -142,7 +144,7 @@ private final PaginationState paginationState = paginationState(
 );
 ```
 
-### Dynamic
+**Dynamic signature**
 
 ```java
 private final PaginationState paginationState = paginationState(
