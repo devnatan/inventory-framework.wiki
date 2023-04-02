@@ -225,9 +225,11 @@ In version 2 and earlier there were specific ways to create navigation for pagin
 
 If you want to **replicate the behavior of previous versions** you can use `layoutSlot`. `<` will be the "previous page item" item and `>` the "next page item" one.
 
-**Before & After (version 2 and earlier vs. version 3)**
-
 <table>
+<thead>
+<th>Before (version 2 and earlied)</th>
+<th>After (version 3)</th>
+</thead>
 <tbody>
 <tr>
 <td>
