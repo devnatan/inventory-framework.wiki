@@ -128,7 +128,7 @@ public void onFirstRender(RenderContext render) {
 
 ## Dynamic Pagination
 
-The only difference between non-chunked dynamic paging and static paging is that: at each view update, the paging data will be re-computed to obtain an updated result.
+The only difference between non-chunked dynamic pagination and static pagination is that: at each view update, the pagination data will be re-computed to obtain an updated result.
 
 Straight to the point, to **create dynamic pagination just provide a data factory instead of the data directly**, that is:\
 instead of passing a `List<...>`, provide `Supplier<List<...>>` , `Factory<List<...>>`**
