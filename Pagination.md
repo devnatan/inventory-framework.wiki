@@ -6,6 +6,7 @@ Pagination allows you to display a large amount of data in an view by separating
 * [Working with Layouts](#working-with-layouts)
 * [Navigation](#navigation)
 * [Dynamic Pagination](#dynamic-pagination)
+* Chunked Pagination
 * [Handling Page Switch](#handling-page-switch)
 * [Multiple Paginations](#multiple-paginations)
 * [Replicating Legacy Behavior](#replicating-legacy-behavior)
