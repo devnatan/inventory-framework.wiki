@@ -128,19 +128,12 @@ public void onFirstRender(RenderContext render) {
 
 ## Dynamic Pagination
 
-In the [Composition](#Composition) topic I showed you a pagination with a list of names, a static list of player names but we know that in the real world we have several types of data besides static like dynamic. Inventory Framework allows you to use dynamic data, that is, the data is not defined statically but taken from a continuous source.
+The only difference between non-chunked dynamic paging and static paging is that: at each view update, the paging data will be re-computed to obtain an updated result.
 
 Straight to the point, to **create dynamic pagination just provide a data factory instead of the data directly**, that is:\
 instead of passing a `List<...>`, provide `Supplier<List<...>>` , `Factory<List<...>>`**
 
-###### Let's see a real world example of dynamic pagination data
-
-This is a view that displays the list of players online on the server.\
-Obviously players join and leave the server constantly so we couldn't use static data.
-
-Pay close attention to the minimal difference between static and dynamic pagination data.
-
-##### Static
+### Static
 This data will be the same data that will be used throughout the life cycle of that state, if players leave and enter the server nothing will change, as it is the data provided from a moment in time, that is, it will be the same data throughout life.
 ```java
 private final PaginationState paginationState = paginationState(
@@ -149,7 +142,7 @@ private final PaginationState paginationState = paginationState(
 );
 ```
 
-##### Dynamic
+### Dynamic
 
 ```java
 private final PaginationState paginationState = paginationState(
