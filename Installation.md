@@ -1,7 +1,7 @@
 Framework artifact, represents the [`framework`](https://github.com/DevNatan/inventory-framework/tree/main/framework) module, it's not a bundle. You will still need the artifact for your current platform.
 ```groovy
 dependencies {
-    implementation 'me.devnatan:inventory-framework:3.0.0-beta'
+    implementation(platform('me.devnatan:inventory-framework:3.0.0-beta'))
 }
 ```
 
@@ -9,7 +9,7 @@ dependencies {
 
 ```groovy
 dependencies {
-    implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-beta'
+    implementation 'me.devnatan:inventory-framework-bukkit'
 }
 ```
 
