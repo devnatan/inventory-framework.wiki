@@ -21,6 +21,7 @@ that plugin.
 
 1. Install IF latest version for your platform on [Github Releases](https://github.com/DevNatan/inventory-framework/releases).
 2. Add the inventory framework as a dependency of your plugin to be able to access it.
+
    ```yaml
    depend: [ InventoryFramework ]
    ```
