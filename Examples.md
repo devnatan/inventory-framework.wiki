@@ -1,7 +1,7 @@
 ## Counter
 
 ```java
-private final MutableIntState amountState = mutableIntState(1);
+private final MutableIntState amountState = mutableIntState();
 
 @Override
 public void onInit(ViewConfigBuilder config) {
