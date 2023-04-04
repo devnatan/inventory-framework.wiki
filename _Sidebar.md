@@ -4,10 +4,10 @@
 * [Interaction Handling](Interaction-Handling)
 * [Registration, Open and Close](Registration,-Open-and-Close)
 * Navigating Between Views
+* [State Management](State-Management)
 
 ## Built-In Features
 * [Layouts](Layouts)
-* [State Management](State-Management)
 * [Pagination](Pagination)
 * Scheduled Updates
 * Error Handling
