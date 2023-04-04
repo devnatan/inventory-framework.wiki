@@ -10,7 +10,6 @@
 * [Layouts](Layouts)
 * [Pagination](Pagination)
 * Scheduled Updates
-* Error Handling
 
 ## Extra Features
 
