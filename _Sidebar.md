@@ -5,12 +5,15 @@
 * [Registration, Open and Close](Registration,-Open-and-Close)
 * Navigating Between Views
 
-## Features
+## Built-In Features
 * [Layouts](Layouts)
 * [State Management](State-Management)
 * [Pagination](Pagination)
 * Scheduled Updates
 * Error Handling
+
+## Extra Features
+
 
 ## Examples
 * [Counter](Examples#counter)
