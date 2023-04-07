@@ -13,6 +13,7 @@
 
 ## Extra Features
 
+## Components
 
 ## Examples
 * [Counter](Examples#counter)
