@@ -1,5 +1,11 @@
 Creating views in the Inventory Framework is pretty simple, but of course there are more advanced things to be learned over time. On this page you will learn only the basic functionality of a view.
 
+## Table of Contents
+* [Setup](#setup)
+* [Rendering Items](#rendering-items)
+
+## Setup
+
 Let's get started and create a simple view, just create a regular class and extend the `View` class.
 
 <img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
@@ -90,7 +96,7 @@ class CoolView extends View {
 }
 ```
 
-## Adding items
+## Rendering Items
 
 To add items to the inventory, override the `onFirstRender` function and use the methods suffixed with `slot`.
 
