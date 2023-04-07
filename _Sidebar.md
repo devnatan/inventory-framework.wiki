@@ -3,7 +3,7 @@
 * [Basic Usage](Basic-Usage)
 * [Interaction Handling](Interaction-Handling)
 * [Registration, Open and Close](Registration,-Open-and-Close)
-* Navigating Between Views
+* [Navigating Between Views](Navigating-Between-Views)
 * [State Management](State-Management)
 
 ## Built-In Features
