@@ -2,9 +2,9 @@
 * [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
 * [Basic Usage](Basic-Usage)
 * [Interaction Handling](Interaction-Handling)
+* [State Management](State-Management)
 * [Registration, Open and Close](Registration,-Open-and-Close)
 * [Navigating Between Views](Navigating-Between-Views)
-* [State Management](State-Management)
 
 ## Built-In Features
 * [Layouts](Layouts)
