@@ -12,6 +12,7 @@
 * Scheduled Updates
 
 ## Extra Features
+* Animations
 
 ## Components
 
