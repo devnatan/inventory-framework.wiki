@@ -3,6 +3,7 @@ Creating views in the Inventory Framework is pretty simple, but of course there 
 ## Table of Contents
 * [Setup](#setup)
 * [Rendering Items](#rendering-items)
+* [Scheduled Updates](#scheduled-updates)
 
 ## Setup
 
@@ -200,6 +201,17 @@ class CoolView extends View {
             render.availableSlot(new ItemStack(Material.DIAMOND, i));
     }
 
+}
+```
+
+## Scheduled Updates
+
+TBD
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.scheduleUpdate(20L);
 }
 ```
 
