@@ -72,7 +72,8 @@ class CoolView extends View {
 
     @Override
     public void onOpen(OpenContext open) {
-        open.modifyConfig().title("Hi, " + open.getPlayer().getName() + "!");
+        open.modifyConfig()
+                .title("Hi, " + open.getPlayer().getName() + "!");
     }
 
 }
