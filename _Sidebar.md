@@ -14,9 +14,9 @@
 ## Extra Features
 * Animations
 
-## Packet-Level Integrations
+## Protocol-Level Integrations
 * Anvil Input
 * Dynamic Inventory Title
 
-## Examples
+## Real-World Examples
 * [Counter](Examples#counter)
