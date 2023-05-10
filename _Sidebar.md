@@ -8,9 +8,8 @@
 * [Layouts](Layouts)
 * [Advanced State Management](Advanced-State-Management)
 * [Scheduled Updates](Scheduled-Updates)
-
-## Components
-* [Pagination](Pagination)
+* Components
+  * [Pagination](Pagination)
 
 ## Extra Features
 * Animations
