@@ -1,5 +1,11 @@
 States are used to store data for a context.
 
+## Table of Contents
+
+* [Mutable State](#mutable-state)
+* [Computed State](#computed-state)
+* [Lazy State](#lazy-state)
+
 ## Mutable State
 
 ```java
