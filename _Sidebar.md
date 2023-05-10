@@ -8,13 +8,13 @@
 
 ## Built-In Features
 * [Layouts](Layouts)
-* [Pagination](Pagination)
 * Scheduled Updates
+
+## Components
+* [Pagination](Pagination)
 
 ## Extra Features
 * Animations
-
-## Components
 
 ## Examples
 * [Counter](Examples#counter)
