@@ -1,11 +1,12 @@
-Layouts are used to organize the items in a view in an orderly way, draw the spaces where the items will be placed. 
+Layouts are used to organize the items in a view in an orderly or specific way by "drawing" the spaces where the items will be placed on. 
 
 ## Table of Contents
-* [Usage](#usage)
-* [Rules](#rules)
+* [Introduction](#introduction)
+* [Composition Rules](#composition-rules)
+* [User-Defined Patterns (custom)](#user-defined-pattern)
 * [Interactions by Other Components](#interactions-by-other-components)
 
-## Usage
+## Introduction
 So let's get started, in `onInit()` change the configuration and set the `layout` property
 
 ```java
@@ -62,9 +63,13 @@ final LayeredView extends View {
 }
 ```
 
-## Rules
+## Composition Rules
 * Layout is a `String` array, the size of this array **must be the same number of rows as the inventory**.
 * Each `String` in the array **must have the same length as the inventory columns count**.
+
+## User-Defined Patterns
+
+TBD
 
 ## Interactions by Other Components
 Layouts **take precedence over other components** and are also used to determine the position of other components on the screen e.g. pagination. If there is **a view with pagination & layout**, pagination **will use the layout to define the position of the current page items**.
