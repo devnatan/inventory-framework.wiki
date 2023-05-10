@@ -6,8 +6,8 @@
 
 ## Built-In Features
 * [Layouts](Layouts)
-* [Scheduled Updates](Scheduled-Updates)
 * [Advanced State Management](Advanced-State-Management)
+* [Scheduled Updates](Scheduled-Updates)
 
 ## Components
 * [Pagination](Pagination)
