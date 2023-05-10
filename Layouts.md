@@ -1,5 +1,10 @@
 Layouts are used to organize the items in a view in an orderly way, draw the spaces where the items will be placed. 
 
+## Table of Contents
+* [Usage](#usage)
+* [Rules](#rules)
+* [Interactions by Other Components](#interactions-by-other-components)
+
 ## Usage
 So let's get started, in `onInit()` change the configuration and set the `layout` property
 
@@ -61,7 +66,7 @@ final LayeredView extends View {
 * Layout is a `String` array, the size of this array **must be the same number of rows as the inventory**.
 * Each `String` in the array **must have the same length as the inventory columns count**.
 
-## Interactions by other components
+## Interactions by Other Components
 Layouts **take precedence over other components** and are also used to determine the position of other components on the screen e.g. pagination. If there is **a view with pagination & layout**, pagination **will use the layout to define the position of the current page items**.
 
 Normally, the `O` character will be the reserved character that will be used by other components.
