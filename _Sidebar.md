@@ -11,6 +11,9 @@
 * Components
   * [Pagination](Pagination)
 
+## Third-Party Integrations
+* Dynamic Inventory Title
+
 ## Extra Features
 * Animations
 
