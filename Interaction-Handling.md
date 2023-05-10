@@ -2,7 +2,7 @@
 * [Configuration](#configuration)
 * [Global Interaction Handler](#global-interaction-handler)
 * [Item Interaction Handler](#item-interaction-handler)
-* [In-Player Inventory Interactions](#in-player-inventory-interactions)
+* [Player Inventory Interactions](#player-inventory-interactions)
 
 ## Configuration
 
@@ -124,7 +124,7 @@ class CoolView extends View {
 }
 ```
 
-## In-Player Inventory Interactions
+## Player Inventory Interactions
 
 Interaction handlers are also called in interactions of the player's own inventory, it is possible to distinguish which inventory was clicked using `isOnEntityContainer()`.
 ```java
