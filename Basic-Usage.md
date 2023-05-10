@@ -3,6 +3,7 @@ Creating views in the Inventory Framework is pretty simple, but of course there 
 ## Table of Contents
 * [Declaration](#declaration)
 * [Rendering Items](#rendering-items)
+* Player Data Storage
 * [Registering our Views](#registering-our-views)
 * [Opening and Closing](#opening-and-closing)
 
