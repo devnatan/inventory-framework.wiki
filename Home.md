@@ -14,14 +14,12 @@ with varied interaction treatments that would be almost impossible to create man
 * [Issue Track](https://github.com/DevNatan/inventory-framework)
 
 ## Versions Compatibility
-This project initially developed only for version MC 1.8.8, but over time support for newer
-versions has been added.
-
 Currently, we should support any Minecraft Server versions due to its compatibility with Bukkit.
 If there's any issue with a different minecraft version, please report it in
 [Issue Reporting](https://github.com/DevNatan/inventory-framework/issues) section.
 
-Here is the compatibility table, see if your version is compatible before trying to use the library.
+Here is the compatibility table, see if your version is compatible before trying to use this library.\
+(This table doesn't apply to Protocol-Level Integrations)
 
 | MC version   | Minimum IF version | Status         |
 |--------------|--------------------|----------------|
