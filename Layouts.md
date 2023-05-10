@@ -2,8 +2,8 @@ Layouts are used to organize the items in a view in an orderly or specific way b
 
 ## Table of Contents
 * [Introduction](#introduction)
+* [User-Defined Patterns (custom layout)](#user-defined-pattern)
 * [Composition Rules](#composition-rules)
-* [User-Defined Patterns (custom)](#user-defined-pattern)
 * [Interactions by Other Components](#interactions-by-other-components)
 
 ## Introduction
