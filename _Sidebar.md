@@ -14,7 +14,8 @@
 ## Extra Features
 * Animations
 
-## Third-Party Integrations
+## Packet-Level Integrations
+* Anvil Input
 * Dynamic Inventory Title
 
 ## Examples
