@@ -315,4 +315,4 @@ class CoolView extends View {
 ```
 
 ## Next Topics
-See also about [Interaction Handling](Interaction-Handling) to handle player clicks and [Registration, Open and Close](Registration,-Open-and-Close) to display a view to a player.
+See also about [Interaction Handling](Interaction-Handling) to handle player interactions on your recently created items!
