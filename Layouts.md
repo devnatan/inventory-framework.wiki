@@ -64,8 +64,9 @@ final LayeredView extends View {
 ```
 
 ## Composition Rules
-* Layout is a `String` array, the size of this array **must be the same number of rows as the inventory**.
-* Each `String` in the array **must have the same length as the inventory columns count**.
+* Layout is a `String` array, if configured, the size of this array **must be the same number of rows as the inventory**.
+* If configured, each `String` in the array **must have the same length as the inventory columns count**.
+* If you specify a layout but doesn't specify a fixed container size, the size of the created container will be the size of the configured layout.
 
 ## User-Defined Patterns
 
