@@ -1,3 +1,15 @@
+## Table of Contents
+* [Configuration](#configuration)
+* [Global Interaction Handler](#global-interaction-handler)
+* [Item Interaction Handler](#item-interaction-handler)
+* [In-Player Inventory Interactions](#in-player-inventory-interactions)
+
+## Configuration
+
+TBD
+
+## Global Interaction Handler
+
 This example will send a message whenever the player interacts with the inventory.
 ```java
 import me.devnatan.inventoryframework.View;
@@ -40,24 +52,6 @@ class CoolView extends View {
 }
 ```
 
-Interaction handlers are also called in interactions of the player's own inventory, it is possible to distinguish which inventory was clicked using `isOnEntityContainer()`.
-```java
-import me.devnatan.inventoryframework.View;
-
-class CoolView extends View {
-
-    @Override
-    public void onClick(SlotClickContext slotClick) {
-        if (slotClick.isOnEntityContainer()) {
-            // clicked on player inventory (bottom)
-        } else {
-            // clicked on view inventory (top)
-        }
-    }
-
-}
-```
-
 Items have a series of options related to interaction treatment, it is possible to define them individually for each of them
 ```java
 import me.devnatan.inventoryframework.View;
@@ -72,6 +66,9 @@ class CoolView extends View {
 
 }
 ```
+
+
+## Item Interaction Handlers
 
 Item individual click handlers can also be cancelled
 ```java
@@ -122,6 +119,26 @@ class CoolView extends View {
         // allow interactions on slot 4
 	if (ctx.getClickedSlot() == 4)
             ctx.setCancelled(false);
+    }
+
+}
+```
+
+## In-Player Inventory Interactions
+
+Interaction handlers are also called in interactions of the player's own inventory, it is possible to distinguish which inventory was clicked using `isOnEntityContainer()`.
+```java
+import me.devnatan.inventoryframework.View;
+
+class CoolView extends View {
+
+    @Override
+    public void onClick(SlotClickContext slotClick) {
+        if (slotClick.isOnEntityContainer()) {
+            // clicked on player inventory (bottom)
+        } else {
+            // clicked on view inventory (top)
+        }
     }
 
 }
