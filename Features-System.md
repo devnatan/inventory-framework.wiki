@@ -1,24 +1,11 @@
+This documentation is in progress.
 
 ## Table of Contents
 
 * Creating a Feature
 * Implementation Instance
-* Coding Conventions
+* [Coding Conventions](#coding-conventions)
   * [Naming Rules](#naming-rules)
-
-1. Include the dependency on your project.
-```java
-dependencies {
-    implementation 'me.devnatan:inventory-framework-anvil-input'
-}
-```
-
-2. You can apply it so much locally that it's recommended if you need to control which frameworks can have this feature.\
-```java
-import static me.devnatan.inventoryframework.feature.AnvilInputFeature.AnvilInput;
-
-viewFrame.install(AnvilInput);
-```
 
 ## Coding Conventions
 ### Naming Rules
