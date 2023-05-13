@@ -16,5 +16,8 @@
   * Anvil Input
   * [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
 
+## Developer Guide
+* [Features System](Features-System)
+
 ## Real-World Examples
 * [Counter](Examples#counter)
