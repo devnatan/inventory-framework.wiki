@@ -4,19 +4,18 @@
 * [Interaction Handling](Interaction-Handling)
 * [Navigating Between Views](Navigating-Between-Views)
 
-## Built-In Features
-* [Layouts](Layouts)
-* [Advanced State Management](Advanced-State-Management)
-* [Scheduled Updates](Scheduled-Updates)
-* Components
-  * [Pagination](Pagination)
-
-## Extra Features
-* Animations
-
-## [Protocol-Level Integrations](Protocol-Level-Integrations)
-* Anvil Input
-* [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
+## Features
+* Bundled Features
+  * [Layouts](Layouts)
+  * [Advanced State Management](Advanced-State-Management)
+  * [Scheduled Updates](Scheduled-Updates)
+  * Components
+    * [Pagination](Pagination)
+* Extra Features
+  * Animations
+* [Protocol-Level Integrations](Protocol-Level-Integrations)
+  * Anvil Input
+  * [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
 
 ## Real-World Examples
 * [Counter](Examples#counter)
