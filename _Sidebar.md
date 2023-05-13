@@ -15,6 +15,7 @@
   * [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
 
 ## Developer Guide
+* Pipelining
 * [Features System](Features-System)
 
 ## Real-World Examples
