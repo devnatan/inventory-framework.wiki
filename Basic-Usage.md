@@ -2,7 +2,8 @@ Creating views in the Inventory Framework is pretty simple, but of course there 
 
 ## Table of Contents
 * [Declaration](#declaration)
-* [Rendering Items](#rendering-items)
+* [Rendering Static Items](#rendering-static-items)
+* [Rendering Dynamic Items](#rendering-dynamic-items)
 * [Storing Player Data](#storing-player-data)
 * [Registering our Views](#registering-our-views)
 * [Opening and Closing](#opening-and-closing)
@@ -100,7 +101,7 @@ class CoolView extends View {
 }
 ```
 
-## Rendering Items
+## Rendering Static Items
 
 To add items to the inventory, override the `onFirstRender` function and use the methods suffixed with `slot`.
 
