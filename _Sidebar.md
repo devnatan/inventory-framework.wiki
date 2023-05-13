@@ -16,7 +16,7 @@
 
 ## Developer Guide
 * Pipelining
-* [Features System](Features-System)
+* [Creating a Feature](Features-System)
 
 ## Real-World Examples
 * [Counter](Examples#counter)
