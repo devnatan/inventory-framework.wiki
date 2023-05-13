@@ -9,10 +9,10 @@
 * Components
   * [Pagination](Pagination)
 
-#### Extra Features
+### Extra Features
 * Animations
 
-#### [Protocol-Level Integrations](Protocol-Level-Integrations)
+### [Protocol-Level Integrations](Protocol-Level-Integrations)
 * Anvil Input
 * [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
 
