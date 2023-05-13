@@ -18,6 +18,6 @@ These integrations have their own version and software compatibility table.
 
 Normally, an integration is not loaded together with the Inventory Framework library, requiring the extra addition of a new artifact that represents this integration, and, it is necessary to integrate using the Inventory Framework Features System.
 
-In any external feature documentation there is a "Setup" section to learn how to apply that feature in your project.
+In any external feature documentation there is a "Project Setup" section to learn how to apply that feature in your project.
 
 
