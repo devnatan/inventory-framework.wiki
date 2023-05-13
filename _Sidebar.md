@@ -16,7 +16,7 @@
 
 ## Protocol-Level Integrations
 * Anvil Input
-* [Inventory Title Programmatic Update](Invetory-Title-Programmatic-Update)
+* [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
 
 ## Real-World Examples
 * [Counter](Examples#counter)
