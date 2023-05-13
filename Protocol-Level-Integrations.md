@@ -4,7 +4,7 @@ Inventory Framework by default tries to maintain consistency and stability betwe
 * [What's a Protocol-Level Integration](#whats-a-protocol-level-integration)
 
 ## What's a Protocol-Level Integration
-Protocol-level integrations are features whose behavior may differ depending on the software or server version it is running on
+Protocol-level integrations are features whose behavior may differ depending on the software or server version it is running on.
 
 **Consider a protocol-level integration those that:**
 * Interacts directly with the [Minecraft Protocol](https://wiki.vg)
