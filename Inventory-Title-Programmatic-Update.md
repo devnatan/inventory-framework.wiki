@@ -4,9 +4,19 @@ The programmatic update of the inventory title allows the current inventory bein
 
 ## Table of Contents
 
+* [Project Setup](#project-setup)
 * [Usage](#usage)
 * [Limitations](#limitations)
 * [Versions Compatibility](#versions-compatibility)
+
+## Project Setup
+
+Inventory Title Programmatic Update is available under the `inventory-framework-programmatic-title-update` artifact.\
+See the [Integration with External Features](https://github.com/DevNatan/inventory-framework/wiki/Installation#integration-with-external-features) if you don't know yet how to install a feature.
+
+```kotlin
+implementation 'me.devnatan:inventory-framework-programatic-title-update'
+```
 
 ## Usage
 
