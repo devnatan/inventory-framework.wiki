@@ -5,12 +5,11 @@
 * [Navigating Between Views](Navigating-Between-Views)
 
 ## Features
-* Bundled Features
-  * [Layouts](Layouts)
-  * [Advanced State Management](Advanced-State-Management)
-  * [Scheduled Updates](Scheduled-Updates)
-  * Components
-    * [Pagination](Pagination)
+* [Layouts](Layouts)
+* [Advanced State Management](Advanced-State-Management)
+* [Scheduled Updates](Scheduled-Updates)
+* Components
+  * [Pagination](Pagination)
 * Extra Features
   * Animations
 * [Protocol-Level Integrations](Protocol-Level-Integrations)
