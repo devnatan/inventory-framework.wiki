@@ -1,58 +1,38 @@
 ## Table of Contents
-* [Configuration](#configuration)
 * [Global Interaction Handler](#global-interaction-handler)
 * [Item Interaction Handler](#item-interaction-handler)
 * [Player Inventory Interactions](#player-inventory-interactions)
 
-## Configuration
-
-TBD
-
 ## Global Interaction Handler
 
-This example will send a message whenever the player interacts with the inventory.
+This example will send a message whenever the player interacts with the view or the player inventory itself, anywhere.
 ```java
-import me.devnatan.inventoryframework.View;
-
-class CoolView extends View {
-
-    @Override
-    public void onClick(SlotClickContext slotClick) {
-        slotClick.getPlayer().sendMessage("Clicked on " + slotClick.getClickedSlot());
-    }
-
+@Override
+public void onClick(SlotClickContext slotClick) {
+    slotClick.getPlayer().sendMessage("Clicked on " + slotClick.getClickedSlot());
 }
 ```
 
-Global clicking can be canceled to prevent player interaction with an item.
+Click context can be canceled to prevent player interaction with an item.
 ```java
-import me.devnatan.inventoryframework.View;
-
-class CoolView extends View {
-
-    @Override
-    public void onClick(SlotClickContext slotClick) {
-        slotClick.setCancelled(true);
-    }
-
+@Override
+public void onClick(SlotClickContext slotClick) {
+    slotClick.setCancelled(true);
 }
 ```
 
-The IF by default gives you an option for these cases of cancellation that it is quite common, so it is possible to define them in the configuration.
+IF by default gives you an option for these cases of cancellation that it is quite common, so it is possible to set them in the configuration.
 ```java
-import me.devnatan.inventoryframework.View;
-
-class CoolView extends View {
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-	config.cancelOnClick();
-    }
-
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.cancelOnClick();
 }
 ```
 
-Items have a series of options related to interaction treatment, it is possible to define them individually for each of them
+
+## Item Interaction Handlers
+
+Items have a series of options related to interaction treatment, it is possible to define them individually for each of them.
 ```java
 import me.devnatan.inventoryframework.View;
 
@@ -67,10 +47,7 @@ class CoolView extends View {
 }
 ```
 
-
-## Item Interaction Handlers
-
-Item individual click handlers can also be cancelled
+Item click handlers can also be cancelled.
 ```java
 import me.devnatan.inventoryframework.View;
 
@@ -92,33 +69,14 @@ class CoolView extends View {
 
     @Override
     public void onInit(ViewConfigBuilder config) {
+        // Cancels click anywhere
 	config.cancelOnClick();
     }
 
     @Override
     public void onFirstRender(RenderContext render) {
+        // Will de-cancel click for this specific item
 	render.firstSlot(new ItemStack(Material.DIAMOND)).onClick(click -> click.setCancelled(false));
-    }
-
-}
-```
-
-Use the global handler to de-cancel specific (numeric) slots.
-```java
-import me.devnatan.inventoryframework.View;
-
-class CoolView extends View {
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-	config.cancelOnClick();
-    }
-
-    @Override
-    public void onClick(SlotClickContext ctx) {
-        // allow interactions on slot 4
-	if (ctx.getClickedSlot() == 4)
-            ctx.setCancelled(false);
     }
 
 }
