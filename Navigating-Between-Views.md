@@ -1,7 +1,7 @@
 ## Table of Contents
 
 * [Basic Usage](#basic-usage)
-* [State Transitivity](#state-transitivty)
+* [Initial Data Transitivity](#initial-data-transitivty)
 * [Navigation History](#navigation-history)
 
 ## Basic Usage
