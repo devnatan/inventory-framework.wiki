@@ -4,7 +4,6 @@ Navigation between screens is a built-in feature in IF that allows you to move b
 
 * [Basic Usage](#basic-usage)
 * [Initial Data Transitivity](#initial-data-transitivty)
-* [Navigation History](#navigation-history)
 
 ## Basic Usage
 
@@ -47,3 +46,9 @@ class B extends View {
 
 }
 ```
+
+## Initial Data Transitivity
+
+Data transitivity during navigation between screens can simplify data resolution so that it is not necessary to re-declare each piece of data at each navigation.
+
+In the ["Opening and Closing" in Basic Usage](Basic-Usage#opening-and-closing) or ["Initial State" in Advanced State Management](Advanced-State-Management) teaches you how to apply initial data when a view is opened, this data disappears when the view closes, however, you can keep it in case of transition from one screen to another.
