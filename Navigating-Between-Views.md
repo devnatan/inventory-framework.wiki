@@ -1,4 +1,4 @@
-Navigation between screens is a built-in feature in Inventory Framework that allows you to move between screens in a simple way.
+Navigation between screens is a built-in feature in IF that allows you to move between screens in a simple way.
 
 ## Table of Contents
 
