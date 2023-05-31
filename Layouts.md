@@ -6,7 +6,7 @@ Layouts are used to organize the items in a view in an orderly or specific way b
 * [Composition Rules](#composition-rules)
 * [Interactions by Other Components](#interactions-by-other-components)
 
-## Introduction
+## Basic Usage
 So let's get started, in `onInit()` change the configuration and set the `layout` property
 
 ```java
