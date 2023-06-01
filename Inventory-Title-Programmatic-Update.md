@@ -27,12 +27,12 @@ private final MutableIntState counter = mutableIntState();
 
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.title("Title").scheduleUpdate(10L);
+    config.title("Initial title").scheduleUpdate(20L);
 }
 
 @Override
 public void onUpdate(UpdateContext update) {
-    update.updateTitle("Title: " + counter.increment(update));
+    update.updateTitle("Updated title: " + counter.increment(update));
 }
 ```
 
