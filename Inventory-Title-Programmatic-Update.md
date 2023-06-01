@@ -20,7 +20,22 @@ implementation 'me.devnatan:inventory-framework-programatic-title-update'
 
 ## Usage
 
-TBD
+This example uses [Advanced State Management](Advanced-State-Management) and [Scheduled Updates](Scheduled-Updates) feature.
+
+```java
+private final MutableIntState counter = mutableIntState();
+
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.title("Title").scheduleUpdate(10L);
+}
+
+@Override
+public void onUpdate(UpdateContext update) {
+    update.updateTitle("Title: " + counter.increment(update));
+
+```
+
 
 ## Limitations
 
