@@ -27,7 +27,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-Since auto-update just updates the view, it doesn't do anything else, dynamically-rendered items will react to this update.\
+Since auto-update just updates the view dynamically-rendered items will react to this update.\
 The example below uses [Dynamic Item Rendering](Basic-Usage#rendering-dynamic-items) and [Advanced State Management](Advanced-State-Management).
 ```java
 private final MutableIntState counterState = mutableIntState();
