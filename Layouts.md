@@ -2,7 +2,7 @@ Layouts are used to organize the items in a view in an orderly or specific way b
 
 ## Table of Contents
 * [Basic Usage](#basic-usage)
-* [User-Defined Patterns (custom)](#user-defined-patterns)
+* [User-Defined Patterns](#user-defined-patterns)
 * [Composition Rules](#composition-rules)
 * [Interactions by Other Components](#interactions-by-other-components)
 
@@ -21,21 +21,21 @@ There is a reserved character `'O'` which is the character that represents an it
 <img src="https://user-images.githubusercontent.com/24600258/224503337-f413ca61-231f-499d-b262-b6d5a1f683cb.png" alt="Preview" align="right">
 
 ```java
-final class LayeredView extends View {
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.layout(
+        "         ",
+        " OOOOOOO ",
+        " OOOOOOO ",
+	" OOOOOOO ",
+        " OOOOOOO ",
+	"         "
+    );
+}
 
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.size(3).layout(
-	     "         ",
-	     " OOOOOOO ",
-	     "         "
-	);
-    }
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-         render.availableSlot(new ItemStack(Material.GOLD_INGOT));
-    }
+@Override
+public void onFirstRender(RenderContext render) {
+    render.availableSlot(new ItemStack(Material.GOLD_INGOT));
 }
 ```
 
@@ -44,22 +44,19 @@ But **you are not limited to the `'O'` character** and the `availableSlot(...)` 
 <img src="https://user-images.githubusercontent.com/24600258/224503728-e8f75df1-78bd-4a9d-87b8-95d214e67a9b.png" alt="Preview" align="right">
 
 ```java
-final LayeredView extends View {
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.layout(
+        "  FFFFF  ",
+        " OOOOOOO ",
+        "  FFFFF  "
+    );
+}
 
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.size(3).layout(
-	     "  FFFFF  ",
-	     " OOOOOOO ",
-	     "  FFFFF  "
-	);
-    }
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-         render.availableSlot(new ItemStack(Material.GOLD_INGOT));
-         render.layoutSlot('F', new ItemStack(Material.DIAMOND));
-    }
+@Override
+public void onFirstRender(RenderContext render) {
+    render.availableSlot(new ItemStack(Material.GOLD_INGOT));
+    render.layoutSlot('F', new ItemStack(Material.DIAMOND));
 }
 ```
 
