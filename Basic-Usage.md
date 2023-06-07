@@ -213,7 +213,7 @@ viewFrame.open(MyView.class, player, ImmutableMap.of("text", "Hello World"));
 
 ```java
 class MyView extends View {
-    private final State<String> textState = initialState(String.class);
+    private final State<String> textState = initialState();
 
     @Override
     public void onOpen(OpenContext open) {
