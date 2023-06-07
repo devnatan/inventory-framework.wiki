@@ -45,7 +45,7 @@ The new state handling came to make the data handling experience inside the view
 
 Previously it was necessary to use a combination of `context.set`, `context.get` and `context.update` together to get and update data and this was a bit strange because the Inventory Framework was not specifically written for this so some things they just didn't work which led to several issues.
 
-[Learn more about the new State Management System](State-Management)
+[Learn more about the new State Management System](Advanced-State-Management)
 
 ## Rewriting your views
 
@@ -53,7 +53,7 @@ Previously, options like title, size and type of the inventory were defined in t
 
 * `onInit` used to **set root options**, create states, apply features, etc, called before initialization;
 * `onOpen` used to **configure context-specific options** like container size, title, cancellation things and so on;
-* `onFirstRender` used only to **renderize items** (previously `onRender`);
+* `onFirstRender` used **ONLY TO renderize items** (previously `onRender`);
 * `onUpdate` used to **listen to updates**, no longer possible to define items in this phase.
 
 ### Root Options
@@ -97,7 +97,7 @@ public final class PetShopView extends View {
 }
 ```
 
-### Layout pattern, pagination source
+### [Layout pattern](Layouts), [pagination source](Pagination)
 **Before (defined on onRender)**
 ```java
 public final class PetShopView extends PaginatedView<...> {
@@ -123,7 +123,7 @@ public final class PetShopView extends View {
 }
 ```
 
-Pagination now uses [State Management](State-Management), please see [Pagination](Pagination) page on Wiki to learn more about the new way to paginate your views.
+Pagination now uses [State Management](Advanced-State-Management), please see [Pagination](Pagination) page on Wiki to learn more about the new way to paginate your views.
 
 ### Items renderization
 **Before (defined on constructor and onRender)**
