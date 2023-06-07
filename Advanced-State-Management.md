@@ -5,6 +5,7 @@ States are used to store data for a context.
 * [Mutable State](#mutable-state)
 * [Computed State](#computed-state)
 * [Lazy State](#lazy-state)
+* [Initial State](#initial-state)
 
 ## Mutable State
 
