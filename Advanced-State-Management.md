@@ -220,9 +220,14 @@ context.get<User>("user");
 </td>
 <td>
 
+You can pass the entire User object now
+
 ```java
-State<User> userState = initialState(User.class);
+State<User> userState = initialState();
 userState.get(context);
+```
+```java
+viewFrame.open(MyView.class, player, user);
 ```
 
 </td>
