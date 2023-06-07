@@ -3,7 +3,6 @@ Layouts are used to organize the items in a view in an orderly or specific way b
 ## Table of Contents
 * [Configuration](#configuration)
 * [Example Usage](#example-usage)
-* [Interactions by Other Components](#interactions-by-other-components)
 
 ## Configuration
 
