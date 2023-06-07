@@ -177,7 +177,8 @@ It is especially useful in cases where there is a series of data to be iterated 
 ```java
 @Override
 public void onFirstRender(RenderContext render) {
-    render.slot(1, new ItemStack(Material.EGG)); // will not be ignored in the iteration below
+    // will not be ignored in the iteration below
+    render.slot(1, new ItemStack(Material.EGG));
 
     for (int i = 1; i <= 5; i++) {
         render.availableSlot(new ItemStack(Material.DIAMOND, i));
