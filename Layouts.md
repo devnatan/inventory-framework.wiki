@@ -2,8 +2,7 @@ Layouts are used to organize the items in a view in an orderly or specific way b
 
 ## Table of Contents
 * [Configuration](#configuration)
-* [Usage](#usage)
-* [Available Slot Interaction](#available-slot-interaction)
+* [Example Usage](#example-usage)
 * [Composition Rules](#composition-rules)
 * [Interactions by Other Components](#interactions-by-other-components)
 
@@ -21,7 +20,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-## Usage
+## Example Usage
 
 After configuring the layout, it is necessary to define the item that will be rendered for each character, use the `layoutSlot` function of the rendering context for that.
 
