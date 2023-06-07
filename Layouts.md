@@ -47,6 +47,28 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
+Multiple characters can be used in the same layout. In the example below the characters "A" and "B" are rendered for different items.
+
+<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/e31e35a7-9722-4ceb-b77a-894b11322e99" alt="Preview" align="right">
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.layout(
+	"         ",
+	" AAAAAAA ",
+	" A BBB A ",
+	" A BBB A ",
+	" AAAAAAA ",
+	"         ");
+    }
+
+@Override
+public void onFirstRender(RenderContext render) {
+    render.layoutSlot('A', new ItemStack(Material.DIAMOND));
+    render.layoutSlot('B', new ItemStack(Material.GOLD_INGOT));
+}
+```
 
 ## Available Slot Interaction
 
