@@ -11,7 +11,7 @@ The Inventory Framework provides a bundle for adding everything needed for its u
 
 ```groovy
 dependencies {
-    implementation(platform('me.devnatan:inventory-framework:3.0.0-EAP'))
+    implementation(platform('me.devnatan:inventory-framework:3.0.0-EAP-SNAPSHOT'))
 }
 ```
 
