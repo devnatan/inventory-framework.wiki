@@ -4,7 +4,7 @@ Creating views in the Inventory Framework is pretty simple, but of course there 
 * [Declaration](#declaration)
 * [Rendering Static Items](#rendering-static-items)
 * [Rendering Dynamic Items](#rendering-dynamic-items)
-* [Storing Player Data](#storing-player-data)
+* [Initial Context Data](#initial-context-data)
 * [Registering our Views](#registering-our-views)
 * [Opening and Closing](#opening-and-closing)
 
@@ -187,9 +187,43 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
-## Storing Player Data
+## Initial Context Data
 
-TBD
+Data is defined initially through the opening function to be later retrieved within the view using `initialState` of the [Advanced State Management](Advanced-State-Management) feature.
+
+**In the example below we have an initial text that will be the title of the inventory as soon as the player opens it.**
+
+```java
+class MyView extends View {
+    private final State<String> textState = initialState("text");
+
+    @Override
+    public void onOpen(OpenContext open) {
+        open.modifyConfig().title(textState.get(open));
+    }
+}
+```
+
+Now open the inventory using the state key in the initial opening data map.
+```java
+viewFrame.open(MyView.class, player, ImmutableMap.of("text", "Hello World"));
+```
+
+**You can use the type directly without specifying a key.**
+
+```java
+class MyView extends View {
+    private final State<String> textState = initialState(String.class);
+
+    @Override
+    public void onOpen(OpenContext open) {
+        open.modifyConfig().title(textState.get(open));
+    }
+}
+```
+```java
+viewFrame.open(MyView.class, player, "Hello World");
+```
 
 ## Registering our Views
 
