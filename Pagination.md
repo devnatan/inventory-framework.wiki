@@ -97,7 +97,7 @@ private final State<Pagination> paginationState = paginationState(
 public void onInit(ViewConfigBuilder config) {
     config.layout(
         "         ",
-        "  #####  ",
+        "  OOOOO  ",
         "         "
     );
 }
