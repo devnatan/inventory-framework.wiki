@@ -90,6 +90,7 @@ public void onInit(ViewConfigBuilder config) {
 @Override
 public void onFirstRender(RenderContext render) {
     render.layoutSlot('F', (index, builder) ->
-	builder.withItem(new ItemStack(Material.DIAMOND, index)));
+	builder.withItem(new ItemStack(Material.DIAMOND, index))
+    );
 }
 ```
