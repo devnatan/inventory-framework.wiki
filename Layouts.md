@@ -18,7 +18,7 @@ public void onInit(ViewConfigBuilder config) {
 
 There is a reserved character `'O'` which is the character that represents an item that will be **filled by other view components** such as: pagination and the function `availableSlot(...)` from `onFirstRender`.
 
-<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/4a70f744-30b8-47dd-9352-3e6c026b6943" alt="Preview" align="right">
+<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/6eca6c25-3da8-4b89-b623-20371b855e9c" alt="Preview" align="right">
 
 ```java
 @Override
