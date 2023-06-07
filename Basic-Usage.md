@@ -170,6 +170,8 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
+<br/>
+
 It is especially useful in cases where there is a series of data to be iterated and defined items from this data.
 
 <img src="https://user-images.githubusercontent.com/24600258/222916309-c3ed8e20-5d94-415c-bd47-b4083a86d2f8.png" alt="Preview" align="right">
