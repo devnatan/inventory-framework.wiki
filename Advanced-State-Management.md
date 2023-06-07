@@ -110,12 +110,12 @@ randomIntState.get(...); // 54 - previously defined by the initial computation
 
 ## Initial State
 
-The initial state is a **immutable state** whose value is defined during the creation of the object that holds it.
+The initial state is a **immutable [lazy state](#lazy-state)** whose value is defined during the creation of the object that holds it.
 
 For example: if the object that holds it is a ViewContext, the initial value of that state will be the initial data defined during the creation of the context, that is, when the view that the context originated from is opened for a player.
 
 ```kotlin
-<T> State<T> initialState(String! key)
+<T> State<T> initialState(String! key);
 ```
 
 **Example of using the initial state to store the id of an object initially defined when opening a context container**
@@ -139,13 +139,9 @@ Set it on open through initial data map.
 ```java
 viewFrame.open(
     MyAwesomeView.class, 
+    player,
     ImmutableMap.of(SOME_ID, "github")
 );
-```
-
-Then the initial value of `someData` will **ALWAYS** be "github".
-```java
-someId.get(holder); // "github"
 ```
 
 ## Migrating from `get/set` to states
