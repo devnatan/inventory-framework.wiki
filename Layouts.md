@@ -8,7 +8,7 @@ Layouts are used to organize the items in a view in an orderly or specific way b
 
 ## Configuration
 
-Define in your view configuration the layout that will be used on your view, but, there are a few points you need to know first:
+Define in your view configuration the layout that will be used on your view. There are a few points you need to know first:
 * Layout is a `String` array and the size of this array **must be the same number of rows as the inventory**.
 * Each `String` in the layout **must have the same length as the inventory columns count**.
 * If you specify a layout but doesn't specify a fixed container size, the size of the created container will be the size of the layout.
