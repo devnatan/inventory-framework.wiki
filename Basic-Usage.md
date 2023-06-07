@@ -110,13 +110,9 @@ Item definition functions return a constructor used for [handling interactions](
 <img src="https://user-images.githubusercontent.com/24600258/222915384-8ec018d3-78e2-4f96-a6b5-b2869b719995.png" alt="Preview" align="right">
 
 ```java
-class CoolView extends View {
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-        render.slot(4, new ItemStack(Material.EGG));
-    }
-
+@Override
+public void onFirstRender(RenderContext render) {
+    render.slot(4, new ItemStack(Material.EGG));
 }
 ```
 
@@ -125,13 +121,9 @@ It is also possible to define the position of the item based on row and column.
 <img src="https://user-images.githubusercontent.com/24600258/222915581-81475a4f-99ef-45e8-be13-be95cae4981b.png" alt="Preview" align="right">
 
 ```java
-class CoolView extends View {
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-        render.slot(2, 5, new ItemStack(Material.EGG));
-    }
-
+@Override
+public void onFirstRender(RenderContext render) {
+    render.slot(2, 5, new ItemStack(Material.EGG));
 }
 ```
 
@@ -140,14 +132,10 @@ In case you need to add an item to the first or last slot of the inventory, usin
 <img src="https://user-images.githubusercontent.com/24600258/222915740-ea2e2d68-7cc2-434c-a17b-a0183f086aa2.png" alt="Preview" align="right">
 
 ```java
-class CoolView extends View {
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-        render.firstSlot(new ItemStack(Material.EGG));
-	render.lastSlot(new ItemStack(Material.EGG));
-    }
-
+@Override
+public void onFirstRender(RenderContext render) {
+    render.firstSlot(new ItemStack(Material.EGG));
+    render.lastSlot(new ItemStack(Material.EGG));
 }
 ```
 
@@ -156,19 +144,15 @@ Using these functions is **highly recommended** as this function is **based on t
 <img src="https://user-images.githubusercontent.com/24600258/222915811-a7ecfec5-600d-4a0d-8d88-cc0364aef8a7.png" alt="Preview" align="right">
 
 ```java
-class CoolView extends View {
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.type(ViewType.HOPPER);
+}
 
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.type(ViewType.HOPPER);
-    }
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-        render.firstSlot(new ItemStack(Material.EGG));
-	render.lastSlot(new ItemStack(Material.EGG));
-    }
-
+@Override
+public void onFirstRender(RenderContext render) {
+    render.firstSlot(new ItemStack(Material.EGG));
+    render.lastSlot(new ItemStack(Material.EGG));
 }
 ```
 
@@ -179,14 +163,10 @@ But, this function does more than just that, it adapts to your view conditions, 
 <img src="https://user-images.githubusercontent.com/24600258/222916124-03344bb2-10a0-4c0e-b8ec-c595d07342f4.png" alt="Preview" align="right">
 
 ```java
-class CoolView extends View {
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-        render.firstSlot(new ItemStack(Material.EGG));
-        render.availableSlot(new ItemStack(Material.DIAMOND));
-    }
-
+@Override
+public void onFirstRender(RenderContext render) {
+    render.firstSlot(new ItemStack(Material.EGG));
+    render.availableSlot(new ItemStack(Material.DIAMOND));
 }
 ```
 
@@ -195,16 +175,12 @@ It is especially useful in cases where there is a series of data to be iterated 
 <img src="https://user-images.githubusercontent.com/24600258/222916309-c3ed8e20-5d94-415c-bd47-b4083a86d2f8.png" alt="Preview" align="right">
 
 ```java
-class CoolView extends View {
+@Override
+public void onFirstRender(RenderContext render) {
+    render.slot(1, new ItemStack(Material.EGG)); // will not be ignored in the iteration below
 
-    @Override
-    public void onFirstRender(RenderContext render) {
-        render.slot(1, new ItemStack(Material.EGG)); // will not be ignored in the iteration below
-
-        for (int i = 1; i <= 5; i++) {
-            render.availableSlot(new ItemStack(Material.DIAMOND, i));
-    }
-
+    for (int i = 1; i <= 5; i++) {
+        render.availableSlot(new ItemStack(Material.DIAMOND, i));
 }
 ```
 
