@@ -1,5 +1,6 @@
 ## User Guide
-* [Installation](https://github.com/DevNatan/inventory-framework/wiki/Installation)
+* [Migrating to version 3](Migrating-to-version-3)
+* [Installation](Installation)
 * [Basic Usage](Basic-Usage)
 * [Interaction Handling](Interaction-Handling)
 * [Navigating Between Views](Navigating-Between-Views)
