@@ -204,6 +204,8 @@ userState.get(context);
 </tbody>
 </table>
 
+You can pass an entire object now.
+
 <table>
 <thead>
 <th>Before</th>
@@ -219,8 +221,6 @@ context.get<User>("user");
 
 </td>
 <td>
-
-You can pass the entire User object now
 
 ```java
 State<User> userState = initialState();
