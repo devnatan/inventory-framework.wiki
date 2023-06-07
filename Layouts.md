@@ -3,7 +3,6 @@ Layouts are used to organize the items in a view in an orderly or specific way b
 ## Table of Contents
 * [Configuration](#configuration)
 * [Example Usage](#example-usage)
-* [Composition Rules](#composition-rules)
 * [Interactions by Other Components](#interactions-by-other-components)
 
 ## Configuration
@@ -115,17 +114,3 @@ public void onFirstRender(RenderContext render) {
     render.layoutSlot('F', new ItemStack(Material.DIAMOND));
 }
 ```
-
-## Composition Rules
-* Layout is a `String` array, if configured, the size of this array **must be the same number of rows as the inventory**.
-* If configured, each `String` in the array **must have the same length as the inventory columns count**.
-* If you specify a layout but doesn't specify a fixed container size, the size of the created container will be the size of the configured layout.
-
-## User-Defined Patterns
-
-TBD
-
-## Interactions by Other Components
-Layouts **take precedence over other components** and are also used to determine the position of other components on the screen e.g. pagination. If there is **a view with pagination & layout**, pagination **will use the layout to define the position of the current page items**.
-
-Normally, the `O` character will be the reserved character that will be used by other components.
