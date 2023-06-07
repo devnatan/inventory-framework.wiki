@@ -1,20 +1,55 @@
 Layouts are used to organize the items in a view in an orderly or specific way by "drawing" the spaces where the items will be placed on. 
 
 ## Table of Contents
-* [Basic Usage](#basic-usage)
-* [User-Defined Patterns](#user-defined-patterns)
+* [Configuration](#configuration)
+* [Usage](#usage)
+* [Available Slot Interaction](#available-slot-interaction)
 * [Composition Rules](#composition-rules)
 * [Interactions by Other Components](#interactions-by-other-components)
 
-## Basic Usage
-So let's get started, in `onInit()` change the configuration and set the `layout` property
+## Configuration
+
+Define in your view configuration the layout that will be used on your view, but, there are a few points you need to know first:
+* Layout is a `String` array and the size of this array **must be the same number of rows as the inventory**.
+* Each `String` in the layout **must have the same length as the inventory columns count**.
+* If you specify a layout but doesn't specify a fixed container size, the size of the created container will be the size of the layout.
 
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.layout(...);
+    config.layout(your layout here);
 }
 ```
+
+## Usage
+
+After configuring the layout, it is necessary to define the item that will be rendered for each character, use the `layoutSlot` function of the rendering context for that.
+
+In the example below an item is rendered for character 'A' of the layout.
+
+<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/6eca6c25-3da8-4b89-b623-20371b855e9c" alt="Preview" align="right">
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.layout(
+        "         ",
+        " AAAAAAA ",
+        " AAAAAAA ",
+	" AAAAAAA ",
+        " AAAAAAA ",
+	"         "
+    );
+}
+
+@Override
+public void onFirstRender(RenderContext render) {
+    render.layoutSlot('A', new ItemStack(Material.GOLD_INGOT));
+}
+```
+
+
+## Available Slot Interaction
 
 There is a reserved character `'O'` which is the character that represents an item that will be **filled by other view components** such as: pagination and the function `availableSlot(...)` from `onFirstRender`.
 
@@ -35,7 +70,7 @@ public void onInit(ViewConfigBuilder config) {
 
 @Override
 public void onFirstRender(RenderContext render) {
-    render.availableSlot(new ItemStack(Material.GOLD_INGOT));
+    render.layoutSlot('O', new ItemStack(Material.GOLD_INGOT));
 }
 ```
 
