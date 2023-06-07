@@ -67,3 +67,29 @@ public void onFirstRender(RenderContext render) {
     render.layoutSlot('B', new ItemStack(Material.GOLD_INGOT));
 }
 ```
+
+There is a function that exposes the current iteration index for each character rendered in the layout, you can use that for whatever you want to do with those indexes. 
+
+In the example below we render an item in the letter F whose value is the current iteration index.
+
+<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/4527f831-e095-43ba-a302-3b70c3051263" alt="Preview" align="right">
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.layout(
+	"         ",
+	"  FFFFF  ",
+	"  FFFFF  ",
+	"  FFFFF  ",
+	"  FFFFF  ",
+	"         "
+    );
+}
+
+@Override
+public void onFirstRender(RenderContext render) {
+    render.layoutSlot('F', (index, builder) ->
+	builder.withItem(new ItemStack(Material.DIAMOND, index)));
+}
+```
