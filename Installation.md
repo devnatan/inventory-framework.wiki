@@ -10,7 +10,7 @@ dependencies {
 }
 ```
 
-Snapshot versions are available as well
+###### Snapshot versions
 
 ```groovy
 repositories {
