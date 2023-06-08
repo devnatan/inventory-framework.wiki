@@ -10,6 +10,18 @@ dependencies {
 }
 ```
 
+Snapshot versions are available as well
+
+```groovy
+repositories {
+     maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots/' }
+}
+
+dependencies {
+    implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-EAP-SNAPSHOT'
+}
+```
+
 #### Preventing Library Conflicts
 
 There is a good chance that the inventory-framework library will be used in different plugins within
