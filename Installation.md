@@ -1,6 +1,3 @@
-## Bukkit
-
-If you are using the [Platform Bundle](#platform-bundle) you can omit the dependency version.
 ```groovy
 repositories {
      maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots/' }
