@@ -1,4 +1,4 @@
-The Inventory Framework provides a bundle for adding everything needed for its use, except platform-specific things like Bukkit and Sponge.
+Inventory Framework provides a bundle for adding everything needed for its use, except platform-specific things like Bukkit and Sponge.
 
 ```groovy
 dependencies {
