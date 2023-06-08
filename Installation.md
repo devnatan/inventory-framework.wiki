@@ -1,6 +1,10 @@
 Inventory Framework provides a bundle for adding everything needed for its use, except platform-specific things like Bukkit and Sponge.
 
 ```groovy
+repositories {
+     maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots/' }
+}
+
 dependencies {
     implementation(platform('me.devnatan:inventory-framework:3.0.0-EAP-SNAPSHOT'))
 }
