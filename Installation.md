@@ -1,21 +1,13 @@
-Inventory Framework provides a bundle for adding everything needed for its use, except platform-specific things like Bukkit and Sponge.
+## Bukkit
 
+If you are using the [Platform Bundle](#platform-bundle) you can omit the dependency version.
 ```groovy
 repositories {
      maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots/' }
 }
 
 dependencies {
-    implementation(platform('me.devnatan:inventory-framework:3.0.0-EAP-SNAPSHOT'))
-}
-```
-
-## Bukkit
-
-If you are using the [Platform Bundle](#platform-bundle) you can omit the dependency version.
-```groovy
-dependencies {
-    implementation 'me.devnatan:inventory-framework-bukkit'
+    implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-EAP-SNAPSHOT'
 }
 ```
 
@@ -45,7 +37,7 @@ In this example we will use the [Anvil Input](Anvil-Input) feature.
 1. Include the dependency on your project.
 ```java
 dependencies {
-    implementation 'me.devnatan:inventory-framework-anvil-input'
+    implementation 'me.devnatan:inventory-framework-anvil-input:3.0.0-EAP-SNAPSHOT'
 }
 ```
 
