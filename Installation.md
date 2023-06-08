@@ -1,10 +1,12 @@
+Inventory Framework is published on Maven Central repository.
+
 ```groovy
 repositories {
-     maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots/' }
+     mavenCentral()
 }
 
 dependencies {
-    implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-EAP-SNAPSHOT'
+    implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-EAP'
 }
 ```
 
@@ -34,7 +36,7 @@ In this example we will use the [Anvil Input](Anvil-Input) feature.
 1. Include the dependency on your project.
 ```java
 dependencies {
-    implementation 'me.devnatan:inventory-framework-anvil-input:3.0.0-EAP-SNAPSHOT'
+    implementation 'me.devnatan:inventory-framework-anvil-input:3.0.0-EAP'
 }
 ```
 
