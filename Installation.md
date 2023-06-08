@@ -1,10 +1,3 @@
-## Table of Contents
-
-* [Platform Bundle](#platform-bundle)
-* [Bukkit](#bukkit)
-  * [Preventing Library Conflicts](#preventing-library-conflicts)
-* [Integration with External Features](#integration-with-external-features)
-
 ## Platform Bundle
 
 The Inventory Framework provides a bundle for adding everything needed for its use, except platform-specific things like Bukkit and Sponge.
