@@ -103,7 +103,7 @@ class CoolView extends View {
 
 ## Rendering Static Items
 
-To add items to the inventory, override the `onFirstRender` function and use the methods suffixed with `slot`.
+To add items to the inventory, override the `onFirstRender` function and use the methods suffixed with `slot`. The `onFirstRender` function is **called once** during the lifecycle of the inventory!
 
 Item definition functions return a constructor used for [handling interactions](Interaction-Handling) and other things.
 
@@ -184,6 +184,21 @@ public void onFirstRender(RenderContext render) {
 
     for (int i = 1; i <= 5; i++) {
         render.availableSlot(new ItemStack(Material.DIAMOND, i));
+}
+```
+
+## Rendering Dynamic Items
+
+The declaration for rendering dynamic items is similar to static the only difference is that you will need to pass a render function parameter to the item instead of the item itself.
+
+You will need dynamically rendered items when:
+* Want them to change with every update;
+* Are working with [tate Management](Advanced-State-Management).
+
+```java
+@Override
+public void onFirstRender(RenderContext render) {
+    render.slot(1, new ItemStack(Material.EGG));
 }
 ```
 
