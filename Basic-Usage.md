@@ -1,4 +1,5 @@
-Creating views in the Inventory Framework is pretty simple, but of course there are more advanced things to be learned over time. On this page you will learn only the basic functionality of a view.
+On this page you will learn only the basic functionality of a view.
+Creating views in Inventory Framework is pretty simple, but of course there are more advanced things to be learned over time.
 
 ## Table of Contents
 * [Declaration](#declaration)
