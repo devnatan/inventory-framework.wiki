@@ -16,6 +16,14 @@ dependencies {
 }
 ```
 
+## Paper / Kyori's Adventure
+
+```groovy
+dependencies {
+    implementation 'me.devnatan:inventory-framework-paper:3.0.0-EAP-SNAPSHOT'
+}
+```
+
 ## Preventing Library Conflicts
 
 There is a good chance that the inventory-framework library will be used in different plugins within
