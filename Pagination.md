@@ -5,7 +5,7 @@ Pagination is a component that allows you to display a large amount of data in a
 * [Quick Start](#quick-start)
 * [Working with Layouts](#working-with-layouts)
 * [Navigation](#navigation)
-* [Dynamic Pagination](#dynamic-pagination)
+* [Per-Player Pagination](#per-player-pagination)
 * Chunked Pagination
 * [Handling Page Switch](#handling-page-switch)
 * [Multiple Paginations](#multiple-paginations)
@@ -125,7 +125,7 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
-## Dynamic Pagination
+## Per-Player Pagination
 
 The only difference between non-chunked dynamic pagination and static pagination is that: at each view update, the pagination data will be re-computed to obtain an updated result.
 
@@ -137,18 +137,18 @@ instead of passing a `List<...>`, provide `Supplier<List<...>>` , `Factory<List<
 This data will be the same data that will be used throughout the life cycle of that state, if players leave and enter the server nothing will change, as it is the data provided from a moment in time, that is, it will be the same data throughout life.
 
 ```java
-private final PaginationState paginationState = paginationState(
+private final State<Pagination> onlinePlayersState = paginationState(
     Bukkit.getOnlinePlayers(),
-    (item, value) ->
+    (item, value) -> ...
 );
 ```
 
 **Dynamic signature**
 
 ```java
-private final PaginationState paginationState = paginationState(
-    () -> Bukkit.getOnlinePlayers(),
-    (item, value) ->
+private final State<Pagination> inventoryContentsState = paginationState(
+    (context) -> Arrays.asList(context.getPlayer().getInventory().getContents()),
+    (item, value) -> ...
 );
 ```
 
