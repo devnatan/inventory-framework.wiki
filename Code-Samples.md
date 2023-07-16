@@ -6,7 +6,7 @@ private final MutableIntState counterState = mutableIntState();
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.title("Counter")
-        .cancelOnClick();
+        .cancelOnClick()
         .layout("  - # +  ")
 }
 
