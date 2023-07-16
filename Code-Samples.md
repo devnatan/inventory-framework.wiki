@@ -1,6 +1,6 @@
 ## Counter
 
-<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/861dcf80-523e-43a7-8eb5-0894baedaadc" alt="Preview" align="right" width="35%">
+<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/861dcf80-523e-43a7-8eb5-0894baedaadc" alt="Preview" align="right" width="33%">
 
 ```java
 private final MutableIntState counterState = mutableState(0);
