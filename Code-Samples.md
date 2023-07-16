@@ -16,7 +16,7 @@ public void onInit(ViewConfigBuilder config) {
 public void onFirstRender(RenderContext render) {
     // Current count item
     render.layoutSlot('#')
-        // The `watch` here updates the item when `counterState` gets updated
+        // The `watch` here updates the item when `counterState` updates
         .watch(counterState)
         .renderWith(() -> new ItemStack(
                 /* type = */ Material.GOLD_INGOT,
