@@ -5,7 +5,7 @@ Pagination is a component that allows you to display a large amount of data in a
 * [Quick Start](#quick-start)
 * [Working with Layouts](#working-with-layouts)
 * [Navigation](#navigation)
-* [Per-Player Pagination](#per-player-pagination)
+* [Per-Player Data Source](#per-player-data-source)
 * Chunked Pagination
 * [Handling Page Switch](#handling-page-switch)
 * [Multiple Paginations](#multiple-paginations)
@@ -13,7 +13,7 @@ Pagination is a component that allows you to display a large amount of data in a
 
 ## Introduction
 
-PaginationState exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20), which **is where the pagination data of a context is stored**, it contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. 
+Pagination state exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20), which **is where the pagination data of a context is stored**, it contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. 
 
 Dive into this to discover the possibilities of what to do with pagination for a context.
 
@@ -125,30 +125,34 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
-## Per-Player Pagination
+## Per-Player Data Source
 
-The only difference between non-chunked dynamic pagination and static pagination is that: at each view update, the pagination data will be re-computed to obtain an updated result.
-
-Straight to the point, to **create dynamic pagination just provide a data factory instead of the data directly**, that is:\
-instead of passing a `List<...>`, provide `Supplier<List<...>>` , `Factory<List<...>>`**
-
-**Static signature**
-
-This data will be the same data that will be used throughout the life cycle of that state, if players leave and enter the server nothing will change, as it is the data provided from a moment in time, that is, it will be the same data throughout life.
+By default the paging state allows providing multiple types of data source, a static data source can be defined for paging externally provided data that does not need a context, e.g. the server's warps.
 
 ```java
-private final State<Pagination> onlinePlayersState = paginationState(
-    Bukkit.getOnlinePlayers(),
-    (item, value) -> ...
-);
+final class WarpsListView extends View {
+
+    private final State<Pagination> paginationState;
+
+    private WarpsListView(WarpsManager warpsManager) {
+        this.paginationState = paginationState(
+            warpsManager.getWarps(),
+            (itemBuilder, warp) -> itemBuilder.withItem(...)
+        );
+    }
+
+}
 ```
 
-**Dynamic signature**
+Now when more context data is needed like for example: the userid, name, or anything else from the context, we start working with a per-player dynamic data source (it's per context but we'll use the term "per-player" to make it easier to understand).
 
+The paging state provides an overload containing `Function<IFContext, T>` which can be used as a way to assign the paging data source using the current context as a parameter.
+
+**In the example below we will create an inventory whose pagination source will be the player's inventory items.**
 ```java
-private final State<Pagination> inventoryContentsState = paginationState(
+private final State<Pagination> paginationState = paginationState(
     (context) -> Arrays.asList(context.getPlayer().getInventory().getContents()),
-    (item, value) -> ...
+    (itemBuilder, value) -> ...
 );
 ```
 
