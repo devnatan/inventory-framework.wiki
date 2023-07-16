@@ -1,13 +1,14 @@
 ## Counter
 
 ```java
+// Creates a new `int` state with initial value of `1`
 private final MutableIntState counterState = mutableIntState(1);
 
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.title("Counter")
         .cancelOnClick()
-        .layout("  - # +  ")
+        .layout("  - # +  ");
 }
 
 @Override
