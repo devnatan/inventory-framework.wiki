@@ -116,10 +116,12 @@ public void onFirstRender(RenderContext render) {
 
     render.firstSlot(new ItemStack(Material.ARROW))
         .cancelOnClick()
+        .displayIf(pagination::canBack)
         .onClick(pagination::back);
 
     render.lastSlot(new ItemStack(Material.ARROW))
         .cancelOnClick()
+        .displayIf(pagination::canAdvance) 
         .onClick(pagination::advance);
 }
 ```
