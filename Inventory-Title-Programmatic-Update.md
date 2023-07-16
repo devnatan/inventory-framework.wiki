@@ -44,10 +44,10 @@ TBD
 
 ## Versions Compatibility
 
-| Server version   | Minimum IF version | Status          |
-|------------------|--------------------|-----------------|
+| Server version   | Minimum IF version | Status           |
+|------------------|--------------------|------------------|
 | 1.8              | v1.0               | ✅ Supported    |
 | 1.9-1.16         | v2.4.0             | ✅ Supported    |
 | 1.17–1.18        | v2.5.4             | ⚠️ Not tested   |
-| 1.19             |                    | ❌ Unsupported  |
-| 1.20             |                    | ❌ Unsupported  |
+| 1.19             |                    | ⚠️ Not tested   |
+| 1.20             |                    | ⚠️ Not tested   |
