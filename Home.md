@@ -27,7 +27,8 @@ Here is the compatibility table, see if your version is compatible before trying
 | 1.8          | v1.0               | ✅ Supported  |
 | 1.9          | v2.4.0             | ✅ Supported  |
 | 1.10–1.18    | v2.5.0             | ✅ Supported  |
-| 1.19         |                    | ⚠️ Not tested |
+| 1.19         | v2.5.4-rc.1        | ✅ Supported |
+| 1.20         | v3.0.0-EAP         | ✅ Supported |
 
 ## Third-Party
 IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible,
