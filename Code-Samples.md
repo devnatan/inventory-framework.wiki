@@ -21,9 +21,11 @@ public void onFirstRender(RenderContext render) {
         .renderWith(() -> new ItemStack(Material.GOLD_INGOT, counterState.get(render)));
 
     // Decrement button
-    render.layoutSlot('-', new ItemStack(Material.ARROW)).onClick(counterState::decrement);
+    render.layoutSlot('-', new ItemStack(Material.ARROW))
+        .onClick(counterState::decrement);
 
     // Increment button
-    render.layoutSlot('+', new ItemStack(Material.ARROW)).onClick(counterState::increment);
+    render.layoutSlot('+', new ItemStack(Material.ARROW))
+        .onClick(counterState::increment);
 }
 ```
