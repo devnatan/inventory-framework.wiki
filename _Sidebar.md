@@ -19,5 +19,5 @@
 * Pipelining
 * [Creating a Feature](Features-System)
 
-## Real-World Examples
-* [Counter](Real-World-Examples#counter)
+## Code Samples
+* [Counter](Code Samples#counter)
