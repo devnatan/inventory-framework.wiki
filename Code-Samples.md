@@ -18,7 +18,10 @@ public void onFirstRender(RenderContext render) {
     render.layoutSlot('#')
         // Note the `watch` here, this will update the item when `counterState` gets updated
         .watch(counterState)
-        .renderWith(() -> new ItemStack(Material.GOLD_INGOT, counterState.get(render)));
+        .renderWith(() -> new ItemStack(
+                /* type = */ Material.GOLD_INGOT,
+                /* amount = */ counterState.get(render)
+        ));
 
     // Decrement button
     render.layoutSlot('-', new ItemStack(Material.ARROW))
