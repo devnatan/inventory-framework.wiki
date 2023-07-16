@@ -14,10 +14,8 @@
 * [Protocol-Level Integrations](Protocol-Level-Integrations)
   * Anvil Input
   * [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
+* [Code Samples](Code-Samples)
 
 ## Developer Guide
 * Pipelining
 * [Creating a Feature](Features-System)
-
-## Code Samples
-* [Counter](Code Samples#counter)
