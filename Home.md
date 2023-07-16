@@ -8,6 +8,7 @@ with varied interaction treatments that would be almost impossible to create man
 ## Resources
 * [Installation](Installation)
 * [Basic Usage](Basic-Usage)
+* [Code Samples](Code-Samples)
 * [Releases](https://github.com/DevNatan/inventory-framework/releases)
 
 ## Help & Community
