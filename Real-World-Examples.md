@@ -23,6 +23,5 @@ public void onFirstRender(RenderContext render) {
 
     // Increment button
     render.layoutSlot('+', new ItemStack(Material.ARROW)).onClick(counterState::increment);
-
 }
 ```
