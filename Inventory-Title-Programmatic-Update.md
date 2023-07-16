@@ -20,14 +20,15 @@ implementation 'me.devnatan:inventory-framework-programatic-title-update'
 
 ## Usage
 
-This example uses [Advanced State Management](Advanced-State-Management) and [Scheduled Updates](Scheduled-Updates) feature.
+This examples creates a counter [state](Advanced-State-Management) with initial value of `0` and [schedules the view to update](Scheduled-Updates) every `20` ticks (1 second) and on each update increments the counter state by `1`.
 
 ```java
-private final MutableIntState counter = mutableIntState();
+private final MutableIntState counter = mutableIntState(0);
 
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.title("Initial title").scheduleUpdate(20L);
+    config.title("Initial title")
+          .scheduleUpdate(20L);
 }
 
 @Override
