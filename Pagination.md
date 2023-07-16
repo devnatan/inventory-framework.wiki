@@ -6,7 +6,7 @@ Pagination is a component that allows you to display a large amount of data in a
 * [Working with Layouts](#working-with-layouts)
 * [Navigation](#navigation)
 * [Per-Player Data Source](#per-player-data-source)
-# [Mutating Data Source](#mutating-data-source)
+* [Mutating Data Source](#mutating-data-source)
 * [Handling Page Switch](#handling-page-switch)
 * [Multiple Paginations](#multiple-paginations)
 * [Replicating Legacy Behavior](#replicating-legacy-behavior)
