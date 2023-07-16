@@ -21,4 +21,3 @@
 
 ## Code Samples
 * [Counter](Code-Samples#Counter)
-* [Password](Code-Samples#Password)
