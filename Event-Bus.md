@@ -4,12 +4,12 @@ TBD
 
 * [Project Setup](#project-setup)
 * [Installation](#installation)
+* [Creating a new EventBus](#creating-a-new-eventbus)
 * [Using events to update a item programmatically](#using-events-to-update-an-item-programmatically)
 
 ## Project Setup
 
 Event Bus is available under the `inventory-framework-eventbus` artifact.\
-See the [Integration with External Features](https://github.com/DevNatan/inventory-framework/wiki/Installation#integration-with-external-features) documentation if you don't know yet how to install a feature.
 
 ```kotlin
 implementation 'me.devnatan:inventory-framework-eventbus:<version>'
@@ -17,11 +17,18 @@ implementation 'me.devnatan:inventory-framework-eventbus:<version>'
 
 ## Installation
 
+To use the EventBus feature you need to install it on your framework.
+See the [Integration with External Features](https://github.com/DevNatan/inventory-framework/wiki/Installation#integration-with-external-features) documentation if you don't know yet how to install a feature.
+
 ```java
 import me.devnatan.inventoryframework.feature.eventbus.EventBusFeature.EventBus;
 
 install(EventBus);
 ```
+
+## Creating a new EventBus
+
+TBD
 
 ## Using events to update a item programmatically
 
