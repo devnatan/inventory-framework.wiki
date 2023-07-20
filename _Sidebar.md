@@ -9,6 +9,7 @@
   * [Layouts](Layouts)
   * [Scheduled Updates](Scheduled-Updates)
   * [Pagination](Pagination)
+  * [Event Bus](Event-Bus)
 * External Features
   * Animations
 * [Protocol-Level Integrations](Protocol-Level-Integrations)
