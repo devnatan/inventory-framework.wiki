@@ -12,7 +12,7 @@ implementation 'me.devnatan:inventory-framework-eventbus:<version>'
 ## Installation
 
 ```java
-import me.devnatan.inventoryframework.eventbus.EventBusFeature.EventBus;
+import me.devnatan.inventoryframework.feature.eventbus.EventBusFeature.EventBus;
 
 install(EventBus);
 ```
