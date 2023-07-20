@@ -9,6 +9,14 @@ See the [Integration with External Features](https://github.com/DevNatan/invento
 implementation 'me.devnatan:inventory-framework-eventbus:<version>'
 ```
 
+## Installation
+
+```java
+import me.devnatan.inventoryframework.eventbus.EventBusFeature.EventBus;
+
+viewFrame.install(EventBus);
+```
+
 ## Usage
 
 TBD
