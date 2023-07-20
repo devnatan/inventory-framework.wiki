@@ -13,7 +13,7 @@ Event Bus is available under the `inventory-framework-eventbus` artifact.\
 
 ```kotlin
 implementation 'me.devnatan:inventory-framework-eventbus:<version>'
-``
+```
 
 ## Installation
 
