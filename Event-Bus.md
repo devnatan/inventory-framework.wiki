@@ -44,7 +44,7 @@ class EventItemUpdateView extends View {
 
     private static final GOLD_DIGGER_EVENT = "gold-digger";
 
-    private final EventBus eventBus = createEventBus();
+    private final EventBus eventBus = eventBus();
 
     @Override
     public void onFirstRender(RenderContext render) {
