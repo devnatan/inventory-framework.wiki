@@ -5,12 +5,10 @@
 * [Interaction Handling](Interaction-Handling)
 * [Navigating Between Views](Navigating-Between-Views)
 * [Advanced State Management](Advanced-State-Management)
-* Built-In Features
-  * [Layouts](Layouts)
-  * [Scheduled Updates](Scheduled-Updates)
-  * [Pagination](Pagination)
-* External Features
-  * [Event Bus](Event-Bus)
+* [Layouts](Layouts)
+* [Scheduled Updates](Scheduled-Updates)
+* [Pagination](Pagination)
+* [Event Bus](Event-Bus)
 * [Protocol-Level Integrations](Protocol-Level-Integrations)
   * Anvil Input
   * [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
