@@ -1,5 +1,11 @@
 TBD
 
+## Table of Contents
+
+* [Project Setup](#project-setup)
+* [Installation](#installation)
+* [Using events to update a item programmatically](#using-events-to-update-an-item-programmatically)
+
 ## Project Setup
 
 Event Bus is available under the `inventory-framework-eventbus` artifact.\
@@ -17,9 +23,9 @@ import me.devnatan.inventoryframework.feature.eventbus.EventBusFeature.EventBus;
 install(EventBus);
 ```
 
-## Usage
+## Using events to update a item programmatically
 
-Using events to update an item programatically.
+In this example we will use an item that when clicked will launch an event and from the launch of this event another item will be updated.
 
 1. Creates two items: DIAMOND and GOLD_INGOT
 2. **Registers an "gold-digger" event** to update GOLD_INGOT when it's called.
