@@ -9,9 +9,8 @@
   * [Layouts](Layouts)
   * [Scheduled Updates](Scheduled-Updates)
   * [Pagination](Pagination)
-  * [Event Bus](Event-Bus)
 * External Features
-  * Animations
+  * [Event Bus](Event-Bus)
 * [Protocol-Level Integrations](Protocol-Level-Integrations)
   * Anvil Input
   * [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
