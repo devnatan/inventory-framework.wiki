@@ -14,7 +14,7 @@ implementation 'me.devnatan:inventory-framework-eventbus:<version>'
 ```java
 import me.devnatan.inventoryframework.eventbus.EventBusFeature.EventBus;
 
-viewFrame.install(EventBus);
+install(EventBus);
 ```
 
 ## Usage
