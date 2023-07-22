@@ -2,13 +2,14 @@ Pagination is a component that allows you to display a large amount of data in a
 
 ## Table of Contents
 * [Project Setup](#project-setup)
-* [Quick Start](#quick-start)
-* [Working with Layouts](#working-with-layouts)
-* [Navigation](#navigation)
-* [Per-Player Data Source](#per-player-data-source)
-* [Mutating Data Source](#mutating-data-source)
-* [Handling Page Switch](#handling-page-switch)
-* [Multiple Paginations](#multiple-paginations)
+* [Getting Started](#getting-started)
+  * [Creating a Pagination](#creating-a-pagination)
+  * [Navigation](#navigation)
+  * [Working with Layouts](#working-with-layouts)
+  * [Per-Player Data Source](#per-player-data-source)
+  * [Mutating Data Source](#mutating-data-source)
+  * [Handling Page Switch](#handling-page-switch)
+  * [Multiple Paginations](#multiple-paginations)
 * [Internals](#internals)
 * [Replicating Legacy Behavior](#replicating-legacy-behavior)
 
@@ -21,7 +22,7 @@ See the [Integration with External Features](https://github.com/DevNatan/invento
 implementation 'me.devnatan:inventory-framework-pagination:3.0.0-alpha'
 ```
 
-## Quick Start
+## Getting Started
 
 Pagination state exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20) which **is where the pagination data of a context is stored**, it contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. 
 
@@ -30,6 +31,8 @@ Dive into this to discover the possibilities of what to do with pagination for a
 ```java
 final State<Pagination> pagination = paginationState.get(context);
 ```
+
+### Creating a Pagination
 
 To create a pagination state you have two essential parameters:
 1. `sourceProvider` will be used to define the **pagination data**, e.g.: a list of things.
@@ -68,7 +71,32 @@ private ItemStack createHead(String name) { ... }
 
 ***TIP:** Create a function for creating items that will be paginated to improve readability.*
 
-## Working with layouts
+### Navigation
+
+Navigation is no secret and there are some very explicitly named functions for it.
+* `back()` Backs to the previous page if available.
+* `advance()` Advances to the next page if any.
+* `switchTo(n)` Jumps to a specific page *index* - not page number, index.
+
+```java
+@Override
+public void onFirstRender(RenderContext render) {
+    Pagination pagination = paginationState.get(render);
+
+    render.firstSlot(new ItemStack(Material.ARROW))
+        .cancelOnClick()
+        .displayIf(pagination::canBack)
+        .onClick(pagination::back);
+
+    render.lastSlot(new ItemStack(Material.ARROW))
+        .cancelOnClick()
+        .displayIf(pagination::canAdvance) 
+        .onClick(pagination::advance);
+}
+```
+
+### Working with layouts
+
 IF adapts the pagination automatically if there is a defined layout. [Read about how to add a layout to your view](Layouts).
 
 Look how this code similar to the previous examples but with more items behaves with and without layout.
@@ -99,31 +127,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-## Navigation
-
-Navigation is no secret and there are some very explicitly named functions for it.
-* `back()` Backs to the previous page if available.
-* `advance()` Advances to the next page if any.
-* `switchTo(n)` Jumps to a specific page *index* - not page number, index.
-
-```java
-@Override
-public void onFirstRender(RenderContext render) {
-    Pagination pagination = paginationState.get(render);
-
-    render.firstSlot(new ItemStack(Material.ARROW))
-        .cancelOnClick()
-        .displayIf(pagination::canBack)
-        .onClick(pagination::back);
-
-    render.lastSlot(new ItemStack(Material.ARROW))
-        .cancelOnClick()
-        .displayIf(pagination::canAdvance) 
-        .onClick(pagination::advance);
-}
-```
-
-## Per-Player Data Source
+### Per-Player Data Source
 
 By default the paging state allows providing multiple types of data source, a static data source can be defined for paging externally provided data that does not need a context, e.g. the server's warps.
 
@@ -154,12 +158,12 @@ private final State<Pagination> paginationState = paginationState(
 );
 ```
 
-## Mutating Data Source
+### Mutating Data Source
 
 TBD
 `pagination.updateDataSource(...)`
 
-## Handling Page Switch
+### Handling Page Switch
 
 Handling of page switching is something little used so it is not accessible directly in the quick function `paginationState`, it will be necessary to use the advanced pagination builder for that `buildPaginationState`.
 
@@ -173,7 +177,7 @@ private final State<Pagination> paginationState = buildPaginationState(...)
 
 > 
 
-## Multiple paginations
+### Multiple paginations
 
 As stated in the [Introduction](#introduction), pagination is a component and as it is possible to have multiple components in the view you can have multiple paginations as well. You just **need to define the target layout character for each pagination**.
 
@@ -209,6 +213,7 @@ public void onInit(ViewConfigBuilder config) {
 ```
 
 Navigation is done in the same way as normal pagination, add an item to it and navigate as usual.
+
 ```java
 @Override
 public void onFirstRender(RenderContext render) {
