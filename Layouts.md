@@ -14,7 +14,9 @@ See the [Integration with External Features](https://github.com/DevNatan/invento
 implementation 'me.devnatan:inventory-framework-layouts:3.0.0-alpha'
 ```
 ```kotlin
-install(me.devnatan.inventoryframework.feature.LayoutsFeature.Layouts)
+import me.devnatan.inventoryframework.feature.LayoutsFeature.Layouts;
+
+install(Layouts)
 ```
 
 ## Configuration
