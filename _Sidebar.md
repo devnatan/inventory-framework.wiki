@@ -7,9 +7,9 @@
 * [Advanced State Management](Advanced-State-Management)
 
 ## Features
+* [Pagination](Pagination)
 * [Layouts](Layouts)
 * [Scheduled Updates](Scheduled-Updates)
-* [Pagination](Pagination)
 * [Event Bus](Event-Bus)
 * [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
 
