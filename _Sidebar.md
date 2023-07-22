@@ -5,6 +5,8 @@
 * [Interaction Handling](Interaction-Handling)
 * [Navigating Between Views](Navigating-Between-Views)
 * [Advanced State Management](Advanced-State-Management)
+
+### Features
 * [Layouts](Layouts)
 * [Scheduled Updates](Scheduled-Updates)
 * [Pagination](Pagination)
