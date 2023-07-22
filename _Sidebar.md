@@ -6,7 +6,7 @@
 * [Navigating Between Views](Navigating-Between-Views)
 * [Advanced State Management](Advanced-State-Management)
 
-### Features
+## Features
 * [Layouts](Layouts)
 * [Scheduled Updates](Scheduled-Updates)
 * [Pagination](Pagination)
