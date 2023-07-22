@@ -11,12 +11,11 @@
 * [Scheduled Updates](Scheduled-Updates)
 * [Pagination](Pagination)
 * [Event Bus](Event-Bus)
-* [Protocol-Level Integrations](Protocol-Level-Integrations)
-  * Anvil Input
-  * [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
+* [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
 
 ## Developer Guide
 * Pipelining
+* [Protocol-Level Integrations](Protocol-Level-Integrations)
 * [Creating a Feature](Features-System)
 
 ## Code Samples
