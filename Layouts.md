@@ -18,7 +18,7 @@ Install on your ViewFrame
 ```kotlin
 import me.devnatan.inventoryframework.feature.LayoutsFeature.Layouts;
 
-ViewFrame#install(Layouts)
+viewFrame.install(Layouts)
 ```
 
 ## Configuration
