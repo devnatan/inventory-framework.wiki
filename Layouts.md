@@ -1,17 +1,22 @@
 Layouts are used to organize the items in a view in an orderly or specific way by "drawing" the spaces where the items will be placed on. 
 
 ## Table of Contents
-* [Project Setup](#project-setup)
+* [Installation](#installation)
 * [Configuration](#configuration)
 * [Example Usage](#example-usage)
 
-## Project Setup
+## Installation
 
 Layouts is available under the `inventory-framework-layouts` artifact.\
 See the [Integration with External Features](https://github.com/DevNatan/inventory-framework/wiki/Installation#integration-with-external-features) documentation if you don't know yet how to install a feature.
 
 ```kotlin
 implementation 'me.devnatan:inventory-framework-layouts:3.0.0-alpha'
+```
+```kotlin
+import me.devnatan.inventoryframework.feature.LayoutsFeature.Layouts;
+
+viewFrame.install(Layouts)
 ```
 
 ## Configuration
