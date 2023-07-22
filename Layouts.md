@@ -13,10 +13,12 @@ See the [Integration with External Features](https://github.com/DevNatan/invento
 ```kotlin
 implementation 'me.devnatan:inventory-framework-layouts:3.0.0-alpha'
 ```
+
+Install on your ViewFrame
 ```kotlin
 import me.devnatan.inventoryframework.feature.LayoutsFeature.Layouts;
 
-install(Layouts)
+ViewFrame#install(Layouts)
 ```
 
 ## Configuration
