@@ -44,14 +44,12 @@ class EventItemUpdateView extends View {
 
     private static final GOLD_DIGGER_EVENT = "gold-digger";
 
-    private final EventBus eventBus = eventBus();
-
     @Override
     public void onFirstRender(RenderContext render) {
         // Creates DIAMOND item in the first slot
         render.firstSlot(new ItemStack(Material.DIAMOND))
               .cancelOnClick()
-              .onClick(click -> eventBus.emit(GOLD_DIGGER_EVENT));
+              .onClick(click -> render.emitEvent(GOLD_DIGGER_EVENT));
 
        // Creates GOLD_INGOT item in the next available slot
        // `asRef()` returns the reference of the item, to be able to use `#update()` later on
@@ -60,7 +58,7 @@ class EventItemUpdateView extends View {
              .asRef();
 
        // Listens to the "gold-digger" event and then calls update on the gold item.
-       eventBus.listen(GOLD_DIGGER_EVENT, goldItem::update);
+       render.listenEvent(GOLD_DIGGER_EVENT, goldItem::update);
     }
 }
 ```
