@@ -1,7 +1,6 @@
 Pagination is a component that allows you to display a large amount of data in an view by separating it into pages.
 
 ## Table of Contents
-* [Introduction](#introduction)
 * [Quick Start](#quick-start)
 * [Working with Layouts](#working-with-layouts)
 * [Navigation](#navigation)
@@ -9,31 +8,18 @@ Pagination is a component that allows you to display a large amount of data in a
 * [Mutating Data Source](#mutating-data-source)
 * [Handling Page Switch](#handling-page-switch)
 * [Multiple Paginations](#multiple-paginations)
+* [Internals](#internals)
 * [Replicating Legacy Behavior](#replicating-legacy-behavior)
 
-## Introduction
+## Quick Start
 
-Pagination state exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20), which **is where the pagination data of a context is stored**, it contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. 
+Pagination state exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20) which **is where the pagination data of a context is stored**, it contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. 
 
 Dive into this to discover the possibilities of what to do with pagination for a context.
 
 ```java
 final State<Pagination> pagination = paginationState.get(context);
 ```
-
-`Pagination` in addition to being a state value is also a [`ComponentComposition`](https://github.com/DevNatan/inventory-framework/blob/83409518902ec406f06a628ea90321a3385e65a5/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java) whose each child component represents a paginated element. So, it is possible to access it directly through the listing of components of the rendering context.
-
-```java
-@Override
-public void onFirstRender(RenderContext render) {
-    Pagination pagination = (Pagination) render.getComponents().stream()
-	.filter(component -> component instanceof Pagination)
-	.findFirst()
-        .get();
-}
-```
-
-## Quick Start
 
 To create a pagination state you have two essential parameters:
 1. `sourceProvider` will be used to define the **pagination data**, e.g.: a list of things.
@@ -226,6 +212,20 @@ public void onFirstRender(RenderContext render) {
     // Manipulate "R" pagination navigation
     render.slot(...).onClick(rightPagination::back)
     render.slot(...).onClick(rightPagination::advance)
+}
+```
+
+## Internals
+
+`Pagination` in addition to being a state value is also a [`ComponentComposition`](https://github.com/DevNatan/inventory-framework/blob/83409518902ec406f06a628ea90321a3385e65a5/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java) whose each child component represents a paginated element. So, it is possible to access it directly through the listing of components of the rendering context.
+
+```java
+@Override
+public void onFirstRender(RenderContext render) {
+    Pagination pagination = (Pagination) render.getComponents().stream()
+	.filter(component -> component instanceof Pagination)
+	.findFirst()
+        .get();
 }
 ```
 
