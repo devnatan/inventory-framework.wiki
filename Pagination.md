@@ -1,7 +1,6 @@
 Pagination is a component that allows you to display a large amount of data in an view by separating it into pages.
 
 ## Table of Contents
-* [Project Setup](#project-setup)
 * [Getting Started](#getting-started)
   * [Creating a Pagination](#creating-a-pagination)
   * [Navigation](#navigation)
@@ -12,15 +11,6 @@ Pagination is a component that allows you to display a large amount of data in a
   * [Multiple Paginations](#multiple-paginations)
 * [Internals](#internals)
 * [Replicating Legacy Behavior](#replicating-legacy-behavior)
-
-## Project Setup
-
-Pagination is available under the `inventory-framework-pagination` artifact.\
-See the [Integration with External Features](https://github.com/DevNatan/inventory-framework/wiki/Installation#integration-with-external-features) documentation if you don't know yet how to install a feature.
-
-```kotlin
-implementation 'me.devnatan:inventory-framework-pagination:3.0.0-alpha'
-```
 
 ## Getting Started
 
