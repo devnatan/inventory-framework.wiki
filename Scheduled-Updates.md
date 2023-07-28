@@ -39,23 +39,10 @@ public void onInit(ViewConfigBuilder config) {
 
 @Override
 public void onFirstRender(RenderContext render) {
-    render.firstSlot().onRender(slotRender -> new ItemStack(
+    render.firstSlot().renderWith(() -> new ItemStack(
             /* type = */   Material.DIAMOND, 
-            /* amount = */ counterState.increment(slotRender)
+            /* amount = */ counterState.increment(render)
     ));
-}
-```
-
-The global update handler is also called on scheduled updates with `SCHEDULED_UPDATE` update reason.
-```java
-@Override
-public void onInit(ViewConfigBuilder config) {
-    config.scheduleUpdate(20L);
-}
-
-@Override
-public void onUpdate(UpdateContext update) {
-    update.getReason(); // SCHEDULED_UPDATE
 }
 ```
 
