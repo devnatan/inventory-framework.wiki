@@ -1,14 +1,10 @@
 Inventory Framework is published on Maven Central repository.
 
 ```groovy
-repositories {
-     maven { url 'https://s01.oss.sonatype.org/content/repositories/snapshots/' }
-}
-
 dependencies {
     implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-alpha'
 
-    // PaperSpigot / Kyori's Adventure support
+    // PaperSpigot with Kyori's Adventure support
     implementation 'me.devnatan:inventory-framework-paper:3.0.0-alpha'
 }
 ```
