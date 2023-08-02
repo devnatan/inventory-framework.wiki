@@ -6,10 +6,10 @@ repositories {
 }
 
 dependencies {
-    implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-EAP-SNAPSHOT'
+    implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-alpha'
 
     // PaperSpigot / Kyori's Adventure support
-    implementation 'me.devnatan:inventory-framework-paper:3.0.0-EAP-SNAPSHOT'
+    implementation 'me.devnatan:inventory-framework-paper:3.0.0-alpha'
 }
 ```
 
