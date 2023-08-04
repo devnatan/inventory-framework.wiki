@@ -5,6 +5,7 @@
 * [Interaction Handling](Interaction-Handling)
 * [Navigating Between Views](Navigating-Between-Views)
 * [Advanced State Management](Advanced-State-Management)
+* [Shared Contexts](#shared-contexts)
 
 ## Features
 * [Pagination](Pagination)
