@@ -4,23 +4,31 @@ repositories {
     mavenCentral()
 }
 ```
-Bukkit platform dependency
+
+<table>
+<thead>
+<th>Bukkit</th>
+<th>PaperSpigot (w/ Kyori's Adventure support)</th>
+</thead>
+<tbody>
+<tr>
+<td>
 
 ```groovy
 implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-alpha'
 ```
 
-PaperSpigot with Kyori's Adventure support
+</td>
+<td>
 
 ```groovy
 implementation 'me.devnatan:inventory-framework-paper:3.0.0-alpha'
 ```
 
-API-only dependency
-
-```groovy
-implementation 'me.devnatan:inventory-framework-api:3.0.0-alpha'
-```
+</td>
+</tr>
+</tbody>
+</table>
 
 ## Preventing Library Conflicts
 
