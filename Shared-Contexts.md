@@ -27,7 +27,7 @@ Anything you do in a shared context will be propagated to all players linked to 
 Even closing the context.
 ```java
 // closes for everyone and invalidates the context
-context.close();
+context.closeForEveryone();
 ```
 
 If you and to close only for the player of a interaction context use `*ForPlayer` instead.
