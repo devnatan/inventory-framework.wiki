@@ -22,17 +22,19 @@ The biggest advantage of shared contexts is that you can do whatever you need to
 
 ## What happens in a shared context
 
-Anything you do in a shared context will be propagated to all players linked to it, everything. For example adding an item, removing an item, an update timer, everything is shared up to the internal implementation of the inventory depending on the platform your view was created on.
+Anything you do in a shared context will be propagated to all players linked to it, everything.
 
-Even closing the context.
+For example adding an item, removing an item, an update timer, everything is shared up to the internal implementation of the inventory depending on the platform your view was created on, even closing the context.
+
 ```java
-// closes for everyone and invalidates the context
+// Closes for everyone and invalidates the context
 context.closeForEveryone();
 ```
 
 If you and to close only for the player of a interaction context use `*ForPlayer` instead.
+
 ```java
-// closes for the player and context is invalidated only if there's no more players on it
+// Closes for the player and context is invalidated only if there's no more players on it
 context.closeForPlayer();
 ```
 
