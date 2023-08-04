@@ -1,14 +1,26 @@
 Inventory Framework is published on Maven Central repository.
+```groovy
+repositories {
+    mavenCentral()
+}
+```
+Bukkit platform dependency
 
 ```groovy
 implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-alpha'
 ```
 
 PaperSpigot with Kyori's Adventure support
+
 ```groovy
 implementation 'me.devnatan:inventory-framework-paper:3.0.0-alpha'
 ```
 
+API-only dependency
+
+```groovy
+implementation 'me.devnatan:inventory-framework-api:3.0.0-alpha'
+```
 
 ## Preventing Library Conflicts
 
