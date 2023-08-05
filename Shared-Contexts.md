@@ -1,4 +1,4 @@
-Shared contexts are contexts whose container (inventory), its display, is shared among multiple players, any change to that context is propagated to all players that are linked to it.
+Shared contexts are contexts whose inventory is shared among multiple players, any change to that context is propagated to all players that are linked to it.
 
 * [Creating a shared context](#creating-a-shared-context)
 * [What happens in a shared context](#what-happens-in-a-shared-context)
