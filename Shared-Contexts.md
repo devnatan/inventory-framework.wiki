@@ -7,18 +7,13 @@ Shared contexts are contexts whose inventory is shared among multiple players, a
 ###### Shared Contexts API is experimental and is not subject to the general compatibility guarantees such API may be changed or may be removed completely in any further release.
 
 ## Creating a shared context
-There are two ways to create a shared context:
-* Linking it directly to a specific group of players through `open`.
-* Preparing the context to receive a group of players before opening it, via `prepare`.
 
-The difference between both is that: preparing and opening a context are different things, from the moment a context is opened for one or more players it becomes a **confined context**. That is, he cannot receive more players than he already has.
+To create a shared context you need to provide a list of players through ViewFrame's `open`.
 
 ```java
-// `open` returns a MyView instance, and not a context so you won't have access to it anyway
+// Opens "MyView" to a list of players
 viewFrame.open(MyView.class, list of players);
 ```
-
-The biggest advantage of shared contexts is that you can do whatever you need to with it before it is displayed and registered.
 
 ## What happens in a shared context
 
