@@ -16,16 +16,21 @@ States are defined during the initialization of your view so put them at the top
 
 Now we are going to create the "increase" and "decrease" button, here there is no secret, just as it is explained in the [Basic Usage](Basic-Usage) guide. They will be both arrow.
 
-###### We need to use [Dynamic Rendering]() here
-
 ```java
 class CounterView extends View {
     private final MutableIntState counterState = mutableIntState(0);
 
     @Override
     public void onFirstRender(RenderContext render) {
-        // Decrement button - will be a arrow
-        render.slot(3)
+        // Decrement button
+        render.slot(2, new ItemStack(Material.ARROW))
+            .cancelOnClick()
+            .onClick(click -> { ... });
+
+        // Increment button
+        render.slot(6, new ItemStack(Material.ARROW))
+            .cancelOnClick()
+            .onClick(click -> { ... });
     }
 }
 ```
