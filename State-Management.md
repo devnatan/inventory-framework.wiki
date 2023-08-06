@@ -6,10 +6,10 @@ In practical words it's an in-context map with a key and value, but, InventoryFr
 For a counter, we will have an "increment" button, a "decrement" button and an item that will represent the current value of the counter. The counter value is an integer so we have `mutableIntState(initialValue)` with a initial value of `0` for that.
 
 ```java
-1 class CounterView extends View {
-2    private final MutableIntState counterState = mutableIntState(0);
+1  class CounterView extends View {
+2     private final MutableIntState counterState = mutableIntState(0);
 3
-4 }
+4  }
 ```
 
 States are defined during the initialization of your view so put them at the top-level of the class or in the constructor.
