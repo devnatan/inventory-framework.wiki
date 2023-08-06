@@ -17,22 +17,22 @@ States are defined during the initialization of your view so put them at the top
 Now we are going to create the "increase" and "decrease" button, here there is no secret, just as it is explained in the [Basic Usage](Basic-Usage) guide. They will be both arrow.
 
 ```java
-class CounterView extends View {
-    private final MutableIntState counterState = mutableIntState(0);
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-        // Decrement button
-        render.slot(2, new ItemStack(Material.ARROW))
-            .cancelOnClick()
-            .onClick(counterState::increment);
-
-        // Increment button
-        render.slot(6, new ItemStack(Material.ARROW))
-            .cancelOnClick()
-            .onClick(counterState::decrement);
-    }
-}
+1  class CounterView extends View {
+2     private final MutableIntState counterState = mutableIntState(0);
+3 
+4     @Override
+5     public void onFirstRender(RenderContext render) {
+6         // Decrement button
+7         render.slot(2, new ItemStack(Material.ARROW))
+8             .cancelOnClick()
+9             .onClick(counterState::increment);
+10
+11        // Increment button
+12        render.slot(6, new ItemStack(Material.ARROW))
+13            .cancelOnClick()
+14            .onClick(counterState::decrement);
+15     }
+16  }
 ```
 
 ---
