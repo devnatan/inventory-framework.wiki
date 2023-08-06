@@ -1,4 +1,17 @@
-States are a context data manipulation feature used to **store data from a context** or a **specific player from a context**. In practical words it's an in-context map with a key and value, but, the InventoryFramework created types so that they are typed.
+States are a context data manipulation feature used to **store data from a context** or a **specific player from a context**.
+In practical words it's an in-context map with a key and value, but, InventoryFramework created types for it so they are typed.
+
+**Let's imagine a usage scenario**
+
+A counter, we will have an "increment" button, a "decrement" button and an item that will represent the current value of the counter. The counter value is an integer so we have `MutableIntState` with a initial value of `0` for that.
+
+###### States are defined during the initialization of your view so put them at the top-level of the class or in the constructor.
+```java
+class CounterView extends View {
+    private final MutableIntState counterState = mutableIntState(0);
+
+}
+```
 
 ---
 
