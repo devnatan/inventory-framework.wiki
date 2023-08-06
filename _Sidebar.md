@@ -18,6 +18,7 @@
 * Pipelining
 * [Protocol-Level Integrations](Protocol-Level-Integrations)
 * [Creating a Feature](Features-System)
+* [Creating a Component](Creating-a-Component)
 
 ## Code Samples
 * [Counter](Code-Samples#Counter)
