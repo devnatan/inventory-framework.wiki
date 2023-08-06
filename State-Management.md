@@ -1,7 +1,7 @@
 States are a data manipulation feature used to **store data from a context** or a **store data for specific player (a.k.a. viewer) in a context**.
 In practical words it's an in-context map with a key and value, but, InventoryFramework created types for it so they are typed.
 
-**Let's imagine a usage scenario: a counter**
+**Let's imagine a usage scenario**
 
 For a counter, we will have an "increment" button, a "decrement" button and an item that will represent the current value of the counter. The counter value is an integer so we have `mutableIntState(initialValue)` with a initial value of `0` for that.
 
