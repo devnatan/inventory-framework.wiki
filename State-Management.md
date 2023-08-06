@@ -1,4 +1,4 @@
-This Wiki page is not done.
+States are a context data manipulation feature, used to **store data from a context** or a **specific player from a context**.
 
 ---
 
