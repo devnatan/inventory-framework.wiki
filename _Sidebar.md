@@ -4,7 +4,7 @@
 * [Basic Usage](Basic-Usage)
 * [Interaction Handling](Interaction-Handling)
 * [Navigating Between Views](Navigating-Between-Views)
-* [Advanced State Management](Advanced-State-Management)
+* [State Management](State-Management)
 * [Shared Contexts](Shared-Contexts)
 
 ## Features
