@@ -1,4 +1,4 @@
-States are a context data manipulation feature, used to **store data from a context** or a **specific player from a context**.
+States are a context data manipulation feature used to **store data from a context** or a **specific player from a context**. In practical words it's an in-context map with a key and value, but, the InventoryFramework created types so that they are typed.
 
 ---
 
