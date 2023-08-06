@@ -25,12 +25,12 @@ class CounterView extends View {
         // Decrement button
         render.slot(2, new ItemStack(Material.ARROW))
             .cancelOnClick()
-            .onClick(click -> { ... });
+            .onClick(counterState::increment);
 
         // Increment button
         render.slot(6, new ItemStack(Material.ARROW))
             .cancelOnClick()
-            .onClick(click -> { ... });
+            .onClick(counterState::decrement);
     }
 }
 ```
