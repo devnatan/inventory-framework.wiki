@@ -5,14 +5,14 @@ repositories {
 }
 
 dependencies {
-    implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-beta'
+    implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-rc.1'
 }
 ```
 
 **PaperSpigot (w/ Kyori's Adventure support)**
 
 ```groovy
-implementation 'me.devnatan:inventory-framework-paper:3.0.0-beta'
+implementation 'me.devnatan:inventory-framework-paper:3.0.0-rc.1'
 ```
 
 </td>
