@@ -11,6 +11,8 @@ dependencies {
 
 **PaperSpigot with Kyori's Adventure support**
 
+Only needed if you use Inventory Framework as a shaded library.
+
 ```groovy
 implementation 'me.devnatan:inventory-framework-paper:3.0.0-rc.1'
 ```
