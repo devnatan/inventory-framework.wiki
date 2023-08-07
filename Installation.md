@@ -9,7 +9,7 @@ dependencies {
 }
 ```
 
-**PaperSpigot (with Kyori's Adventure support)**
+**PaperSpigot with Kyori's Adventure support**
 
 ```groovy
 implementation 'me.devnatan:inventory-framework-paper:3.0.0-rc.1'
