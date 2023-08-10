@@ -37,7 +37,7 @@ public void onInit(ViewConfigBuilder config) {
 
 @Override
 public void onUpdate(UpdateContext update) {
-    update.updateTitle("Updated title: " + counter.increment(update));
+    update.updateTitleForEveryone("Updated title: " + counter.increment(update));
 }
 ```
 
