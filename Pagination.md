@@ -74,12 +74,12 @@ public void onFirstRender(RenderContext render) {
     Pagination pagination = paginationState.get(render);
 
     render.firstSlot(new ItemStack(Material.ARROW))
-        .cancelOnClick()
+        .watch(paginationState)
         .displayIf(pagination::canBack)
         .onClick(pagination::back);
 
     render.lastSlot(new ItemStack(Material.ARROW))
-        .cancelOnClick()
+        .watch(paginationState)
         .displayIf(pagination::canAdvance) 
         .onClick(pagination::advance);
 }
