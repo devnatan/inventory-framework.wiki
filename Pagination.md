@@ -1,18 +1,13 @@
 Pagination is a component that allows you to display a large amount of data in an view by separating it into pages.
 
-## Table of Contents
-* [Getting Started](#getting-started)
-  * [Creating a Pagination](#creating-a-pagination)
-  * [Navigation](#navigation)
-  * [Working with Layouts](#working-with-layouts)
-  * [Per-Player Data Source](#per-player-data-source)
-  * [Mutating Data Source](#mutating-data-source)
-  * [Handling Page Switch](#handling-page-switch)
-  * [Multiple Paginations](#multiple-paginations)
-* [Internals](#internals)
-* [Replicating Legacy Behavior](#replicating-legacy-behavior)
+* [Introduction](#introduction)
+* [Navigation](#navigation)
+* [Working with Layouts](#working-with-layouts)
+* [Per-Player Data Source](#per-player-data-source)
+* [Handling Page Switch](#handling-page-switch)
+* [Multiple Paginations](#multiple-paginations)
 
-## Getting Started
+## Introduction
 
 Pagination state exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20) which **is where the pagination data of a context is stored**, it contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. 
 
@@ -219,83 +214,3 @@ public void onFirstRender(RenderContext render) {
     render.slot(...).onClick(rightPagination::advance)
 }
 ```
-
-## Internals
-
-`Pagination` in addition to being a state value is also a [`ComponentComposition`](https://github.com/DevNatan/inventory-framework/blob/83409518902ec406f06a628ea90321a3385e65a5/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java) whose each child component represents a paginated element. So, it is possible to access it directly through the listing of components of the rendering context.
-
-```java
-@Override
-public void onFirstRender(RenderContext render) {
-    Pagination pagination = (Pagination) render.getComponents().stream()
-	.filter(component -> component instanceof Pagination)
-	.findFirst()
-        .get();
-}
-```
-
-## Replicating Legacy Behavior
-
-In version 2 and earlier there were specific ways to create navigation for pagination like `<` and `>` in the layout and other predefined things, that doesn't exist anymore.
-
-If you want to **replicate the behavior of previous versions** you can use `layoutSlot`. `<` will be the "previous page item" item and `>` the "next page item" one.
-
-<details>
-  <summary>Before - version 2 and earlier</summary>
-
-```java
-final class MyPaginatedView extends PaginatedView<...> {
-
-    public MyPaginatedView() {
-        super(3, "My Paginated View")
-        setSource(...);
-        setLayout(
-	     " OOOOOOO ",
-	     " OOOOOOO ",
-	     "   < >    "
-        );
-        setPreviousPageItem((context, item) -> {
-            item.withItem(new ItemStack(Material.ARROW))
-                .onClick(click -> click.paginated().switchToPreviousPage());
-        });
-        setNextPageItem((context, item) -> {
-            item.withItem(new ItemStack(Material.ARROW))
-                .onClick(click -> click.paginated().switchToNextPage());
-        });
-    }
-}
-```
-
-</details>
-
-<details>
-  <summary>After - version 3</summary>
-
-```java
-final class MyPaginatedView extends View {
-
-    private final State<Pagination> paginationState = paginationState(...);
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.size(3).title("My Paginated View").layout(
-	    " OOOOOOO ",
-	    " OOOOOOO ",
-	    "   < >    "
-	);
-    }
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-        final Pagination pagination = paginationState.get(render);
-        render.layoutSlot('<').onClick(pagination::back);
-        render.layoutSlot('>').onClick(pagination::advance);
-    }
-}
-```
-
-</details>
-
-
-## Next Topics
-Learn how to simplify, shorten and improve interview navigation using the [History](History-feature) feature.
