@@ -27,6 +27,8 @@ To create a pagination state you have two essential parameters:
 private final State<Pagination> paginationState = paginationState(sourceProvider, itemFactory);
 ```
 
+#### Data Source
+
 **In the example below, our data to be paginated is a list of player names**
 
 We the list of players name by the `sourceProvider` parameter and for each name we will display a head provided by the `itemFactory` parameter.
@@ -36,12 +38,14 @@ We the list of players name by the `sourceProvider` parameter and for each name 
 ```java
 private final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
-    (item, $) -> item.withItem(new ItemStack(PLAYER_HEAD))
+    (item, playerName) -> item.withItem(new ItemStack(PLAYER_HEAD))
 );
 ```
 
 <br/>
 <br/>
+
+#### Item Factory
 
 The second parameter, `itemFactory` is a [`BiConsumer<T, V>`](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html) being `T` what you will use to define your item, it is the same type used to create the items in the [`slot`](Basic-Usage#adding-items), [`layoutSlot`](Layouts), etc., and `V` is the element being paginated, in our case a `String` that's the player name.
 
