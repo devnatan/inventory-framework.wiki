@@ -6,6 +6,7 @@ Pagination is a component that allows you to display a large amount of data in a
 * [Per-Player Data Source](#per-player-data-source)
 * [Handling Page Switch](#handling-page-switch)
 * [Multiple Paginations](#multiple-paginations)
+* [Pagination Orientation (experimental)](#pagination-orientation)
 
 ## Introduction
 
@@ -233,3 +234,7 @@ public void onFirstRender(RenderContext render) {
     render.slot(...).watch(rightPaginationState).onClick(rightPagination::advance)
 }
 ```
+
+## Pagination Orientation
+
+###### *Pagination Orientation is experimental and is not subject to the general compatibility guarantees such functionality may be changed or may be removed completely in any further release, its behavior may be inconsistent and is subject to change.*
