@@ -39,7 +39,7 @@ The list of players name is provided by the `sourceProvider` parameter and for e
 ```java
 private final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "Natan", "Michael"),
-    (item, playerName) -> item.withItem(new ItemStack(PLAYER_HEAD))
+    (item, playerName) -> item.withItem(new ItemStack(...))
 );
 ```
 
