@@ -60,14 +60,15 @@ private final State<Pagination> paginationState = paginationState(
 private ItemStack createHead(String name) { ... }
 ```
 
-***TIP:** Create a function for creating items that will be paginated to improve readability.*
-
 ## Navigation
 
 Navigation is no secret and there are some very explicitly named functions for it.
-* `back()` Backs to the previous page if available.
-* `advance()` Advances to the next page if any.
-* `switchTo(n)` Jumps to a specific page *index* - not page number, index.
+
+* `back()` Backs to the previous page if available;
+* `advance()` Advances to the next page if any;
+* `switchTo(n)` Jumps to a specific page index.
+
+In the example below we have "ARROW" for both "back to previous page" and "forward to next page" items.
 
 ```java
 @Override
@@ -75,14 +76,9 @@ public void onFirstRender(RenderContext render) {
     Pagination pagination = paginationState.get(render);
 
     render.firstSlot(new ItemStack(Material.ARROW))
-        .watch(paginationState)
-        .displayIf(pagination::canBack)
-        .onClick(pagination::back);
-
-    render.lastSlot(new ItemStack(Material.ARROW))
-        .watch(paginationState)
-        .displayIf(pagination::canAdvance) 
-        .onClick(pagination::advance);
+        .watch(paginationState) // Triggers update in this item when the page changes
+        .displayIf(pagination::canBack) // Only displays this item if there's any page to back
+        .onClick(pagination::back); // Go to the previous page
 }
 ```
 
