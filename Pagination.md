@@ -44,7 +44,6 @@ private final State<Pagination> paginationState = paginationState(
 ```
 
 <br/>
-<br/>
 
 ##### Item Factory - how will be displayed to the player
 
