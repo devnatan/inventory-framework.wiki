@@ -75,10 +75,8 @@ In the example below we have "ARROW" for both "back to previous page" and "forwa
 public void onFirstRender(RenderContext render) {
     Pagination pagination = paginationState.get(render);
 
-    render.firstSlot(new ItemStack(Material.ARROW))
-        .watch(paginationState) // Triggers update in this item when the page changes
-        .displayIf(pagination::canBack) // Only displays this item if there's any page to back
-        .onClick(pagination::back); // Go to the previous page
+    render.firstSlot(new ItemStack(Material.ARROW)).onClick(pagination::back);
+    render.lastSlot(new ItemStack(Material.ARROW)).onClick(pagination::back);
 }
 ```
 
