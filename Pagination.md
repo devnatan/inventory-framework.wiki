@@ -17,7 +17,7 @@ Dive into this to discover the possibilities of what to do with pagination for a
 final State<Pagination> pagination = paginationState.get(context);
 ```
 
-### Creating a Pagination
+## Creating a Pagination
 
 To create a pagination state you have two essential parameters:
 1. `sourceProvider` will be used to define the **pagination data**, e.g.: a list of things.
@@ -56,7 +56,7 @@ private ItemStack createHead(String name) { ... }
 
 ***TIP:** Create a function for creating items that will be paginated to improve readability.*
 
-### Navigation
+## Navigation
 
 Navigation is no secret and there are some very explicitly named functions for it.
 * `back()` Backs to the previous page if available.
@@ -80,7 +80,7 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
-### Working with layouts
+## Working with layouts
 
 IF adapts the pagination automatically if there is a defined layout. [Read about how to add a layout to your view](Layouts).
 
@@ -112,7 +112,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-### Per-Player Data Source
+## Per-Player Data Source
 
 By default the paging state allows providing multiple types of data source, a static data source can be defined for paging externally provided data that does not need a context, e.g. the server's warps.
 
@@ -143,12 +143,7 @@ private final State<Pagination> paginationState = paginationState(
 );
 ```
 
-### Mutating Data Source
-
-TBD
-`pagination.updateDataSource(...)`
-
-### Handling Page Switch
+## Handling Page Switch
 
 Handling of page switching is something little used so it is not accessible directly in the quick function `paginationState`, it will be necessary to use the advanced pagination builder for that `buildPaginationState`.
 
@@ -162,7 +157,7 @@ private final State<Pagination> paginationState = buildPaginationState(...)
 
 > 
 
-### Multiple paginations
+## Multiple paginations
 
 As stated in the [Introduction](#introduction), pagination is a component and as it is possible to have multiple components in the view you can have multiple paginations as well. You just **need to define the target layout character for each pagination**.
 
