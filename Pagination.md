@@ -68,7 +68,7 @@ Navigation is no secret and there are some very explicitly named functions for i
 * `advance()` Advances to the next page if any;
 * `switchTo(n)` Jumps to a specific page index.
 
-In the example below we have "ARROW" for both "back to previous page" and "forward to next page" items.
+In the example below we have "ARROW" for the "back to previous page" in the first slot and "forward to next page" in the last slot items.
 
 ```java
 @Override
