@@ -29,7 +29,7 @@ private final State<Pagination> paginationState = paginationState(sourceProvider
 
 ##### Data Source - what will be paginated
 
-In the example below, our data to be paginated is a list of player names: Notch, DevNatan and Annie are you ok?.
+In the example below, our data to be paginated is a list of player names: Notch, Natan and Michael?.
 
 The list of players name is provided by the `sourceProvider` parameter and for each name we will display a head provided by the `itemFactory` parameter.
 
@@ -37,7 +37,7 @@ The list of players name is provided by the `sourceProvider` parameter and for e
 
 ```java
 private final State<Pagination> paginationState = paginationState(
-    Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
+    Arrays.asList("Notch", "Natan", "Michael"),
     (item, playerName) -> item.withItem(new ItemStack(PLAYER_HEAD))
 );
 ```
@@ -53,7 +53,7 @@ The second parameter, `itemFactory` is a [`BiConsumer<T, V>`](https://docs.oracl
 
 ```java
 private final State<Pagination> paginationState = paginationState(
-    Arrays.asList("Notch", "DevNatan", "Annie are you ok?"),
+    Arrays.asList("Notch", "Natan", "Michael"),
     (item, playerName) -> item.withItem(createHead(playerName))
 );
 
@@ -75,8 +75,31 @@ In the example below we have "ARROW" for the "back to previous page" in the firs
 public void onFirstRender(RenderContext render) {
     Pagination pagination = paginationState.get(render);
 
+    // To back
     render.firstSlot(new ItemStack(Material.ARROW)).onClick(pagination::back);
+
+    // To advance
     render.lastSlot(new ItemStack(Material.ARROW)).onClick(pagination::back);
+}
+```
+
+But, once you test it you might think: but what if I don't want to display the navigation items if there are no pages to navigate?
+For this we will use [`#displayIf(BooleanSupplier)`](https://github.com/DevNatan/inventory-framework/blob/656bf8fc991a4f73ec0ad88230262627cca409f3/inventory-framework-platform-bukkit/src/main/java/me/devnatan/inventoryframework/component/BukkitItemComponentBuilder.java#L139) which was learned in the [Basic Usage on Wiki](https://github.com/DevNatan/inventory-framework/wiki/Basic-Usage).
+
+```java
+@Override
+public void onFirstRender(RenderContext render) {
+    Pagination pagination = paginationState.get(render);
+
+    // To back
+    render.firstSlot(new ItemStack(Material.ARROW))
+        .displayIf(pagination::canBack)
+        .onClick(pagination::back);
+
+    // To advance
+    render.lastSlot(new ItemStack(Material.ARROW))
+       .displayIf(pagination::canBack)
+       .onClick(pagination::back);
 }
 ```
 
