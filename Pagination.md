@@ -182,7 +182,7 @@ And then just create a layout that contains both "L" and "R" characters
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
-     config.size(5).layout(
+     config.layout(
 	 "         ",
 	 " LLL RRR ",
 	 " LLL RRR ",
@@ -201,11 +201,11 @@ public void onFirstRender(RenderContext render) {
     Pagination rightPagination = rightPaginationState.get(render);
 
     // Manipulate "L" pagination navigation
-    render.slot(...).onClick(leftPagination::back)
-    render.slot(...).onClick(leftPagination::advance)
+    render.slot(...).watch(leftPagination).onClick(leftPagination::back)
+    render.slot(...).watch(leftPagination).onClick(leftPagination::advance)
 
     // Manipulate "R" pagination navigation
-    render.slot(...).onClick(rightPagination::back)
-    render.slot(...).onClick(rightPagination::advance)
+    render.slot(...).watch(rightPaginationState).onClick(rightPagination::back)
+    render.slot(...).watch(rightPaginationState).onClick(rightPagination::advance)
 }
 ```
