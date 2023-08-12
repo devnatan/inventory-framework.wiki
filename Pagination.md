@@ -27,7 +27,9 @@ To create a pagination state you have two essential parameters:
 private final State<Pagination> paginationState = paginationState(sourceProvider, itemFactory);
 ```
 
-In the example below, our data to be paginated is **a list of player names** that we provide in the `sourceProvider` parameter, and for **each name we will display a head** provided by the `itemFactory` parameter.
+**In the example below, our data to be paginated is a list of player names**
+
+We the list of players name by the `sourceProvider` parameter and for each name we will display a head provided by the `itemFactory` parameter.
 
 <img src="https://user-images.githubusercontent.com/24600258/226113985-8bdd6cb4-4ca5-4b14-9dd4-e9009a5bd424.png" alt="Preview" align="right">
 
