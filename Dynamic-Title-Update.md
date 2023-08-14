@@ -2,6 +2,15 @@ The dynamic update of the inventory title feature allows the developer to update
 
 ###### *Dynamic Title Update is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent.*
 
+## Versions Compatibility
+
+| Server version   | Minimum IF version | Status            |
+|------------------|--------------------|-------------------|
+| 1.8              | v1.0               | ✅ Supported     |
+| 1.9-1.16         | v2.4.0             | ✅ Supported     |
+| 1.17–1.18        | v3.0.0             | ✅ Supported     |
+| 1.19-1.20        | v3.0.0-rc.2        | ✅ Supported     |
+
 ## API Methods Signature
 
 ```java
@@ -41,18 +50,3 @@ public void onUpdate(UpdateContext update) {
     update.updateTitleForEveryone("Updated title: " + counter.increment(update));
 }
 ```
-
-
-## Limitations
-
-TBD
-
-## Versions Compatibility
-
-| Server version   | Minimum IF version | Status           |
-|------------------|--------------------|------------------|
-| 1.8              | v1.0               | ✅ Supported    |
-| 1.9-1.16         | v2.4.0             | ✅ Supported    |
-| 1.17–1.18        |                    | ⚠️ Not tested   |
-| 1.19             |                    | ⚠️ Not tested   |
-| 1.20             |                    | ⚠️ Not tested   |
