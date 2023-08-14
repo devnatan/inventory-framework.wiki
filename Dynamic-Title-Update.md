@@ -6,19 +6,19 @@ The dynamic update of the inventory title feature allows the developer to update
 
 ```java
 // Updates the title for all players in the context
-public void updateTitleForEveryone(String title);
+public void Context.updateTitleForEveryone(String title);
 
 // Updates the title for the subject player of the context
-public void updateTitleForPlayer(String title);
+public void Context.updateTitleForPlayer(String title);
 
 // Updates the title for a specific player in the context
-public void updateTitleForPlayer(String title, T player);
+public void Context.updateTitleForPlayer(String title, T player);
 
 // Resets the title to the initial title of the context for all players in the context
-public void resetTitleForEveryone();
+public void Context.resetTitleForEveryone();
 
 // Resets the title to the initial title of the context for a specific player
-public void resetTitleForPlayer(T player);
+public void Context.resetTitleForPlayer(T player);
 ```
 
 `updateTitleForPlayer` and `resetTitleForPlayer` the "player" is the subject of the context, if it's used in a click context the title will be updated only to the player that clicked on something.
