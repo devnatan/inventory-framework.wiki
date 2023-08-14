@@ -26,6 +26,9 @@ public void Context.updateTitleForPlayer(String title, T player);
 // Resets the title to the initial title of the context for all players in the context
 public void Context.resetTitleForEveryone();
 
+// Resets the title to the initial title for the subject player of the context
+public void Context.resetTitleForPlayer();
+
 // Resets the title to the initial title of the context for a specific player
 public void Context.resetTitleForPlayer(T player);
 ```
