@@ -1,5 +1,4 @@
 ## User Guide
-* [Migrating to version 3](Migrating-to-version-3)
 * [Installation](Installation)
 * [Basic Usage](Basic-Usage)
 * [Interaction Handling](Interaction-Handling)
