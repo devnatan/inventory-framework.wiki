@@ -1,4 +1,4 @@
-The dynamic update of the inventory title feature allows the developer to update the title of the current view being displayed to the player to be changed without requiring an immediate close and reopen of it.
+The Dynamic Title Update feature allows the developer to change the title of the current view being displayed to the player to be changed without requiring an immediate close and reopen of it.
 
 ###### *Dynamic Title Update is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent. See the Versions Compatibility table to know if it will work on your server.*
 
