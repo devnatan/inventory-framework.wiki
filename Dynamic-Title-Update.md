@@ -15,22 +15,22 @@ The Dynamic Title Update feature allows the developer to change the title of the
 
 ```java
 // Updates the title for all players in the context
-public void Context.updateTitleForEveryone(String title);
+public void updateTitleForEveryone(String title);
 
 // Updates the title for the subject player of the context
-public void Context.updateTitleForPlayer(String title);
+public void updateTitleForPlayer(String title);
 
 // Updates the title for a specific player in the context
-public void Context.updateTitleForPlayer(String title, T player);
+public void updateTitleForPlayer(String title, T player);
 
 // Resets the title to the initial title of the context for all players in the context
-public void Context.resetTitleForEveryone();
+public void resetTitleForEveryone();
 
 // Resets the title to the initial title for the subject player of the context
-public void Context.resetTitleForPlayer();
+public void resetTitleForPlayer();
 
 // Resets the title to the initial title of the context for a specific player
-public void Context.resetTitleForPlayer(T player);
+public void resetTitleForPlayer(T player);
 ```
 
 `updateTitleForPlayer` and `resetTitleForPlayer` the "player" is the subject of the context, if it's used in a click context the title will be updated only to the player that clicked on something.
