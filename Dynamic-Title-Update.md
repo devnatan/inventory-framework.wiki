@@ -2,6 +2,27 @@ The dynamic update of the inventory title feature allows the developer to update
 
 ###### *Dynamic Title Update is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent.*
 
+## API Methods Signature
+
+```java
+// Updates the title for all players in the context
+public void updateTitleForEveryone(String title);
+
+// Updates the title for the subject player of the context
+public void updateTitleForPlayer(String title);
+
+// Updates the title for a specific player in the context
+public void updateTitleForPlayer(String title, T player);
+
+// Resets the title to the initial title of the context for all players in the context
+public void resetTitleForEveryone();
+
+// Resets the title to the initial title of the context for a specific player
+public void resetTitleForPlayer(T player);
+```
+
+`updateTitleForPlayer` and `resetTitleForPlayer` the "player" is the subject of the context, if it's used in a click context the title will be updated only to the player that clicked on something.
+
 ## Basic Usage
 
 This examples creates a counter [state](Advanced-State-Management) with initial value of `0` and [schedules the view to update](Scheduled-Updates) every `20` ticks (1 second) and on each update increments the counter state by `1`.
