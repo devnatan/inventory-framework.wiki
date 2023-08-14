@@ -44,14 +44,15 @@ private final MutableIntState counter = mutableIntState(0);
 
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.title("Initial title")
-          .scheduleUpdate(20L);
+    config.title("Initial title").scheduleUpdate(20L);
 }
 
 @Override
-public void onUpdate(UpdateContext update) {
+public void onUpdate(Context update) {
     update.updateTitleForEveryone("Updated title: " + counter.increment(update));
 }
 ```
+
+Using `resetTitle*` after `updateTitle*` resets the title to "Initial title".
 
 This example uses [State Management](state-management) and [Scheduled Updates](scheduled-updates) features.
