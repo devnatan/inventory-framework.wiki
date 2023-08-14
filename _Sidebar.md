@@ -3,8 +3,8 @@
 * [Basic Usage](Basic-Usage)
 * [Interaction Handling](Interaction-Handling)
 * [Navigating Between Views](Navigating-Between-Views)
-* [State Management](State-Management)
 * [Shared Contexts](Shared-Contexts)
+* [State Management](State-Management)
 
 ## Features
 * [Pagination](Pagination)
