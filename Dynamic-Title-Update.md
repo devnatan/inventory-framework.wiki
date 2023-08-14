@@ -34,7 +34,7 @@ public void Context.resetTitleForPlayer(T player);
 
 ## Basic Usage
 
-This examples creates a counter [state](Advanced-State-Management) with initial value of `0` and [schedules the view to update](Scheduled-Updates) every `20` ticks (1 second) and on each update increments the counter state by `1`.
+In the example below, we will create a counter with initial value of zero and schedules the view to update every 1 second and on each update the counter will be incremented by one.
 
 ```java
 private final MutableIntState counter = mutableIntState(0);
@@ -50,3 +50,5 @@ public void onUpdate(UpdateContext update) {
     update.updateTitleForEveryone("Updated title: " + counter.increment(update));
 }
 ```
+
+This example uses [State Management](state-management) and [Scheduled Updates](scheduled-updates) features.
