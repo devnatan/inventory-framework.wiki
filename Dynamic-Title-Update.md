@@ -2,7 +2,7 @@ The dynamic update of the inventory title feature allows the developer to update
 
 ###### *Dynamic Title Update is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent.*
 
-## Usage
+## Basic Usage
 
 This examples creates a counter [state](Advanced-State-Management) with initial value of `0` and [schedules the view to update](Scheduled-Updates) every `20` ticks (1 second) and on each update increments the counter state by `1`.
 
