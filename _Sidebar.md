@@ -9,10 +9,9 @@
 
 ## Features
 * [Pagination](Pagination)
+* [Scheduled Updates](scheduled-updates)
 * [Layouts](Layouts)
-* [Scheduled Updates](Scheduled-Updates)
-* [Event Bus](Event-Bus)
-* [Inventory Title Programmatic Update](Inventory-Title-Programmatic-Update)
+* [Dynamic Title Update](dynamic-title-update)
 
 ## Developer Guide
 * Pipelining
