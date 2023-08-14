@@ -40,7 +40,7 @@ public void resetTitleForPlayer(T player);
 In the example below, we will create a counter with initial value of zero and schedules the view to update every 1 second and on each update the counter will be incremented by one.
 
 ```java
-private final MutableIntState counter = mutableIntState(0);
+private final MutableIntState counterState = mutableIntState(0);
 
 @Override
 public void onInit(ViewConfigBuilder config) {
@@ -49,7 +49,8 @@ public void onInit(ViewConfigBuilder config) {
 
 @Override
 public void onUpdate(Context update) {
-    update.updateTitleForEveryone("Updated title: " + counter.increment(update));
+    final int count = counterState.increment(update);
+    update.updateTitleForEveryone(String.format("Updated title: %d", count));
 }
 ```
 
