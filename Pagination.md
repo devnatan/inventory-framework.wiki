@@ -60,6 +60,8 @@ Layouts are a feature that we provide to your to organize the items based on a s
 
 **No layout provided - uses the entire inventory size**
 
+Explicitly defined the inventory size with *size*.
+
 <img src="https://user-images.githubusercontent.com/24600258/226115560-e4977586-b0c9-4b5c-bc00-ad25a87b7063.png" alt="Preview" align="left">
 
 ```java
@@ -73,6 +75,8 @@ public void onInit(ViewConfigBuilder config) {
 <br/>
 
 **With layout - respects the layout bondaries**
+
+Configure the layout on initialization with *layout*.
 
 <img src="https://user-images.githubusercontent.com/24600258/226115633-b01f910e-bdc7-4259-803a-e811152fdbaf.png" alt="Preview" align="left">
 
