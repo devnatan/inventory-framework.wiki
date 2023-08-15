@@ -1,23 +1,14 @@
 Pagination is a component that allows you to display a large amount of data in an view by separating it into pages.
 
-* [Introduction](#introduction)
+* [Creating a Pagination](#creating-a-pagination)
 * [Pagination + Layouts](#pagination--layouts)
 * [Per-Player Data Source](#per-player-data-source)
 * [Asynchronous Data Source](#asynchronous-data-source)
+* [Diving into Pagination](#diving-into-pagination)
 * [Navigation](#navigation)
 * [Handling Page Switch](#handling-page-switch)
 * [Multiple Paginations](#multiple-paginations)
 <!-- * [Pagination Orientation (experimental)](#pagination-orientation) -->
-
-## Introduction
-
-Pagination state exposes a specific type of value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20) which **is where the pagination data of a context is stored**, it contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, among others. 
-
-Dive into this to discover the possibilities of what to do with pagination for a context.
-
-```java
-final State<Pagination> pagination = paginationState.get(context);
-```
 
 ## Creating a Pagination
 
@@ -100,35 +91,6 @@ public void onInit(ViewConfigBuilder config) {
 
 Layouts are not used only in pagination so [learn more about layouts on Wiki](layouts) to do not get thing messy elsewhere as well!
 
-<!--
-<div align="center">
-
-| No layout | With layout |
-|:-:|:-:|
-| <img src="https://user-images.githubusercontent.com/24600258/226115560-e4977586-b0c9-4b5c-bc00-ad25a87b7063.png" alt="Preview"> | <img src="https://user-images.githubusercontent.com/24600258/226115633-b01f910e-bdc7-4259-803a-e811152fdbaf.png" alt="Preview" align="right"> |
-
-</div>
-
-<p align="center"><b>Code used in "with layout" example</b></p>
-
-```java
-private final State<Pagination> paginationState = paginationState(
-    Arrays.asList("Notch", "DevNatan", "Steve", "Github", "SpiderMan"),
-    (item, playerName) -> item.withItem(createHead(playerName))
-);
-
-@Override
-public void onInit(ViewConfigBuilder config) {
-    config.layout(
-        "         ",
-        "  OOOOO  ",
-        "         "
-    );
-}
-```
-
--->
-
 ## Per-Player Data Source
 
 By default the paging state allows providing multiple types of data source, a static data source can be defined for paging externally provided data that does not need a context, e.g. the server's warps.
@@ -202,6 +164,16 @@ public void onFirstRender(RenderContext render) {
         .watch(paginationState)
         .displayIf(pagination::isLoading);
 }
+```
+
+## Diving into Pagination
+
+Pagination exposes a specific type of state value called [`Pagination`](https://github.com/DevNatan/inventory-framework/blob/8e8fde2c84a5305285353bb98cfd7a9f1bda2fb7/api/src/main/java/me/devnatan/inventoryframework/component/Pagination.java#L20) which **is where the pagination data of a context is stored**.
+
+It contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, etc. Dive into this to discover the possibilities of what to do with pagination for a context.
+
+```java
+State<Pagination> pagination = paginationState.get(context);
 ```
 
 ## Navigation
