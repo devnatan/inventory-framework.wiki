@@ -56,9 +56,7 @@ private ItemStack createHead(String name) { ... }
 
 ## Pagination + Layouts
 
-Layouts are a feature that we provide to your to organize the items based on a set of characters and they can work together with pagination itens! Take a look on how this code similar to the previous examples, but now, with a layout.
-
-Using the code of the previous topic...
+Layouts are a feature that we provide to your to organize the items based on a set of characters and they can work together with pagination items! Take a look on how the code of the previous topic behavis with and without a layout.
 
 **No layout provided - uses the entire inventory size**
 
