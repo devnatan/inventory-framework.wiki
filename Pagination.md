@@ -58,12 +58,12 @@ private ItemStack createHead(String name) { ... }
 
 Layouts are a feature that we provide to your to organize the items based on a set of characters and they can work together with pagination items! Take a look on how the code of the previous topic behavis with and without a layout.
 
-**No layout provided - uses the entire inventory size**
+**No layout provided - **
 
 <img src="https://user-images.githubusercontent.com/24600258/226115560-e4977586-b0c9-4b5c-bc00-ad25a87b7063.png" alt="Preview" align="left">
 
 <p align="right">
-  <p align="center"><i>Explicitly defined the inventory size with *size*.</i></p>
+  <p align="center">Uses the entire inventory size<br/><i>Explicitly defined the inventory size with *size*.</i></p>
 
 ```java
 @Override
