@@ -77,10 +77,10 @@ public void onFirstRender(RenderContext render) {
     Pagination pagination = paginationState.get(render);
 
     // To back
-    render.firstSlot(new ItemStack(Material.ARROW)).onClick(pagination::back);
+    render.firstSlot(new ItemStack(Material.ARROW)).watch(paginationState).onClick(pagination::back);
 
     // To advance
-    render.lastSlot(new ItemStack(Material.ARROW)).onClick(pagination::back);
+    render.lastSlot(new ItemStack(Material.ARROW)).watch(paginationState).onClick(pagination::advance);
 }
 ```
 
@@ -95,13 +95,15 @@ public void onFirstRender(RenderContext render) {
 
     // To back
     render.firstSlot(new ItemStack(Material.ARROW))
+        .watch(paginationState)
         .displayIf(pagination::canBack)
         .onClick(pagination::back);
 
     // To advance
     render.lastSlot(new ItemStack(Material.ARROW))
-       .displayIf(pagination::canBack)
-       .onClick(pagination::back);
+       .watch(paginationState)
+       .displayIf(pagination::canAdvance)
+       .onClick(pagination::advance);
 }
 ```
 
@@ -167,6 +169,12 @@ private final State<Pagination> paginationState = paginationState(
     (itemBuilder, value) -> ...
 );
 ```
+
+## Asynchronous Data Source
+
+###### *Asynchronous Pagination is experimental and is not subject to the general compatibility guarantees such functionality may be changed or may be removed completely in any further release, its behavior may be inconsistent and is subject to change.*
+
+TODO
 
 ## Handling Page Switch
 
