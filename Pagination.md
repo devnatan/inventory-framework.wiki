@@ -79,7 +79,11 @@ public void onInit(ViewConfigBuilder config) {
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.layout("         ", "  OOOOO  ", "         ");
+    config.layout(
+        "         ", 
+        "  OOOOO  ", 
+        "         "
+    );
 }
 ```
 
