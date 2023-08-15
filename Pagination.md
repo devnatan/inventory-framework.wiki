@@ -33,7 +33,7 @@ The list of players name is provided by the `sourceProvider` parameter and for e
 ```java
 private final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "Natan", "Michael"),
-    (item, playerName) -> item.withItem(new ItemStack(...))
+    (builder, name) -> builder.withItem(new ItemStack(...))
 );
 ```
 
@@ -48,7 +48,7 @@ The second parameter, `itemFactory`, is a `BiConsumer<T, V>` being ***T*** what 
 ```java
 private final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "Natan", "Michael"),
-    (item, playerName) -> item.withItem(createHead(playerName))
+    (builder, name) -> builder.withItem(createHead(name))
 );
 
 private ItemStack createHead(String name) { ... }
@@ -58,16 +58,13 @@ private ItemStack createHead(String name) { ... }
 
 Layouts are a feature that we provide to your to organize the items based on a set of characters and they can work together with pagination itens! Take a look on how this code similar to the previous examples, but now, with a layout.
 
+Using the code of the previous topic...
+
 **No layout provided - uses the entire inventory size**
 
 <img src="https://user-images.githubusercontent.com/24600258/226115560-e4977586-b0c9-4b5c-bc00-ad25a87b7063.png" alt="Preview" align="left">
 
 ```java
-private final State<Pagination> paginationState = paginationState(
-    Arrays.asList("Notch", "DevNatan", "Steve", "Github", "SpiderMan"),
-    (item, playerName) -> item.withItem(createHead(playerName))
-);
-
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.size(3);
@@ -80,11 +77,6 @@ public void onInit(ViewConfigBuilder config) {
 
 
 ```java
-private final State<Pagination> paginationState = paginationState(
-    Arrays.asList("Notch", "DevNatan", "Steve", "Github", "SpiderMan"),
-    (item, playerName) -> item.withItem(createHead(playerName))
-);
-
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.layout("         ", "  OOOOO  ", "         ");
