@@ -5,8 +5,6 @@
 * [Navigating Between Views](Navigating-Between-Views)
 * [Shared Contexts](Shared-Contexts)
 * [State Management](State-Management)
-
-## Features
 * [Pagination](Pagination)
 * [Scheduled Updates](scheduled-updates)
 * [Layouts](Layouts)
