@@ -199,9 +199,8 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
-But, once you test it you might think: "What if I don't want to display the navigation items if there are no pages to navigate?"
-
-For this we will use [`#displayIf(BooleanSupplier)`](https://github.com/DevNatan/inventory-framework/blob/656bf8fc991a4f73ec0ad88230262627cca409f3/inventory-framework-platform-bukkit/src/main/java/me/devnatan/inventoryframework/component/BukkitItemComponentBuilder.java#L139) which was learned in the [Basic Usage on Wiki](https://github.com/DevNatan/inventory-framework/wiki/Basic-Usage).
+*"What if I don't want to display the navigation items if there are no pages to navigate?"*\
+For this you can use [`displayIf(BooleanSupplier)`](https://github.com/DevNatan/inventory-framework/blob/656bf8fc991a4f73ec0ad88230262627cca409f3/inventory-framework-platform-bukkit/src/main/java/me/devnatan/inventoryframework/component/BukkitItemComponentBuilder.java#L139) which was learned in the [Basic Usage on Wiki](https://github.com/DevNatan/inventory-framework/wiki/Basic-Usage).
 
 ```java
 @Override
