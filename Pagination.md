@@ -63,7 +63,6 @@ Layouts are a feature that we provide to your to organize the items based on a s
 <img src="https://user-images.githubusercontent.com/24600258/226115560-e4977586-b0c9-4b5c-bc00-ad25a87b7063.png" alt="Preview" align="left">
 
 <p align="right">
-  <p align="center"><i>Uses the entire inventory size that's explicitly defined by *size*.</i></p>
 
 ```java
 @Override
@@ -75,13 +74,13 @@ public void onInit(ViewConfigBuilder config) {
 </p>
 
 <br/>
+<br/>
 
 **With user provided layout in the configuration**
 
 <img src="https://user-images.githubusercontent.com/24600258/226115633-b01f910e-bdc7-4259-803a-e811152fdbaf.png" alt="Preview" align="left">
 
 <p align="right">
-  <p align="center"><i>Respect layout boundaries by "O" character</i></p>
 
 ```java
 @Override
