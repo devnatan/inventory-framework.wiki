@@ -24,7 +24,7 @@ private final State<Pagination> paginationState = paginationState(sourceProvider
 
 ##### Data Source - what will be paginated
 
-In the example below, our data to be paginated is a list of player names: Notch, Natan and Michael.\
+In the example below, our data to be paginated is a list of player names: Notch, Natan and Michael.
 
 The list of players name is provided by the `sourceProvider` parameter and for each name we will display a head provided by the `itemFactory` parameter.
 
@@ -41,7 +41,7 @@ private final State<Pagination> paginationState = paginationState(
 
 ##### Item Factory - how will be displayed to the player
 
-The second parameter, `itemFactory`, is a `BiConsumer<T, V>` being `T` what you will use to define your item and it has the same type parameter used to create the items in the `slot`](Basic-Usage), `layoutSlot` that we learned in [Basic Usage](basic-usage). `V` is the type of the element that's being paginated, in our case it's `String` that's the player name.
+The second parameter, `itemFactory`, is a `BiConsumer<T, V>` being ***T*** what you will use to define build your item, it has a set of functions like `onClick`, `withItem`, among others. We learned about it in the [Basic Usage](basic-usage). ***V*** is the type of the element that's being paginated, in our case it's `String` that's the player name.
 
 <img src="https://user-images.githubusercontent.com/24600258/226114778-b32b5c01-550c-424c-92e3-fb570f8c37db.png" alt="Preview" align="right">
 
