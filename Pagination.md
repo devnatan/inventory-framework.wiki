@@ -192,10 +192,14 @@ public void onFirstRender(RenderContext render) {
     Pagination pagination = paginationState.get(render);
 
     // To back
-    render.firstSlot(new ItemStack(Material.ARROW)).watch(paginationState).onClick(pagination::back);
+    render.firstSlot(new ItemStack(Material.ARROW))
+        .watch(paginationState)
+        .onClick(pagination::back);
 
     // To advance
-    render.lastSlot(new ItemStack(Material.ARROW)).watch(paginationState).onClick(pagination::advance);
+    render.lastSlot(new ItemStack(Material.ARROW))
+        .watch(paginationState)
+        .onClick(pagination::advance);
 }
 ```
 
