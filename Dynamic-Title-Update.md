@@ -1,4 +1,4 @@
-The Dynamic Title Update feature allows the developer to change the title of the current view being displayed to the player to be changed without requiring an immediate close and reopen of it.
+The Dynamic Title Update feature allows the developer to change the title of a view that's open, being displayed to the player, to be changed without requiring closing it, changing the title and opening it again.
 
 ###### *Dynamic Title Update is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent. See the Versions Compatibility table to know if it will work on your server.*
 
