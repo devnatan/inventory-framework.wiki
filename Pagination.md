@@ -76,8 +76,7 @@ public void onInit(ViewConfigBuilder config) {
 <br/>
 <br/>
 
-**With user provided layout in the configuration**
-
+**With user provided layout in the configuration**\
 Respects the position specified by "O" character in the layout.
 
 <img src="https://user-images.githubusercontent.com/24600258/226115633-b01f910e-bdc7-4259-803a-e811152fdbaf.png" alt="Preview" align="left">
