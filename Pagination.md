@@ -60,8 +60,6 @@ Layouts are a feature that we provide to your to organize the items based on a s
 
 **No layout provided (default behavior)**
 
-<br/>
-
 <img src="https://user-images.githubusercontent.com/24600258/226115560-e4977586-b0c9-4b5c-bc00-ad25a87b7063.png" alt="Preview" align="left">
 
 <p align="right">
