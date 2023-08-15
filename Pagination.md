@@ -74,16 +74,14 @@ public void onInit(ViewConfigBuilder config) {
 
 </p>
 
-
-
-<br/>
 <br/>
 
-**With layout - respects the layout bondaries**
-
-Configure the layout on initialization with *layout*.
+**With user provided layout in the configuration**
 
 <img src="https://user-images.githubusercontent.com/24600258/226115633-b01f910e-bdc7-4259-803a-e811152fdbaf.png" alt="Preview" align="left">
+
+<p align="right">
+  <p align="center"><i>Respect layout boundaries by "O" character</i></p>
 
 ```java
 @Override
@@ -96,11 +94,9 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
+</p>
+
 <br/>
-private final State<Pagination> paginationState = paginationState(
-    sourceProvider,
-    itemFactory
-);
 
 Layouts are not used only in pagination so [learn more about layouts on Wiki](layouts) to do not get thing messy elsewhere as well!
 
