@@ -3,6 +3,7 @@ Layouts are used to organize the items in a view in an orderly or specific way b
 ## Table of Contents
 * [Configuration](#configuration)
 * [Example Usage](#example-usage)
+<!-- * [Layout Slot](#layout-slot) -->
 
 ## Configuration
 
@@ -94,3 +95,8 @@ public void onFirstRender(RenderContext render) {
     );
 }
 ```
+
+<!--
+## Layout Slot
+
+-->
