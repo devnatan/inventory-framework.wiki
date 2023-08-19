@@ -1,9 +1,23 @@
+<!--
+
+<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/44f918a3-3768-4afd-83a8-979eca5f3431" alt="Preview" align="Right">
+
+```java
+"         "
+" ####### "
+" ####### "
+" ####### "
+" ####### "
+"         "
+```
+
+-->
+
 Layouts are used to organize the items in a view in an orderly or specific way by "drawing" the spaces where the items will be placed on. 
 
 ## Table of Contents
 * [Configuration](#configuration)
 * [Example Usage](#example-usage)
-<!-- * [Layout Slot](#layout-slot) -->
 
 ## Configuration
 
@@ -95,8 +109,3 @@ public void onFirstRender(RenderContext render) {
     );
 }
 ```
-
-<!--
-## Layout Slot
-
--->
