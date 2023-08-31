@@ -28,6 +28,19 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
+<br/>
+<br/>
+
+<img src="https://user-images.githubusercontent.com/24600258/222915151-be5dcc80-f668-415e-b77b-e1912a9d1558.png" alt="Preview" align="right">
+
+Inventory Framework supports several types of inventory like anvil, villager, enchantment, etc. Change them in the configuration as well. [`ViewType`](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewType.java#L7) is used to determine which type of inventory you need.
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.type(ViewType.HOPPER);
+}
+```
+
 <img src="https://user-images.githubusercontent.com/24600258/222913542-cb48a56b-3e99-452a-b6f9-800e3be34cfa.png" alt="Preview" align="right">
 
 ```java
@@ -37,21 +50,6 @@ class CoolView extends View {
     public void onInit(ViewConfigBuilder config) {
         config.size(5);
     }
-}
-```
-
-<img src="https://user-images.githubusercontent.com/24600258/222915151-be5dcc80-f668-415e-b77b-e1912a9d1558.png" alt="Preview" align="right">
-
-IF supports several types of inventory, it is also possible to change them in the configuration.
-
-```java
-class CoolView extends View {
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.type(ViewType.HOPPER);
-    }
-
 }
 ```
 
