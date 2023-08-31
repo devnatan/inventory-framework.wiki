@@ -72,9 +72,16 @@ You may have noticed that we didn't have access to anything other than the confi
 
 For this, we resort to the second function of our learning which is `onOpen`! As the name suggests it's called **on open**, but **it's called before the inventory is even created** so we have the chance to configure some things before the player can see it
 
-**In the example above we will change the title of the inventory to the name of the player that's opening it**
+What we need looks like this:
+```java
+public void onOpen(OpenContext openContext);
+```
+
+**In the example below we will change the title of the inventory to the name of the player that's opening it**
 
 Use `modifyConfig()` to change configuration before opening the inventory, the options are the same as the [configuration topic](#configuration).
+
+Also, this is the first time we see a context, you can learn more about what contexts are on [Advanced Usage](advanced-usage) page.
 
 <img src="https://user-images.githubusercontent.com/24600258/222914518-585be02a-97c3-4a13-9529-57ad94bb5ecf.png" alt="Preview" align="right">
 
