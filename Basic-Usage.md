@@ -12,6 +12,7 @@ class CoolView extends View {
 ```
 
 <br/>
+<br/>
 
 Configuration is done through the `onInit(ViewConfigBuilder config)` function, override this function to configure your view.
 
