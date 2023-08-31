@@ -58,22 +58,13 @@ For size, you can use the number of rows e.g.: 6 (that is 54 slots) or the numbe
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
+    // Both works and achieve same result
     config.size(5);
+    config.size(45);
 }
 ```
 
-<img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
-
-```java
-class CoolView extends View {
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.title("Octopus");
-    }
-
-}
-```
+### Conditional configuration
 
 <img src="https://user-images.githubusercontent.com/24600258/222914518-585be02a-97c3-4a13-9529-57ad94bb5ecf.png" alt="Preview" align="right">
 
