@@ -68,11 +68,12 @@ public void onInit(ViewConfigBuilder config) {
 
 ### Conditional configuration
 
-You may have noticed that we didn't have access to anything other than the configuration parameter earlier, so... **The title of my inventory will be the player's name, how to do that!!?**
+You may have noticed that we didn't have access to anything other than the configuration parameter earlier and... **The title of my inventory will be the player's name, how I do that???!**
 
-For this, we resort to the second function of our learning which is `onOpen`! As the name suggests it's called **on open**, but **it's called before the inventory is even created** so we have the chance to configure some things before the player can see it
+Ok for this, we resort to the second function of our learning which is `onOpen`! As the name suggests it's called on open (obviously), but **it's called before the inventory is even created** so we have the chance to configure some things before the player can see it.
 
-What we need looks like this:
+What we need looks like this in the source code:
+
 ```java
 public void onOpen(OpenContext openContext);
 ```
@@ -81,7 +82,7 @@ public void onOpen(OpenContext openContext);
 
 Use `modifyConfig()` to change configuration before opening the inventory, the options are the same as the [configuration topic](#configuration).
 
-Also, this is the first time we see a context, you can learn more about what contexts are on [Advanced Usage](advanced-usage) page.
+Also, this is the first time we see a context, you can learn more about what contexts are later on [Advanced Usage](advanced-usage) page.
 
 <img src="https://user-images.githubusercontent.com/24600258/222914518-585be02a-97c3-4a13-9529-57ad94bb5ecf.png" alt="Preview" align="right">
 
