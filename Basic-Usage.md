@@ -25,11 +25,10 @@ class CoolView extends View {
     public void onInit(ViewConfigBuilder config) {
         config.size(5);
     }
-
 }
 ```
 
-Change the title using `title(String)`
+Title can be changed using `config.title(String)`.
 
 <img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
 
@@ -41,6 +40,20 @@ class CoolView extends View {
         config.title("Octopus");
     }
 
+}
+```
+
+[Kyori's Adventure](https://github.com/KyoriPowered/adventure) Title Component is also supported in Paper servers.
+
+<img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
+
+```java
+class CoolView extends View {
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.title(Component.text("Octopus"));
+    }
 }
 ```
 
