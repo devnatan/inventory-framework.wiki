@@ -45,6 +45,9 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
+<br/>
+<br/>
+
 For size, you can use the number of rows e.g.: 6 (that is 54 slots) or the number of slots that tthe inventory will have e.g.: 54 (that is 6 rows).
 
 <img src="https://user-images.githubusercontent.com/24600258/222913542-cb48a56b-3e99-452a-b6f9-800e3be34cfa.png" alt="Preview" align="right">
