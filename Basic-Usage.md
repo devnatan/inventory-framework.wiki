@@ -20,13 +20,9 @@ Configuration is done through `onInit(...)`, it's called before your view gets i
 <img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
 
 ```java
-class CoolView extends View {
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.title("Octopus");
-    }
-
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.title("Octopus");
 }
 ```
 
