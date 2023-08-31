@@ -15,9 +15,9 @@ class CoolView extends View {
 
 ## Configuration
 
-Configuration is done through `onInit(...)`, it's called before your view gets initialized, use this to change things link title, size, type and so on. Override this function to configure your view.
+Configuration is done through `onInit(ViewConfigBuilder)`, it's called before your view gets initialized, use this to change things link title, size, type and so on. Override this function to configure your view.
 
-**Let's change the title of our view to "Octopus", use** [`title(String)`](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewConfigBuilder.java#L106)
+**Let's change the title of our view to "Octopus", use [`title(...)`](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewConfigBuilder.java#L106)**
 
 <img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
 
@@ -25,20 +25,6 @@ Configuration is done through `onInit(...)`, it's called before your view gets i
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.title("Octopus");
-}
-```
-
-[Kyori's Adventure](https://github.com/KyoriPowered/adventure) Title Component is also supported in Paper servers.
-
-<img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
-
-```java
-class CoolView extends View {
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.title(Component.text("Octopus"));
-    }
 }
 ```
 
@@ -50,24 +36,6 @@ class CoolView extends View {
     @Override
     public void onInit(ViewConfigBuilder config) {
         config.size(5);
-    }
-}
-```
-
-Title can be changed using `config.title(String)`.
-
-
-
-[Kyori's Adventure](https://github.com/KyoriPowered/adventure) Title Component is also supported in Paper servers.
-
-<img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
-
-```java
-class CoolView extends View {
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.title(Component.text("Octopus"));
     }
 }
 ```
