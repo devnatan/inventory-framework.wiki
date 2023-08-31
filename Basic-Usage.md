@@ -82,8 +82,6 @@ public void onOpen(OpenContext openContext);
 
 Use `modifyConfig()` to change configuration before opening the inventory, the options are the same as the [configuration topic](#configuration).
 
-Also, this is the first time we see a context, you can learn more about what contexts are later on [Advanced Usage](advanced-usage) page.
-
 <img src="https://user-images.githubusercontent.com/24600258/222914518-585be02a-97c3-4a13-9529-57ad94bb5ecf.png" alt="Preview" align="right">
 
 ```java
@@ -94,24 +92,7 @@ public void onOpen(OpenContext open) {
 }
 ```
 
-You can also inherit pre-made configurations from other places to reuse them in your view.
-
-```java
-static final ViewConfig defaultConfig = ViewConfigBuilder.create()
-    .title("Default title")
-    .cancelOnClick();
-```
-
-```java
-class CoolView extends View {
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.inheritFrom(defaultConfig);
-    }
-
-}
-```
+Also, this is the first time we see a context, you can learn more about what contexts are later on [Advanced Usage](advanced-usage) page.
 
 ## Rendering Static Items
 
