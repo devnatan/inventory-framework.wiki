@@ -9,6 +9,7 @@
 * [Scheduled Updates](scheduled-updates)
 * [Layouts](Layouts)
 * [Dynamic Title Update](dynamic-title-update)
+* [The History Feature](the-history-feature)
 
 ## Developer Guide
 * Pipelining
