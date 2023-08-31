@@ -1,16 +1,6 @@
 On this page you will learn only the basic functionality of a view.
 Creating views in Inventory Framework is pretty simple, but of course there are more advanced things to be learned over time.
 
-## Table of Contents
-* [Rendering Static Items](#rendering-static-items)
-* [Rendering Dynamic Items](#rendering-dynamic-items)
-* [Initial Context Data](#initial-context-data)
-* [Registering our Views](#registering-our-views)
-* [Opening and Closing](#opening-and-closing)
-* [Default Configuration](#default-configuration)
-
----
-
 Let's get started and create a simple view, just create a regular class and extend the `View` class.
 
 <img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
