@@ -34,9 +34,9 @@ public void onInit(ViewConfigBuilder config) {
 Inventory Framework supports several types of inventory like anvil, villager, enchantment, etc. Change them in the configuration as well. [`ViewType`](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewType.java#L7) is used to determine which type of inventory you need.
 <br/>
 
-<img src="https://user-images.githubusercontent.com/24600258/222915151-be5dcc80-f668-415e-b77b-e1912a9d1558.png" alt="Preview" align="right">
-
 **In the example above we change our inventory type to ItemHopper**
+
+<img src="https://user-images.githubusercontent.com/24600258/222915151-be5dcc80-f668-415e-b77b-e1912a9d1558.png" alt="Preview" align="right">
 
 ```java
 @Override
