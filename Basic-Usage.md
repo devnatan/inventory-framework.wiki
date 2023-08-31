@@ -31,7 +31,7 @@ public void onInit(ViewConfigBuilder config) {
 <br/>
 <br/>
 
-Inventory Framework supports several types of inventory like anvil, villager, enchantment, etc. Change them in the configuration as well. [`ViewType`](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewType.java#L7) is used to determine which type of inventory you need.
+Inventory Framework supports several types of inventory like anvil, villager, enchantment, etc. Change them in the configuration as well. [`ViewType`](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewType.java#L7) is used to determine which type of inventory you need. Also, the default type is already **CHEST**.
 <br/>
 
 **In the example above we change our inventory type to Item Hopper**
@@ -45,15 +45,8 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-You don't need to explicitly set a type like `CHEST`, the default type is already CHEST.
-
 > **Note:** Some types cannot be used like PLAYER (that represented the Player Inventory) or doesn't allow further combination with another options, for example, you can not change the title of a specific type, that's Minecraft Protocol limitation for some inventory types.
 
-<br/>
-<br/>
-<br/>
-<br/>
-<br/>
 <br/>
 
 For size, you can use the number of rows e.g.: 6 (that is 54 slots) or the number of slots that tthe inventory will have e.g.: 54 (that is 6 rows).
