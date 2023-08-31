@@ -87,8 +87,9 @@ Use `modifyConfig()` to change configuration before opening the inventory, the o
 ```java
 @Override
 public void onOpen(OpenContext open) {
+    final Player player = open.getPlayer();
     open.modifyConfig()
-                .title(String.format("Hi, %s!", open.getPlayer().getName()));
+            .title("Hi, " + player.getName() + "!");
 }
 ```
 
