@@ -45,7 +45,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-> **Note:** Some types cannot be used like PLAYER (that represented the Player Inventory) or doesn't allow further combination with another options, for example, you can not change the title of a type due to Minecraft Protocol limitation.
+> **Note:** Some types cannot be used like PLAYER (that represented the Player Inventory) or doesn't allow further combination with another options, for example, you can not change the title of some types due to Minecraft Protocol limitation. We can not do anything about that.
 
 <br/>
 
