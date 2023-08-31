@@ -31,7 +31,7 @@ public void onInit(ViewConfigBuilder config) {
 <br/>
 <br/>
 
-Inventory Framework supports several types of inventory like anvil, villager, enchantment, etc. Change them in the configuration as well. [ViewType](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewType.java#L7) is used to determine which type of inventory you need. Also, the default type is already **CHEST**.
+Inventory Framework supports several types of inventory like anvil, villager, enchantment, etc. Change them in the configuration as well. [ViewType](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewType.java#L7) is used to determine which type of inventory you need.
 <br/>
 
 **In the example above we change our inventory type to Item Hopper**
@@ -45,7 +45,9 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-> **Note:** Some types cannot be used like PLAYER (that represented the Player Inventory) or doesn't allow further combination with another options, for example, you can not change the title of some types due to Minecraft Protocol limitation. We can not do anything about that.
+The default type is **CHEST** for cases that you do not specific it explicitly.
+
+> **Note:** Some types cannot be used like PLAYER (that represented the Player Inventory) or doesn't allow further combination with another options, for example, you can not change the title of some types due to Minecraft Protocol limitation.
 
 <br/>
 
