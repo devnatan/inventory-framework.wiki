@@ -1,6 +1,7 @@
 ## User Guide
-* [Installation](Installation)
-* [Basic Usage](Basic-Usage)
+* [Installation](installation)
+* [Basic Usage](basic-usage)
+* Advanced Usage
 * [Interaction Handling](Interaction-Handling)
 * [Navigating Between Views](Navigating-Between-Views)
 * [Shared Contexts](Shared-Contexts)
