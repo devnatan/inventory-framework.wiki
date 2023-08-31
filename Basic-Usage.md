@@ -45,6 +45,10 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
+You don't need to explicitly set a type like `CHEST`, the default type is already CHEST.
+
+> **Note:** Some types cannot be used like PLAYER (that represented the Player Inventory) or doesn't allow further combination with another options, for example, you can not change the title of a specific type, that's Minecraft Protocol limitation for some inventory types.
+
 <br/>
 <br/>
 <br/>
