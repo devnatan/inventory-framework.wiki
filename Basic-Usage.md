@@ -64,21 +64,25 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
+<br/>
+
 ### Conditional configuration
+
+You may have noticed that we didn't have access to anything other than the configuration parameter earlier, so... **The title of my inventory will be the player's name, how to do that!!?**
+
+For this, we resort to the second function of our learning which is `onOpen`! As the name suggests it's called **on open**, but **it's called before the inventory is even created** so we have the chance to configure some things before the player can see it
+
+**In the example above we will change the title of the inventory to the name of the player that's opening it**
+
+Use `modifyConfig()` to change configuration before opening the inventory, the options are the same as the [configuration topic](#configuration).
 
 <img src="https://user-images.githubusercontent.com/24600258/222914518-585be02a-97c3-4a13-9529-57ad94bb5ecf.png" alt="Preview" align="right">
 
-It is possible to conditionally configure inventory title, size and type via the `onOpen` function, which is called before the inventory is displayed or created for a player.
-
 ```java
-class CoolView extends View {
-
-    @Override
-    public void onOpen(OpenContext open) {
-        open.modifyConfig()
-                .title("Hi, " + open.getPlayer().getName() + "!");
-    }
-
+@Override
+public void onOpen(OpenContext open) {
+    open.modifyConfig()
+                .title(String.format("Hi, %s!", open.getPlayer().getName()));
 }
 ```
 
@@ -347,10 +351,6 @@ class CoolView extends View {
 
 }
 ```
-
-## Default Configuration
-
-
 
 ## Next Topics
 See also about [Interaction Handling](Interaction-Handling) to handle player interactions on your recently created items!
