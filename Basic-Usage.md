@@ -9,8 +9,7 @@ import me.devnatan.inventoryframework.View;
 
 class CoolView extends View {
 
-    // ... do something ...
-
+    // ...
 }
 ```
 
