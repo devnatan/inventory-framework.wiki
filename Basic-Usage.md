@@ -8,6 +8,9 @@ Let's get started and create a simple view. First, create a regular class and ex
 import me.devnatan.inventoryframework.View;
 
 class CoolView extends View {
+
+    // ... do something ...
+
 }
 ```
 
