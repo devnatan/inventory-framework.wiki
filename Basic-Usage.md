@@ -7,6 +7,7 @@ Creating views in Inventory Framework is pretty simple, but of course there are 
 * [Initial Context Data](#initial-context-data)
 * [Registering our Views](#registering-our-views)
 * [Opening and Closing](#opening-and-closing)
+* [Default Configuration](#default-configuration)
 
 ---
 
@@ -347,6 +348,10 @@ class CoolView extends View {
 
 }
 ```
+
+## Default Configuration
+
+
 
 ## Next Topics
 See also about [Interaction Handling](Interaction-Handling) to handle player interactions on your recently created items!
