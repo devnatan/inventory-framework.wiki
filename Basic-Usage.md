@@ -17,6 +17,8 @@ class CoolView extends View {
 
 Configuration is done through `onInit(...)`, it's called before your view gets initialized, use this to change things link title, size, type and so on. Override this function to configure your view.
 
+**Let's change the title of our view to "Octopus", use** [`title(String)`](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewConfigBuilder.java#L106)
+
 <img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
 
 ```java
@@ -66,6 +68,19 @@ class CoolView extends View {
     @Override
     public void onInit(ViewConfigBuilder config) {
         config.type(ViewType.HOPPER);
+    }
+
+}
+```
+
+<img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
+
+```java
+class CoolView extends View {
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.title("Octopus");
     }
 
 }
