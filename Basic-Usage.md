@@ -34,7 +34,7 @@ public void onInit(ViewConfigBuilder config) {
 Inventory Framework supports several types of inventory like anvil, villager, enchantment, etc. Change them in the configuration as well. [`ViewType`](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewType.java#L7) is used to determine which type of inventory you need.
 <br/>
 
-**In the example above we change our inventory type to ItemHopper**
+**In the example above we change our inventory type to Item Hopper**
 
 <img src="https://user-images.githubusercontent.com/24600258/222915151-be5dcc80-f668-415e-b77b-e1912a9d1558.png" alt="Preview" align="right">
 
@@ -45,15 +45,14 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
+For size, you can use the number of rows e.g.: 6 (that is 54 slots) or the number of slots that tthe inventory will have e.g.: 54 (that is 6 rows).
+
 <img src="https://user-images.githubusercontent.com/24600258/222913542-cb48a56b-3e99-452a-b6f9-800e3be34cfa.png" alt="Preview" align="right">
 
 ```java
-class CoolView extends View {
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.size(5);
-    }
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.size(5);
 }
 ```
 
