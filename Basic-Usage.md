@@ -15,7 +15,20 @@ class CoolView extends View {
 
 ## Configuration
 
-Configuration is done through the `onInit(ViewConfigBuilder config)` function, override this function to configure your view.
+Configuration is done through `onInit(...)`, it's called before your view gets initialized, use this to change things link title, size, type and so on. Override this function to configure your view.
+
+<img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
+
+```java
+class CoolView extends View {
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.title("Octopus");
+    }
+
+}
+```
 
 <img src="https://user-images.githubusercontent.com/24600258/222913542-cb48a56b-3e99-452a-b6f9-800e3be34cfa.png" alt="Preview" align="right">
 
@@ -31,18 +44,7 @@ class CoolView extends View {
 
 Title can be changed using `config.title(String)`.
 
-<img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
 
-```java
-class CoolView extends View {
-
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.title("Octopus");
-    }
-
-}
-```
 
 [Kyori's Adventure](https://github.com/KyoriPowered/adventure) Title Component is also supported in Paper servers.
 
