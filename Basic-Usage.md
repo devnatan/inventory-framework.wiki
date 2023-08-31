@@ -29,6 +29,8 @@ class CoolView extends View {
 }
 ```
 
+Change the title using `title(String)`
+
 <img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
 
 ```java
