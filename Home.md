@@ -38,8 +38,8 @@ IF uses third-party code to complement its functionality or to make its operatio
 see the list of [third-party libraries](https://github.com/DevNatan/inventory-framework/blob/main/THIRDPARTY.md) and their licenses used in the project.
 
 ## Local Development
-You will need to have **Java Development Kit (JDK) v1.8**
-and/or **Kotlin SDK** if you are going to develop in the Kotlin module.
+You will need to have **Java Development Kit (JDK) v17**
+and **Kotlin SDK** if you are going to develop in the Kotlin module.
 
 Clone the project repository
 ```
