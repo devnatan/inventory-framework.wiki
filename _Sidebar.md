@@ -8,7 +8,7 @@
 * [State Management](State-Management)
 * [Pagination](Pagination)
 * [Scheduled Updates](scheduled-updates)
-* [Layouts/Masks/Patterns](Layouts)
+* [Layouts (aka Masks or Patterns)](Layouts)
 * [Dynamic Title Update](dynamic-title-update)
 
 ## Developer Guide
