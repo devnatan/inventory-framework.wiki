@@ -2,7 +2,6 @@
 
 * [Installation](installation)
 * [Basic Usage](basic-usage)
-* Advanced Usage
 * [Interaction Handling](Interaction-Handling)
 * [Navigating Between Views](Navigating-Between-Views)
 * [Shared Contexts](Shared-Contexts)
@@ -11,7 +10,6 @@
 * [Scheduled Updates](scheduled-updates)
 * [Layouts](Layouts)
 * [Dynamic Title Update](dynamic-title-update)
-* [The History Feature](the-history-feature)
 
 ## Developer Guide
 
