@@ -5,8 +5,11 @@
 * [Interaction Handling](Interaction-Handling)
 * [Navigating Between Views](Navigating-Between-Views)
 * [Shared Contexts](Shared-Contexts)
-* [State Management](State-Management)
+
+## Features
+
 * [Pagination](Pagination)
+* [State Management](State-Management)
 * [Scheduled Updates](scheduled-updates)
 * [Layouts (aka Masks or Patterns)](Layouts)
 * [Dynamic Title Update](dynamic-title-update)
