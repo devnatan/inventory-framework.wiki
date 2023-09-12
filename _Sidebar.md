@@ -14,7 +14,7 @@
 * [Layouts (aka Masks or Patterns)](Layouts)
 * [Dynamic Title Update](dynamic-title-update)
 
-## Developer Guide
+## Contributor Guide
 
 * Pipelining
 * [Protocol-Level Integrations](Protocol-Level-Integrations)
