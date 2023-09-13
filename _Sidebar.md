@@ -13,6 +13,7 @@
 * [Scheduled Updates](scheduled-updates)
 * [Layouts (aka Masks or Patterns)](Layouts)
 * [Dynamic Title Update](dynamic-title-update)
+* [Anvil Input](anvil-input)
 
 ## Internals
 
