@@ -1,12 +1,12 @@
 Pagination is a component that allows you to display a large amount of data in an view by separating it into pages.
 
 * [Creating a Pagination](#creating-a-pagination)
-* [Pagination + Layouts](#pagination--layouts)
 * [Data Sources](#data-sources)
   * [Static Data Source](#static-data-source)
   * [Lazy Data Source](#lazy-data-source)
   * [Computed Data Source](#computed-data-source)
 * [Asynchronous Pagination](#asynchronous-data-source)
+* [Pagination + Layouts](#pagination--layouts)
 * [Diving into Pagination](#diving-into-pagination)
 * [Navigation](#navigation)
 * [Handling Page Switch](#handling-page-switch)
