@@ -5,7 +5,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-rc.1'
+    implementation 'me.devnatan:inventory-framework-bukkit:3.0.0-rc.2'
 }
 ```
 
@@ -14,7 +14,7 @@ dependencies {
 Only needed if you use Inventory Framework as a shaded library in your project.
 
 ```groovy
-implementation 'me.devnatan:inventory-framework-paper:3.0.0-rc.1'
+implementation 'me.devnatan:inventory-framework-paper:3.0.0-rc.2'
 ```
 
 </td>
