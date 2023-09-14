@@ -47,7 +47,7 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
-<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/283c7511-9655-45b3-aaaa-0b23a1f9194e" align="right" width="30%">
+<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/283c7511-9655-45b3-aaaa-0b23a1f9194e" align="right" width="40%">
 
 #### And how it works? What we have here?
 
