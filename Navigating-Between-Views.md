@@ -3,6 +3,9 @@ Navigating between views using InventoryFramework is pretty simple and straightf
 * [Basic Usage](#basic-usage)
 * [`openForPlayer` vs. `openForEveryone`](#openforplayer-vs-openforeveryone)
 * [Creating Flows with `back()` and `onResume`](#creating-flows-with-back-and-onresume)
+  * [Considerations about `back()`](#considerations-about-back)
+  * ["Welcome Back" message on resume](#welcome-back-message-on-resume)
+  * [Deep context history checks with `canBack()`](#deep-context-history-checks-with-canback)
 * [Understaing Data Transitivity](#initial-data-transitivty)
 
 ## Basic Usage
@@ -90,6 +93,15 @@ public void onFirstRender(RenderContext render) {
         .onClick(click -> click.back());
 }
 ```
+
+### Considerations about `back()`
+
+Different from ViewFrame's open, context's `back()` actually opens the view to the player but it doesn't perform rendering, instead, once player uses `openForPlayer` or `openForEveryone` a snapshot of his context is stored internally and when `back()` is called it's resumed exactly the same way it was before so:
+
+* `onOpen` nor `onFirstRender` is called;
+* All states will have the same value they had before `open`.
+
+#### Checking when a player comes back
 
 ## Data Transitivity
 
