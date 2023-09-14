@@ -1,27 +1,59 @@
-Navigation between screens is a built-in feature in IF that allows you to move between screens in a simple way.
-
-## Table of Contents
+Navigating between views using InventoryFramework is pretty simple and straightforward, but there's some "little things" that you must understand about Data Transitivity and Shared Contexts before really diving into it.
 
 * [Basic Usage](#basic-usage)
-* [Initial Data Transitivity](#initial-data-transitivty)
+* [`openForPlayer` vs. `openForEveryone`](#)
+* [Creating Flows with `back()` and `onResume`](#)
+* [Understaing Data Transitivity](#initial-data-transitivty)
 
 ## Basic Usage
 
-This example opens the `A` view when the player clicks in a item in the `B` view.
+Let's get started with the most basic usage of navigation between views. We have the following views:
+
+**A** with a DIAMOND item on it that navigates to "B";
+
+<img width="348" alt="Screenshot 2023-09-13 at 21 21 44" src="https://github.com/DevNatan/inventory-framework/assets/24600258/b7b03f49-5861-4bb9-b602-e4603272a7b5" align="right">
 
 ```java
 class A extends View {
 
     @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.title("A");
+    }
+
+    @Override
     public void onFirstRender(RenderContext render) {
         // Moves player to "B" view on click
-        render.firstSlot(...).onClick(click -> click.open(B.class));
+        render.firstSlot(new ItemStack(Material.DIAMOND))
+            .onClick(click -> click.openForPlayer(B.class));
     }
 
 }
-
-class B extends View { ... }
 ```
+
+**B** with a REDSTONE item on it that navigates back to "A";
+
+<img width="348" alt="Screenshot 2023-09-13 at 21 23 01" src="https://github.com/DevNatan/inventory-framework/assets/24600258/527867d5-a341-4fb1-9572-db5ee718082a" align="right">
+
+```java
+class B extends View {
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.title("B");
+    }
+
+    @Override
+    public void onFirstRender(RenderContext render) {
+        // Moves player to back to "A" view on click
+        render.firstSlot(new ItemStack(Material.REDSTONE))
+            .onClick(click -> click.openForPlayer(A.class));
+    }
+
+}
+```
+
+What we have here? Take a look inside the `onClick` method of each item, we have a `openForPlayer` method, that method is responsible for opening a view to the player that clicked on the item. Its signature is similar to ViewFrame's `open` but without the view class parameter. Pretty simple.
 
 It is possible to return to the previous screen using `.back()` the name of this is "Browsing History" as soon as a screen is opened from another this function will take the player back to the previous screen. 
 
@@ -47,7 +79,7 @@ class B extends View {
 }
 ```
 
-## Initial Data Transitivity
+## Data Transitivity
 
 Data transitivity during navigation between screens can simplify data resolution so that it is not necessary to re-declare each piece of data at each navigation.
 
