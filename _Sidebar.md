@@ -6,6 +6,7 @@
 * [Navigating Between Views](Navigating-Between-Views)
 * [Shared Contexts](Shared-Contexts)
 * [State Management](State-Management)
+* Refs API
 
 ### Built-In Features
 
