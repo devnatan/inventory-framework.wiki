@@ -11,9 +11,9 @@ Anvil Input is a external feature so you need to include it on your project buil
 implementation 'me.devnatan:inventory-framework-anvil-input:3.0.0'
 ```
 ```java
-import me.devnatan.inventoryframework.anvilinput.AnvilInputFeature.AnvilInput;
+import me.devnatan.inventoryframework.AnvilInputFeature.AnvilInput;
 
-ViewFrame...install(AnvilInput);
+viewFrame.install(AnvilInput);
 ```
 
 ## Versions Compatibility
