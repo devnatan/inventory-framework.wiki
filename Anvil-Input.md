@@ -4,15 +4,13 @@ Anvil Input feature is not available yet.
 
 ## Installation
 
-Anvil Input is a external feature so you need to include it in your project in order to be able to use it.
-
-```groovy
-implementation 'me.devnatan:inventory-framework-anvil-input:3.0.0'
-```
-
-And then install in your ViewFrame as a feature.
+Anvil Input is a external feature so you need to include it on your project build file and install it in your ViewFrame in order to be able to use it.
 
 ```java
+// build.gradle
+implementation 'me.devnatan:inventory-framework-anvil-input:3.0.0'
+
+// YourPlugin.java
 import me.devnatan.inventoryframework.anvilinput.AnvilInputFeature.AnvilInput;
 
 viewFrame.install(AnvilInput);
