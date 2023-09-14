@@ -47,13 +47,23 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
-#### And how it works? What we have here?
-
 <img src="https://github.com/DevNatan/inventory-framework/assets/24600258/283c7511-9655-45b3-aaaa-0b23a1f9194e" align="right" width="30%">
+
+#### And how it works? What we have here?
 
 Take a look inside the `onClick` method of each item, we have a `openForPlayer` method, that method is responsible for opening a view to the player that clicked on the item. Its signature is similar to ViewFrame's `open` but without the view class parameter. Pretty simple.
 
+<br />
+
 ## `openForPlayer` vs. `openForEveryone`
+
+You've probably noticed that there is a another function called `openForEveryone`, it's also used to navigate between views, but... For shared contexts. [Learn more about Shared Contexts](Shared-Contexts).
+
+In short, the difference is that: **openForPlayer considers the subject of the context** launched at that moment, that is, if you are opening within an `onClick` the context is `SlotClickContext` whose current player is the one who clicked on the item, then the next view will be displayed for that player.
+
+Now, with shared context and using `openForEveryone`, the next screen **will be opened to all players present in that context**.
+
+## Creating Flows with `back()` and `onResume`
 
 It is possible to return to the previous screen using `.back()` the name of this is "Browsing History" as soon as a screen is opened from another this function will take the player back to the previous screen. 
 
@@ -78,8 +88,6 @@ class B extends View {
 
 }
 ```
-
-## Creating Flows with `back()` and `onResume`
 
 ## Data Transitivity
 
