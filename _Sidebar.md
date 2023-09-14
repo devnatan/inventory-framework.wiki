@@ -1,4 +1,4 @@
-## User Guide
+### User Guide
 
 * [Installation](installation)
 * [Basic Usage](basic-usage)
@@ -7,7 +7,7 @@
 * [Shared Contexts](Shared-Contexts)
 * [State Management](State-Management)
 
-## Built-In Features
+### Built-In Features
 
 * [Pagination](Pagination)
 * [Scheduled Updates](scheduled-updates)
@@ -18,10 +18,10 @@
 
 * [Anvil Input](anvil-input)
 
-## Internals
+### Internals
 
 * [Protocol-Level Integrations](Protocol-Level-Integrations)
 
-## Code Samples
+### Code Samples
 
 * [Counter](Code-Samples#Counter)
