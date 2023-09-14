@@ -2,6 +2,14 @@ Anvil Input feature is not available yet.
 
 ###### *Anvil Input is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent. See the Versions Compatibility table to know if it will work on your server.*
 
+## Installation
+
+Anvil Input is a external feature so you need to include it in your project in order to be able to use it.
+
+```groovy
+implementation 'me.devnatan:inventory-framework-anvil-input:3.0.0'
+```
+
 ## Versions Compatibility
 
 | Server version   | Minimum IF version | Status            |
