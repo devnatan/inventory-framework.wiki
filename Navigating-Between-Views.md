@@ -7,7 +7,7 @@ Navigating between views using InventoryFramework is pretty simple and straightf
 
 ## Basic Usage
 
-Let's get started with the most basic usage of navigation between views. We have the following views:
+Let's get started with the most basic usage of navigation between views, we have the following views:
 
 #### "A" view with a DIAMOND item on it that navigates to "B";
 
