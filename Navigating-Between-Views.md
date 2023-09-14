@@ -3,8 +3,8 @@ Navigating between views using InventoryFramework is pretty simple and straightf
 * [Basic Usage](#basic-usage)
 * [`openForPlayer` vs. `openForEveryone`](#openforplayer-vs-openforeveryone)
 * [Creating Flows with `back()` and `onResume`](#creating-flows-with-back-and-onresume)
-  * [Considerations about `back()`](#considerations-about-back)
   * ["Welcome Back" message on resume](#welcome-back-message-on-resume)
+  * [Considerations about `back()`](#considerations-about-back)
   * [Deep context history checks with `canBack()`](#deep-context-history-checks-with-canback)
 * [Understaing Data Transitivity](#initial-data-transitivty)
 
@@ -94,12 +94,64 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
+## "Welcome Back" message on resume
+
+`onResume` is a method that is called when a player comes back from a view that used `back()` to navigate, so:
+
+1. Player go to "B" from "A" using `openForPlayer(B.class)`
+2. Player goes back to "A" using `back()`
+3. `onResume` is called on "A".
+
+Resume have two parameters: `origin` that called `back()` and `target` that's the view who player is going back to. In our case `origin` context will have "B" as root and `target` will have "A" as root.
+
+You can do cool things with that like changing the title of current view from "A" to "Welcome Back"!!
+
+<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/2ed28f0f-ad3d-450b-83cd-b772df109c48" align="right" width="40%">
+
+```java
+// A.java
+@Override
+public void onResume(Context origin, Context target) {
+    // Use `target` here since its the current context
+    target.updateTitleForPlayer("Welcome back!");
+}
+```
+
 ### Considerations about `back()`
 
 Different from ViewFrame's open, context's `back()` actually opens the view to the player but it doesn't perform rendering, instead, once player uses `openForPlayer` or `openForEveryone` a snapshot of his context is stored internally and when `back()` is called it's resumed exactly the same way it was before so:
 
 * `onOpen` nor `onFirstRender` is called;
 * All states will have the same value they had before `open`.
+
+Let's see it in practice, we'll create a counter [state](state-management) that holds a initial int value of **0**, before player get's navigated to "B" view, we'll change the value of this counter to **1**.
+
+```java
+private final MutableIntState counterState = mutableState(0);
+
+// B.java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.title("B");
+}
+
+@Override
+public void onOpen(OpenContext open) {
+    int currentCount = counterState.get(open);
+
+    // This code changes the current title to 
+    open.modifyConfig().title("B (count = " + currentCount + ")")
+}
+
+@Override
+public void onFirstRender(RenderContext render) {
+    // Moves player to back to the previous view on click
+    render.firstSlot(new ItemStack(Material.GLOWSTONE_DUST))
+        .onClick(click -> click.back());
+}
+```
+
+> We have a [Counter](code-samples#counter) code sample that uses a State Management to create a counter, take a look at it!
 
 #### Checking when a player comes back
 
