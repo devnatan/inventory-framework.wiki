@@ -14,7 +14,7 @@
 * [Layouts (aka Masks or Patterns)](Layouts)
 * [Dynamic Title Update](dynamic-title-update)
 
-## Extra Features
+### Extra Features
 
 * [Anvil Input](anvil-input)
 
