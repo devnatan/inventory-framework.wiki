@@ -47,11 +47,12 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
+
+#### And how it's working? What we have done?
+
 <img src="https://github.com/DevNatan/inventory-framework/assets/24600258/283c7511-9655-45b3-aaaa-0b23a1f9194e" align="right" width="40%">
 
-#### And how it works? What we have here?
-
-Take a look inside the `onClick` method of each item, we have a `openForPlayer` method, that method is responsible for opening a view to the player that clicked on the item. Its signature is similar to ViewFrame's `open` but without the view class parameter. Pretty simple.
+Take a look inside the `onClick` method of each item, we have a `openForPlayer` method. That method is responsible for opening a view to the player that clicked on the item. Its signature is similar to ViewFrame's `open` but without the view class parameter. Pretty simple.
 
 <br />
 
@@ -65,27 +66,28 @@ Now, with shared context and using `openForEveryone`, the next screen **will be 
 
 ## Creating Flows with `back()` and `onResume`
 
-It is possible to return to the previous screen using `.back()` the name of this is "Browsing History" as soon as a screen is opened from another this function will take the player back to the previous screen. 
+Inventory Framework has a feature that make possible to return to the previous view using a method called `back()`, it's works exactly like a browser history and it's especially useful when...
+
+* You don't know which view the player is coming from;
+* Cannot access the view (e.g. `SomeView.class` is not available) so is not possible to use `openForPlayer(...)`)
+* Your view can be opened from different views, not just one, so there is no way to directly reference a single view to return.
+
+So let's take a look, we will use a code similiar from [Basic Usage](#basic-usage) topic but replacing `openForPlayer` in "B" view by `back()` and REDSTONE item by a GLOWSTONE_DUST.
+
+<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/f67d659f-95e1-4155-bbf1-f742a8e5cd09" align="right" width="40%">
 
 ```java
-class A extends View {
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-        // Moves player to "B" view on click
-        render.firstSlot(...).onClick(click -> click.open(B.class));
-    }
-
+// B.java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.title("B");
 }
 
-class B extends View {
-
-    @Override
-    public void onFirstRender(RenderContext render) {
-        // Moves player back to "A" view
-        render.firstSlot(...).onClick(click -> click.back());
-    }
-
+@Override
+public void onFirstRender(RenderContext render) {
+    // Moves player to back to the previous view on click
+    render.firstSlot(new ItemStack(Material.GLOWSTONE_DUST))
+        .onClick(click -> click.back());
 }
 ```
 
