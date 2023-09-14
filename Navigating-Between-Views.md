@@ -53,6 +53,8 @@ public void onFirstRender(RenderContext render) {
 
 Take a look inside the `onClick` method of each item, we have a `openForPlayer` method, that method is responsible for opening a view to the player that clicked on the item. Its signature is similar to ViewFrame's `open` but without the view class parameter. Pretty simple.
 
+# `openForPlayer` vs. `openForEveryone`
+
 It is possible to return to the previous screen using `.back()` the name of this is "Browsing History" as soon as a screen is opened from another this function will take the player back to the previous screen. 
 
 ```java
@@ -76,6 +78,8 @@ class B extends View {
 
 }
 ```
+
+## Creating Flows with `back()` and `onResume`
 
 ## Data Transitivity
 
