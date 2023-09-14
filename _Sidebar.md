@@ -7,12 +7,15 @@
 * [Shared Contexts](Shared-Contexts)
 * [State Management](State-Management)
 
-## Features
+## Built-In Features
 
 * [Pagination](Pagination)
 * [Scheduled Updates](scheduled-updates)
 * [Layouts (aka Masks or Patterns)](Layouts)
 * [Dynamic Title Update](dynamic-title-update)
+
+## Extra Features
+
 * [Anvil Input](anvil-input)
 
 ## Internals
