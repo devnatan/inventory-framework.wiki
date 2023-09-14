@@ -1,8 +1,8 @@
 Navigating between views using InventoryFramework is pretty simple and straightforward, but there's some "little things" that you must understand about Data Transitivity and Shared Contexts before really diving into it.
 
 * [Basic Usage](#basic-usage)
-* [`openForPlayer` vs. `openForEveryone`](#)
-* [Creating Flows with `back()` and `onResume`](#)
+* [`openForPlayer` vs. `openForEveryone`](#openforplayer-vs-openforeveryone)
+* [Creating Flows with `back()` and `onResume`](#creating-flows-with-back-and-onresume)
 * [Understaing Data Transitivity](#initial-data-transitivty)
 
 ## Basic Usage
@@ -49,11 +49,11 @@ public void onFirstRender(RenderContext render) {
 
 #### And how it works? What we have here?
 
-<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/283c7511-9655-45b3-aaaa-0b23a1f9194e" align="right" width="40%">
+<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/283c7511-9655-45b3-aaaa-0b23a1f9194e" align="right" width="30%">
 
 Take a look inside the `onClick` method of each item, we have a `openForPlayer` method, that method is responsible for opening a view to the player that clicked on the item. Its signature is similar to ViewFrame's `open` but without the view class parameter. Pretty simple.
 
-# `openForPlayer` vs. `openForEveryone`
+## `openForPlayer` vs. `openForEveryone`
 
 It is possible to return to the previous screen using `.back()` the name of this is "Browsing History" as soon as a screen is opened from another this function will take the player back to the previous screen. 
 
