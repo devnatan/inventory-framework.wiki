@@ -10,7 +10,7 @@ Anvil Input is a external feature so you need to include it in your project in o
 implementation 'me.devnatan:inventory-framework-anvil-input:3.0.0'
 ```
 
-And then add it to your ViewFrame
+And then install in your ViewFrame as a feature.
 
 ```java
 import me.devnatan.inventoryframework.anvilinput.AnvilInputFeature.AnvilInput;
