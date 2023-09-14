@@ -5,8 +5,7 @@ Navigating between views using InventoryFramework is pretty simple and straightf
 * [Creating Flows with `back()` and `onResume`](#creating-flows-with-back-and-onresume)
   * ["Welcome Back" message on resume](#welcome-back-message-on-resume)
   * [Considerations about `back()`](#considerations-about-back)
-  * [Deep context history checks with `canBack()`](#deep-context-history-checks-with-canback)
-* [Understaing Data Transitivity](#initial-data-transitivty)
+* [Sharing Data Between Views](#sharing-data-between-views)
 
 ## Basic Usage
 
@@ -124,39 +123,20 @@ Different from ViewFrame's open, context's `back()` actually opens the view to t
 * `onOpen` nor `onFirstRender` is called;
 * All states will have the same value they had before `open`.
 
-Let's see it in practice, we'll create a counter [state](state-management) that holds a initial int value of **0**, before player get's navigated to "B" view, we'll change the value of this counter to **1**.
+For example, if you use our [Counter](code-samples#counter) code sample that uses a State Management to create a counter, the count valu will remain the same as when you left.
+
+## Sharing Data Between Views
+
+Data can be sent from one view to another via `openForPlayer` and `openForEveryone`, the second parameter of each one is called `initialData` that can be used for it. Initial data sent from one view to another can be retrieved on the second view by using [initial state](state-management#initial-state).
+
+This code behaves exactly like as explained in Initial State docs, sents a "String" as initial data.
 
 ```java
-private final MutableIntState counterState = mutableState(0);
-
-// B.java
-@Override
-public void onInit(ViewConfigBuilder config) {
-    config.title("B");
-}
-
-@Override
-public void onOpen(OpenContext open) {
-    int currentCount = counterState.get(open);
-
-    // This code changes the current title to 
-    open.modifyConfig().title("B (count = " + currentCount + ")")
-}
-
-@Override
-public void onFirstRender(RenderContext render) {
-    // Moves player to back to the previous view on click
-    render.firstSlot(new ItemStack(Material.GLOWSTONE_DUST))
-        .onClick(click -> click.back());
-}
+context.openForPlayer(B.class, "something")
 ```
 
-> We have a [Counter](code-samples#counter) code sample that uses a State Management to create a counter, take a look at it!
+Complex objects is supported as well like a Map or some random object, everything supported in Initial State
 
-#### Checking when a player comes back
-
-## Data Transitivity
-
-Data transitivity during navigation between screens can simplify data resolution so that it is not necessary to re-declare each piece of data at each navigation.
-
-In the ["Opening and Closing" in Basic Usage](Basic-Usage#opening-and-closing) or ["Initial State" in Advanced State Management](Advanced-State-Management) teaches you how to apply initial data when a view is opened, this data disappears when the view closes, however, you can keep it in case of transition from one screen to another.
+```java
+context.openForPlayer(B.class, ImmutableMap.of("some-int", 3))
+```
