@@ -9,7 +9,7 @@ Navigating between views using InventoryFramework is pretty simple and straightf
 
 Let's get started with the most basic usage of navigation between views. We have the following views:
 
-**A** with a DIAMOND item on it that navigates to "B";
+#### "A" view with a DIAMOND item on it that navigates to "B";
 
 <img width="348" alt="Screenshot 2023-09-13 at 21 21 44" src="https://github.com/DevNatan/inventory-framework/assets/24600258/b7b03f49-5861-4bb9-b602-e4603272a7b5" align="right">
 
@@ -31,7 +31,7 @@ class A extends View {
 }
 ```
 
-**B** with a REDSTONE item on it that navigates back to "A";
+#### "B" view with a REDSTONE item on it that navigates back to "A";
 
 <img width="348" alt="Screenshot 2023-09-13 at 21 23 01" src="https://github.com/DevNatan/inventory-framework/assets/24600258/527867d5-a341-4fb1-9572-db5ee718082a" align="right">
 
