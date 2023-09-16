@@ -21,3 +21,20 @@ viewFrame.install(AnvilInput);
 | Server version   | Minimum IF version | Status            |
 |------------------|--------------------|-------------------|
 | 1.8-1.20         |                    | ❌ Unsupported    |
+
+## Usage
+
+TBD
+
+```java
+private final AnvilInput anvilInput = AnvilInput.createAnvilInput();
+private final AnvilInput anvilInput = AnvilInput.createAnvilInput(String initialInput);
+```
+```java
+private static AnvilInput anvilInput = createAnvilInput();
+
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.type(ViewType.ANVIL).with(anvilInput);
+}
+```
