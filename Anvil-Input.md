@@ -1,22 +1,16 @@
 Anvil Input is a feature that allows you to process what the player wrote in an anvil's text field.
 
-This feature is useful for several cases such as: researching something, and also, it integrates very well with other features of the InventoryFramework ecosystem. 
-
-###### First, you need to understand that Anvil Input is...
-* Internally, a [State](state-management) value (like Pagination) so you access its value using `anvilInput.get(context)`.
-* A Configuration Modifier so you need to apply it on `with(Modifier)` of your configuration.
-* A External Feature so you need to [install it](#installation) in your ViewFrame.
+* [Installation](#installation)
+* [Versions Compatibility](#versions-compatibility)
+* [Introduction](#introduction)
+* [Getting Stated](#getting-started)
+  * Input Retrieval and Update
+  * Local Configuration
+  * Handling Input Change
+  * Global Configuration
+* Creating a "Search something" with Anvil Input
 
 ###### *Anvil Input is experimental and is not subject to the general compatibility guarantees given for the standard library: the behavior of such API may be changed or the API may be removed completely in any further release.*
-
-## Versions Compatibility
-
-###### *Anvil Input is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent. See the Versions Compatibility table to know if it will work on your server.*
-
-| Server version   | Minimum IF version | Status            |
-|------------------|--------------------|-------------------|
-| 1.8-1.19         |                    | ⚠️ Not tested     |
-| 1.20             | v3.0.0             | ✅ Supported      |
 
 ## Installation
 
@@ -32,23 +26,46 @@ import me.devnatan.inventoryframework.AnvilInputFeature.AnvilInput;
 viewFrame.install(AnvilInput);
 ```
 
-## Usage
+## Versions Compatibility
 
-The way this feature is used is very similar to other features, so it will be very easy for you to familiarize yourself with it. But, there are some configuration points that are necessary before get started.
+###### *Anvil Input is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent. See the Versions Compatibility table to know if it will work on your server.*
 
-So, you need to understand that Anvil Input is...
-* A [State](state-management) value (like Pagination) so you access its value using `anvilInput.get(context)`.
-* A Configuration Modifier so you need to apply it on `with(Modifier)` of your configuration.
-* A External Feature so you need to [install it](#installation) in your ViewFrame.
+| Server version   | Minimum IF version | Status            |
+|------------------|--------------------|-------------------|
+| 1.8-1.19         |                    | ⚠️ Not tested     |
+| 1.20             | v3.0.0             | ✅ Supported      |
+
+## Introduction
+
+This feature is often used for "searching something", and it integrates very well with other features of the InventoryFramework ecosystem and having it implemented in the Inventory Framework ecosystem is incredible because you can integrate it with other features such as [`back()`](https://github.com/DevNatan/inventory-framework/wiki/Navigating-Between-Views#creating-flows-with-back-and-onresume).
+
+There's some details that you need to know about Anvil Input feature.
+
+* Internally, it's a [State](state-management) value like Pagination so you access its value using `anvilInput.get(context)`;
+* You need to apply it on `with(Modifier)` of your configuration because it's a Config. Modifier;
+* It's a [External Feature](installation#integration-with-external-features) so you need [install it](#installation) in your ViewFrame;
+* And then, it's a [Protocol-Level Integration](protocol-level-integrations) so its behavior (not API) may change depending on your game version or even be completely incompatible.
+
+Now you know everything!! Lets get started 🚀
+
+## Getting Started
+
+**Inside your view, create a new `AnvilInput` instance to get started.**
 
 ```java
-class MyAwesomeInput extends View {
+private final AnvilInput anvilInput = AnvilInput.createAnvilInput();
+```
 
-    private final AnvilInput anvilInput = AnvilInput.createAnvilInput();
+**Then, apply it into your view configuration**
 
-    @Override
-    public void onInit(ViewConfigBuilder config) {
-        config.type(ViewType.ANVIL).with(anvilInput);
-    }
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.type(ViewType.ANVIL)
+          .with(anvilInput); // <-- Use `with` to apply it
 }
 ```
+
+## Creating a "Search something" with Anvil Input
+
+TBD
