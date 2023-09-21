@@ -1,4 +1,11 @@
-Anvil Input feature is not available yet.
+Anvil Input is a feature that allows you to process what the player wrote in an anvil's text field.
+
+This feature is useful for several cases such as: researching something, and also, it integrates very well with other features of the InventoryFramework ecosystem. 
+
+###### First, you need to understand that Anvil Input is...
+* Internally, a [State](state-management) value (like Pagination) so you access its value using `anvilInput.get(context)`.
+* A Configuration Modifier so you need to apply it on `with(Modifier)` of your configuration.
+* A External Feature so you need to [install it](#installation) in your ViewFrame.
 
 ###### *Anvil Input is experimental and is not subject to the general compatibility guarantees given for the standard library: the behavior of such API may be changed or the API may be removed completely in any further release.*
 
@@ -26,6 +33,13 @@ viewFrame.install(AnvilInput);
 ```
 
 ## Usage
+
+The way this feature is used is very similar to other features, so it will be very easy for you to familiarize yourself with it. But, there are some configuration points that are necessary before get started.
+
+So, you need to understand that Anvil Input is...
+* A [State](state-management) value (like Pagination) so you access its value using `anvilInput.get(context)`.
+* A Configuration Modifier so you need to apply it on `with(Modifier)` of your configuration.
+* A External Feature so you need to [install it](#installation) in your ViewFrame.
 
 ```java
 class MyAwesomeInput extends View {
