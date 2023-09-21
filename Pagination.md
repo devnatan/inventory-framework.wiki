@@ -136,7 +136,7 @@ private final State<Pagination> paginationState = paginationState(
 
 ## Asynchronous Data Source
 
-###### *Asynchronous Pagination is experimental and is not subject to the general compatibility guarantees such functionality may be changed or may be removed completely in any further release, its behavior may be inconsistent and is subject to change.*
+###### *Asynchronous Pagination is experimental and is not subject to the general compatibility guarantees given for the standard library: the behavior of such API may be changed or the API may be removed completely in any further release.*
 
 Asynchronous pagination allows the developer to use a `CompletableFuture` as data source. It works like dynamic pagination but it waits for the future to complete each time the page switches.
 
