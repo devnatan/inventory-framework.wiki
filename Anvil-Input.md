@@ -58,12 +58,15 @@ private final AnvilInput anvilInput = AnvilInput.createAnvilInput();
 
 **Then, apply it into your view configuration**
 
+Use `with(Modifier)` to apply Anvil Input as a configuration modifier.
+
+<img width="348" alt="Preview" src="https://github.com/DevNatan/inventory-framework/assets/24600258/861d3d94-e933-4b34-a936-af750779fb74" align="right">
 
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.type(ViewType.ANVIL)
-          .with(anvilInput) // <-- Use `with` to apply it
+          .with(anvilInput) // <--
           .title("Hello world");
 }
 ```
