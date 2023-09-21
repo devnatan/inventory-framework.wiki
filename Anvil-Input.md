@@ -20,21 +20,19 @@ viewFrame.install(AnvilInput);
 
 | Server version   | Minimum IF version | Status            |
 |------------------|--------------------|-------------------|
-| 1.8-1.20         |                    | ❌ Unsupported    |
+| 1.8-1.19         |                    | ⚠️ Not tested     |
+| 1.20             | v3.0.0             | ✅ Supported      |
 
 ## Usage
 
-TBD
-
 ```java
-private final AnvilInput anvilInput = AnvilInput.createAnvilInput();
-private final AnvilInput anvilInput = AnvilInput.createAnvilInput(String initialInput);
-```
-```java
-private static AnvilInput anvilInput = createAnvilInput();
+class MyAwesomeInput extends View {
 
-@Override
-public void onInit(ViewConfigBuilder config) {
-    config.type(ViewType.ANVIL).with(anvilInput);
+    private final AnvilInput anvilInput = AnvilInput.createAnvilInput();
+
+    @Override
+    public void onInit(ViewConfigBuilder config) {
+        config.type(ViewType.ANVIL).with(anvilInput);
+    }
 }
 ```
