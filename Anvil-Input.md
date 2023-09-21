@@ -62,7 +62,8 @@ private final AnvilInput anvilInput = AnvilInput.createAnvilInput();
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.type(ViewType.ANVIL)
-          .with(anvilInput); // <-- Use `with` to apply it
+          .with(anvilInput) // <-- Use `with` to apply it
+          .title("Write something");
 }
 ```
 
