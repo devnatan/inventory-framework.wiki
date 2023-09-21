@@ -42,9 +42,9 @@ Anvil Input feature is often used for "searching something", it integrates very 
 **Here's some details that you may want to know about Anvil Input feature**
 
 * Internally, it's a [State](state-management) value like Pagination so you access its value using `anvilInput.get(context)`;
-* You need to apply it on `with(Modifier)` of your configuration because it's a Config. Modifier;
-* It's a [External Feature](installation#integration-with-external-features) so you need [install it](#installation) in your ViewFrame;
-* And then, it's a [Protocol-Level Integration](protocol-level-integrations) so its behavior (not API) may change depending on your game version or even be completely incompatible.
+* You need to apply it on your configuration because it's a Config. Modifier - use `config.with(...)` for it;
+* It's a [External Feature](installation#integration-with-external-features) [installation in your ViewFrame](#installation) is needed to work;
+* And then, it's a [Protocol-Level Integration](protocol-level-integrations) so its behavior may change depending on your game version or even be completely incompatible.
 
 Now you know everything!! Lets get started 🚀
 
