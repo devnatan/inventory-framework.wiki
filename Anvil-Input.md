@@ -37,9 +37,9 @@ viewFrame.install(AnvilInput);
 
 ## Introduction
 
-This feature is often used for "searching something", and it integrates very well with other features of the InventoryFramework ecosystem and having it implemented in the Inventory Framework ecosystem is incredible because you can integrate it with other features such as [`back()`](https://github.com/DevNatan/inventory-framework/wiki/Navigating-Between-Views#creating-flows-with-back-and-onresume).
+Anvil Input feature is often used for "searching something", it integrates very well with other feature and having it implemented in the Inventory Framework ecosystem is incredible because you can integrate it with cool things like [Context Flows](havigating-between-views#creating-flows-with-back-and-onresume) without having to write extra code for it.
 
-There's some details that you need to know about Anvil Input feature.
+**Here's some details that you may want to know about Anvil Input feature**
 
 * Internally, it's a [State](state-management) value like Pagination so you access its value using `anvilInput.get(context)`;
 * You need to apply it on `with(Modifier)` of your configuration because it's a Config. Modifier;
