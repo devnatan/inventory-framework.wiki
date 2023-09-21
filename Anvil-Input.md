@@ -58,14 +58,16 @@ private final AnvilInput anvilInput = AnvilInput.createAnvilInput();
 
 **Then, apply it into your view configuration**
 
+
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.type(ViewType.ANVIL)
           .with(anvilInput) // <-- Use `with` to apply it
-          .title("Write something");
+          .title("Hello world");
 }
 ```
+
 
 ## Creating a "Search something" with Anvil Input
 
