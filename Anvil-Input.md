@@ -66,7 +66,7 @@ Use `with(Modifier)` to apply Anvil Input as a configuration modifier.
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.type(ViewType.ANVIL)
-          .with(anvilInput) // <--
+          .with(anvilInput) // <-- Here
           .title("Hello world");
 }
 ```
