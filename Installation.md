@@ -5,7 +5,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'me.devnatan:inventory-framework-platform-bukkit:3.0.0-rc.3'
+    implementation 'me.devnatan:inventory-framework-platform-bukkit:3.0.0'
 }
 ```
 
@@ -14,7 +14,7 @@ dependencies {
 Only needed if you use Inventory Framework as a shaded library in your project.
 
 ```groovy
-implementation 'me.devnatan:inventory-framework-platform-paper:3.0.0-rc.3'
+implementation 'me.devnatan:inventory-framework-platform-paper:3.0.0'
 ```
 
 </td>
@@ -43,18 +43,18 @@ that plugin.
 
 First, you need to get the notation of this feature to apply it in your project, usually in the "Project Setup" section of the documentation of that feature you can get this information.
 
-In this example we will use the [Anvil Input](Anvil-Input) feature.
+In this example we will use the [Anvil Input](anvil-input) feature.
 
 1. Include the dependency on your project.
 ```java
 dependencies {
-    implementation 'me.devnatan:inventory-framework-anvil-input:3.1.0'
+    implementation 'me.devnatan:inventory-framework-anvil-input:3.0.0'
 }
 ```
 
 2. You can apply it so much locally that it's recommended if you need to control which frameworks can have this feature.\
 ```java
-import static me.devnatan.inventoryframework.feature.AnvilInputFeature.AnvilInput;
+import static me.devnatan.inventoryframework.AnvilInputFeature.AnvilInput;
 
 viewFrame.install(AnvilInput);
 ```
