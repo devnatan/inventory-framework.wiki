@@ -72,6 +72,4 @@ public void onInit(ViewConfigBuilder config) {
 ```
 
 
-## Creating a "Search something" with Anvil Input
-
-TBD
+...This document is still being written...
