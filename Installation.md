@@ -5,7 +5,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'me.devnatan:inventory-framework-platform-bukkit:3.0.0'
+    implementation 'me.devnatan:inventory-framework-platform-bukkit:3.0.2'
 }
 ```
 
@@ -14,7 +14,7 @@ dependencies {
 Only needed if you use Inventory Framework as a shaded library in your project.
 
 ```groovy
-implementation 'me.devnatan:inventory-framework-platform-paper:3.0.0'
+implementation 'me.devnatan:inventory-framework-platform-paper:3.0.2'
 ```
 
 </td>
@@ -48,7 +48,7 @@ In this example we will use the [Anvil Input](anvil-input) feature.
 1. Include the dependency on your project.
 ```java
 dependencies {
-    implementation 'me.devnatan:inventory-framework-anvil-input:3.0.0'
+    implementation 'me.devnatan:inventory-framework-anvil-input:3.0.2'
 }
 ```
 
