@@ -22,6 +22,7 @@
 ### Internals
 
 * [Protocol-Level Integrations](Protocol-Level-Integrations)
+* [Creating a Custom Component](creating-a-custom-component)
 
 ### Code Samples
 
