@@ -34,6 +34,7 @@ viewFrame.install(AnvilInput);
 |------------------|--------------------|-------------------|
 | 1.8-1.19         |                    | ⚠️ Not tested     |
 | 1.20             | v3.0.0             | ✅ Supported      |
+| 1.20.2           | v3.0.3             | ✅ Supported      |
 
 ## Introduction
 
