@@ -10,6 +10,7 @@ The Dynamic Title Update feature allows the developer to change the title of a v
 | 1.9-1.16         | v2.4.0             | ✅ Supported     |
 | 1.17–1.18        | v3.0.0             | ✅ Supported     |
 | 1.19-1.20        | v3.0.0-rc.2        | ✅ Supported     |
+| 1.19-1.20.2      | v3.0.2             | ✅ Supported     |
 
 ## API Methods Signature
 
