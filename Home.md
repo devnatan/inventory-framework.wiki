@@ -32,6 +32,7 @@ Here is the compatibility table, see if your version is compatible before trying
 | 1.10–1.18    | v2.5.0             | ✅ Supported  |
 | 1.19         | v2.5.4-rc.1        | ✅ Supported |
 | 1.20         | v3.0.0-EAP         | ✅ Supported |
+| 1.20.2       | v3.0.3             | ✅ Supported |
 
 ## Third-Party
 IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible,
