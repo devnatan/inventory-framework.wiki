@@ -9,6 +9,7 @@ Anvil Input is a feature that allows you to process what the player wrote in an 
   * Handling Input Change
   * Global Configuration
 * Creating a "Search something" with Anvil Input
+* [Technical Details](#technical-details)
 
 ###### *Anvil Input is experimental and is not subject to the general compatibility guarantees given for the standard library: the behavior of such API may be changed or the API may be removed completely in any further release.*
 
@@ -40,12 +41,7 @@ viewFrame.install(AnvilInput);
 
 Anvil Input feature is often used for "searching something", it integrates very well with other feature and having it implemented in the Inventory Framework ecosystem is incredible because you can integrate it with cool things like [Context Flows](havigating-between-views#creating-flows-with-back-and-onresume) without having to write extra code for it.
 
-**Here's some details that you may want to know about Anvil Input feature**
 
-* Internally, it's a [State](state-management) value like Pagination so you access its value using `anvilInput.get(context)`;
-* You need to apply it on your configuration because it's a Config. Modifier - use `config.with(...)` for it;
-* It's a [External Feature](installation#integration-with-external-features) [installation in your ViewFrame](#installation) is needed to work;
-* And then, it's a [Protocol-Level Integration](protocol-level-integrations) so its behavior may change depending on your game version or even be completely incompatible.
 
 Now you know everything!! Lets get started 🚀
 
@@ -74,3 +70,12 @@ public void onInit(ViewConfigBuilder config) {
 
 
 *...This document is still being written...*
+
+## Technical Details
+
+Here's some details that you may want to know about Anvil Input feature.
+
+* Internally Anvil Input is a [State](state-management) value like [Pagination](https://github.com/DevNatan/inventory-framework/wiki/Pagination) so you access its value using `anvilInput.get(context)`;
+* You need to apply Anvil Input state on your configuration because it's a Configuration Modifier;
+* It's a [External Feature](installation#integration-with-external-features) so [installation in your ViewFrame](#installation) is needed to work;
+* And then, it's a [Protocol-Level Integration](protocol-level-integrations) so its behavior may change depending on your game version or even be completely incompatible.
