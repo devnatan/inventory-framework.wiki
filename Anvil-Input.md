@@ -66,8 +66,6 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-> **Note:** Using `type(ViewType.ANVIL)` is not needed, view type is automatically set by Anvil Input feature.
-
 *...This document is still being written...*
 
 ## Technical Details
