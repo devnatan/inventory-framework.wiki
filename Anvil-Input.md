@@ -47,27 +47,25 @@ Now you know everything!! Lets get started 🚀
 
 ## Getting Started
 
-**Inside your view, create a new `AnvilInput` instance to get started.**
+In your view, create a new `AnvilInput` instance to get started.
 
 ```java
 private final AnvilInput anvilInput = AnvilInput.createAnvilInput();
 ```
 
-**Then, apply it into your view configuration**
-
-Use `with(Modifier)` to apply Anvil Input as a configuration modifier.
+Then, apply it into your view configuration. Use `use(Modifier)` to apply Anvil Input as a configuration modifier.
 
 <img width="348" alt="Preview" src="https://github.com/DevNatan/inventory-framework/assets/24600258/861d3d94-e933-4b34-a936-af750779fb74" align="right">
 
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.type(ViewType.ANVIL)
-          .with(anvilInput) // <-- Here
+    config.use(anvilInput) // <-- Look here
           .title("Hello world");
 }
 ```
 
+> **Note:** Using `type(ViewType.ANVIL)` is not needed, view type is automatically set by Anvil Input feature.
 
 *...This document is still being written...*
 
