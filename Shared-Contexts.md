@@ -1,6 +1,6 @@
 Shared Contexts consists of multiple players sharing the same context, therefore, the same inventory.
 
-* [What means "Shared the same Context"]
+* [What means "Shared the same Context"](#what-means-sharing-the-same-context)
 * [Creating a Shared Context](#creating-a-shared-context)
 * [`closeForPlayer` and `closeForEveryone`](#closeforplayer-and-closeforeveryone)
 * Known Limitations
