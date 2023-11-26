@@ -28,8 +28,6 @@ viewFrame.open(MyView.class, list of players);
 
 Anything you do in a Shared Context will be propagated to all players linked to it, everything.
 
-For example adding an item, removing an item, an update timer, everything is shared up to the internal implementation of the inventory depending on the platform your view was created on, even closing the context.
-
 Some methods in IF have the suffix "forEveryone" and "forPlayer", this helps you work with shared contexts:
 * `...forPlayer` Closes only to the player that is included in a given event e.g.: if a player clicks in some item and you use this method then this method will affect only this player
 * `...forEveryone` Closes to everyone in the context e.g.: if a player e.g.: if a player clicks in some item and you use this method then this method will afftects all players in the context
