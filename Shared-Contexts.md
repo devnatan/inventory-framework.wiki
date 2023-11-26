@@ -20,19 +20,19 @@ First, Shared Context is a concept and not a type of context thus it's a regular
 The easiest and fastest way to create shared contexts is to open a view for more than one player.
 
 ```java
-viewFrame.open(SomeView.class, list of players);
+viewFrame.open(SomeView.class, [...]);
 ```
 
 When using `ViewFrame#open(...)` you receive a `String` type which is the id of the generated context.
 
 ```java
-String contextId = viewFrame.open(SomeView.class, list of players);
+String contextId = viewFrame.open(SomeView.class, [...]);
 ```
 
 You can save this id to later open an already active context for another player.
 
 ```java
-viewFrame.openActive(SomeView.class, contextId, player);
+viewFrame.openActive(SomeView.class, contextId, [...]);
 ```
 
 ## `closeForPlayer` and `closeForEveryone` 
