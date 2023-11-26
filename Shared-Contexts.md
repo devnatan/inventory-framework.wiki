@@ -6,13 +6,17 @@ When you open a view for a player, IF creates a context that contains data relat
 
 "Shared Context" explores the concept that this created context is not exclusively tied to a single player, but several, thus sharing everything I mentioned above. It's **useful for things like an exchange system**: share a single inventory with players making the exchange.
 
-* [Creating a shared context](#creating-a-shared-context)
+* [Creating a Shared Context](#creating-a-shared-context)
 * [What happens in a shared context](#what-happens-in-a-shared-context)
-* [States in shared contexts](#states-in-shared-contexts)
+* [How State Management will work](#how-state-management-will-work)
+* [Known Limitations](#known-limitations)
+* [`onViewerAdded` & `onViewerRemoved`](#)
 
 ###### Shared Contexts API is experimental and is not subject to the general compatibility guarantees such API may be changed or may be removed completely in any further release.
 
-## Creating a shared context
+## Creating a Shared Context
+
+First, Shared Context is a concept and not a type of context thus it's a regular context like any other so **a context becomes shared from the moment there is more than one player present in it**.
 
 To create a shared context you need to provide a list of players through ViewFrame's `open`.
 
