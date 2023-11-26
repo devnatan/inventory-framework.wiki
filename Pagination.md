@@ -172,8 +172,8 @@ public void onFirstRender(RenderContext render) {
     final Pagination pagination = paginationState.get(render);
 
     render.lastSlot(new ItemStack(Material.CLOCK))
-        .watch(paginationState)
-        .displayIf(pagination::isLoading);
+        .displayIf(pagination::isLoading)
+        .updateOnStateChange(paginationState);
 }
 ```
 
@@ -204,12 +204,12 @@ public void onFirstRender(RenderContext render) {
 
     // To back
     render.firstSlot(new ItemStack(Material.ARROW))
-        .watch(paginationState)
+        .updateOnStateChange(paginationState)
         .onClick(pagination::back);
 
     // To advance
     render.lastSlot(new ItemStack(Material.ARROW))
-        .watch(paginationState)
+        .updateOnStateChange(paginationState)
         .onClick(pagination::advance);
 }
 ```
@@ -224,13 +224,13 @@ public void onFirstRender(RenderContext render) {
 
     // To back
     render.firstSlot(new ItemStack(Material.ARROW))
-        .watch(paginationState)
+        .updateOnStateChange(paginationState)
         .displayIf(pagination::canBack)
         .onClick(pagination::back);
 
     // To advance
     render.lastSlot(new ItemStack(Material.ARROW))
-       .watch(paginationState)
+       .updateOnStateChange(paginationState)
        .displayIf(pagination::canAdvance)
        .onClick(pagination::advance);
 }
