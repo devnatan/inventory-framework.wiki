@@ -29,7 +29,7 @@ When using `ViewFrame#open(...)` you receive a `String` type which is the id of 
 String contextId = viewFrame.open(SomeView.class, list of players);
 ```
 
-You can save this id to open an already active context for another player later
+You can save this id to later open an already active context for another player.
 
 ```java
 viewFrame.openActive(SomeView.class, contextId, player);
