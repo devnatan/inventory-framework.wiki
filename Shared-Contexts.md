@@ -2,9 +2,9 @@ Shared Contexts consists of multiple players sharing the same context, therefore
 
 **What means "sharing the same context"?**
 
-When you open a view for a player, IF creates a context that contains data related to that player and the inventory he is viewing, but **this is exclusive to him**. Each player sees their own inventory created during context creation, with its own items, title, size, etc.
+When you open a view for a player, IF creates a context that contains data related to that player and the inventory he is viewing **this is exclusive to him**. Each player sees their own inventory created during context creation, with its own items, title, size, etc.
 
-"Shared Context" explores the concept that this created context is not exclusively tied to a single player, but several, thus sharing everything I mentioned above. It's **useful for things like an exchange system**: share a single inventory with players making the exchange.
+Shared Contexts explores the concept that the created context is not exclusively tied to a single player, but several, thus sharing everything I mentioned above. It's **useful for things like an exchange system**: share a single inventory with players making the exchange.
 
 * [Creating a Shared Context](#creating-a-shared-context)
 * [What happens in a shared context](#what-happens-in-a-shared-context)
