@@ -3,7 +3,6 @@ Shared Contexts consists of multiple players sharing the same context, therefore
 * [What means "Shared the same Context"](#what-means-sharing-the-same-context)
 * [Creating a Shared Context](#creating-a-shared-context)
 * [`closeForPlayer` and `closeForEveryone`](#closeforplayer-and-closeforeveryone)
-* Known Limitations
 * `onViewerAdded` & `onViewerRemoved`
 
 ###### Shared Contexts API is experimental and is not subject to the general compatibility guarantees such API may be changed or may be removed completely in any further release.
@@ -48,3 +47,4 @@ Some methods in IF have the suffix "forEveryone" and "forPlayer", this helps you
 ```java
 click.closeForEveryone();
 ```
+
