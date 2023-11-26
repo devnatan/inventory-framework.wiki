@@ -7,7 +7,7 @@ When you open a view for a player, IF creates a context that contains data relat
 Shared Contexts explores the concept that the created context is not exclusively tied to a single player, but several, thus sharing everything I mentioned above. It's **useful for things like an exchange system**: share a single inventory with players making the exchange.
 
 * [Creating a Shared Context](#creating-a-shared-context)
-* [What happens in a shared context](#what-happens-in-a-shared-context)
+* [`closeForPlayer` and `closeForEveryone`](#what-happens-in-a-shared-context)
 * Known Limitations
 * `onViewerAdded` & `onViewerRemoved`
 
@@ -24,20 +24,17 @@ To create a shared context you need to provide a list of players through ViewFra
 viewFrame.open(MyView.class, list of players);
 ```
 
-## What happens in a shared context
+## `closeForPlayer` and `closeForEveryone` 
 
-Anything you do in a shared context will be propagated to all players linked to it, everything.
+Anything you do in a Shared Context will be propagated to all players linked to it, everything.
 
 For example adding an item, removing an item, an update timer, everything is shared up to the internal implementation of the inventory depending on the platform your view was created on, even closing the context.
 
-```java
-// Closes for everyone and invalidates the context
-context.closeForEveryone();
-```
+Some methods in IF have the suffix "forEveryone" and "forPlayer", this helps you work with shared contexts:
+* `...forPlayer` Closes only to the player that is included in a given event e.g.: if a player clicks in some item and you use this method then this method will affect only this player
+* `...forEveryone` Closes to everyone in the context e.g.: if a player e.g.: if a player clicks in some item and you use this method then this method will afftects all players in the context
 
-If you and to close only for the player of a interaction context use `*ForPlayer` instead.
-
+`closeForPlayer` and `closeForEveryone` are a good example.
 ```java
-// Closes for the player and context is invalidated only if there's no more players on it
-context.closeForPlayer();
+click.closeForEveryone();
 ```
