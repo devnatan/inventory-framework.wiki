@@ -2,7 +2,7 @@ Shared Contexts consists of multiple players sharing the same context, therefore
 
 * [What means "Shared the same Context"]
 * [Creating a Shared Context](#creating-a-shared-context)
-* [`closeForPlayer` and `closeForEveryone`](#what-happens-in-a-shared-context)
+* [`closeForPlayer` and `closeForEveryone`](#closeforplayer-and-closeforeveryone)
 * Known Limitations
 * `onViewerAdded` & `onViewerRemoved`
 
