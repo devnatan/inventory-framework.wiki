@@ -1,4 +1,10 @@
-## Container Modification
+* [Container Properties](#container-properties)
+* [Interaction](#interaction)
+* [Structure Modification](#structure-modification)
+* [Internal Behavior](#internal-behavior)
+* [Extension to External Features](#extension-to-external-features)
+
+## Container Properties
 
 #### `title(String)`
 
@@ -24,8 +30,14 @@ public void onInit(ViewConfigBuilder config) {
 * [`cancelOnPickup()`](#)
 * [`interactionDelay(Duration)`](#)
 
-## Feature Specific
+## Structure Modification
 
 * [`layout(String[])`](#)
+
+## Internal Behavior
+
 * [`transitiveInitialData(boolean)`](#)
+
+## Extension to External Features
+
 * [`scheduleUpdate(Duration)`](#)
