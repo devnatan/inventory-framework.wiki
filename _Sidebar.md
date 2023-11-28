@@ -2,7 +2,7 @@
 
 * [Installation](installation)
 * [Basic Usage](basic-usage)
-* [Configuration](configuration)
+* [Configuration Guide](configuration-guide)
 * [Interaction Handling](Interaction-Handling)
 * [Navigating Between Views](Navigating-Between-Views)
 * [Shared Contexts](Shared-Contexts)
