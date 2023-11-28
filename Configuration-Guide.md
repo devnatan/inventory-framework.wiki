@@ -1,5 +1,5 @@
 * [Container Properties](#container-properties)
-* [Interaction](#interaction)
+* [Affects Player Interaction](#affects-player-interaction)
 * [Structure Modification](#structure-modification)
 * [Internal Behavior](#internal-behavior)
 * [Extension to External Features](#extension-to-external-features)
@@ -22,7 +22,7 @@ public void onInit(ViewConfigBuilder config) {
 * [`maxSize()`](#)
 * [`type(ViewType)`](#)
 
-## Interaction
+## Affects Player Interaction
 
 * [`cancelOnClick()`](#)
 * [`cancelOnDrag()`](#)
