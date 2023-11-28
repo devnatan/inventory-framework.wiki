@@ -1,13 +1,17 @@
 
 ## Table of Contents
 
+| Method | Category | Description |
+|:-|:-|:-|
+| [`title(String)`](#) |
+| [`title(Component)`](#) |
+| [`size(int)`](#)
+| [`maxSize()`](#)
+| [`type(ViewType)`](#) | |
+
 ###### Container Modification
 
-* [`title(String)`](#)
-* [`title(Component)`](#)
-* [`size(int)`](#)
-* [`maxSize()`](#)
-* [`type(ViewType)`](#)
+
 
 ###### Interaction
 
