@@ -1,5 +1,6 @@
 On this page you will learn only the basic functionality of a view.
 
+* [Configuration](#configuration)
 * [Rendering Static Items](#rendering-static-items)
 * [Rendering Dynamic Items](#rendering-dynamic-items)
 * [Registering your Views](#registering-your-views)
