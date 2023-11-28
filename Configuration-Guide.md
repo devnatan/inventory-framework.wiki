@@ -1,4 +1,4 @@
-###### Container Modification
+## Container Modification
 
 * [`title(String)`](#)
 * [`title(Component)`](#)
@@ -6,7 +6,7 @@
 * [`maxSize()`](#)
 * [`type(ViewType)`](#)
 
-###### Interaction
+## Interaction
 
 * [`cancelOnClick()`](#)
 * [`cancelOnDrag()`](#)
@@ -14,7 +14,7 @@
 * [`cancelOnPickup()`](#)
 * [`interactionDelay(Duration)`](#)
 
-###### Feature Specific
+## Feature Specific
 
 * [`layout(String[])`](#)
 * [`transitiveInitialData(boolean)`](#)
