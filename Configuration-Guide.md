@@ -8,7 +8,7 @@
 
 ###### Interaction
 
-[`cancelOnClick()`](#)
+* [`cancelOnClick()`](#)
 * [`cancelOnDrag()`](#)
 * [`cancelOnDrop()`](#)
 * [`cancelOnPickup()`](#)
