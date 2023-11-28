@@ -2,6 +2,8 @@ On this page you will learn only the basic functionality of a view.
 
 * [Rendering Static Items](#rendering-static-items)
 * [Rendering Dynamic Items](#rendering-dynamic-items)
+* [Registering your Views](#registering-your-views)
+* [Opening and Closing](#opening-and-closing)
 
 Let's get started and create a simple view. Create a regular class and extend the `View` class.
 
