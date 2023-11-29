@@ -12,7 +12,7 @@
 
 Changes the initial title of the inventory.
 
-<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/4ed4b82e-de4a-431a-bbbc-9345e423db24" align="right">
+<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/0640f236-9ba3-4af5-b5f3-0c569cda8f5e" align="right">
 
 ```java
 @Override
