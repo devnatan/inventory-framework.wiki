@@ -21,7 +21,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-* [`title(Component)`](#)
+* [`title(net.kyori.adventure.text.Component)`](#)
 * [`size(int)`](#)
 * [`maxSize()`](#)
 * [`type(ViewType)`](#)
