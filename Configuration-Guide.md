@@ -50,7 +50,8 @@ public void onInit(ViewConfigBuilder config) {
 
 #### `maxSize()`
 
-Sets the size of the inventory to the maximum possible, based on the inventoru type.
+Sets the size of the inventory to the maximum possible,\
+based on the inventory type.
 
 <img src="https://github.com/DevNatan/inventory-framework/assets/24600258/4b04d014-066b-4196-ab8c-17bfedb44ce1" alt="Preview" align="right">
 
