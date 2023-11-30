@@ -30,7 +30,8 @@ Changes the initial title of the inventory.
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.title(Component.text("Write something").color(NamedTextColor.BLUE));
+    config.title(Component.text("Write something")
+                    .color(NamedTextColor.BLUE));
 }
 ```
 
