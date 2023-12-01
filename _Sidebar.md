@@ -8,14 +8,12 @@
 * [Shared Contexts](Shared-Contexts)
 * [State Management](State-Management)
 * [Refs API](refs-api)
-
-  ##### Built-In Features
+* Built-In Features
   * [Pagination](Pagination)
   * [Scheduled Updates](scheduled-updates)
   * [Layouts (aka Masks or Patterns)](Layouts)
   * [Dynamic Title Update](dynamic-title-update)
-
-  ##### Extra Features
+* Extra Features
   * [Anvil Input](anvil-input)
 
 ### Developer Guide
