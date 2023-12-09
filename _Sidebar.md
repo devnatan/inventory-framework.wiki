@@ -19,6 +19,7 @@
 ### Developer Guide
 
 * [Creating a Custom Component](creating-a-custom-component)
+* [IntelliJ Tooling Plugin](intellij-tooling-plugin)
 
 ### Technical Details
 
