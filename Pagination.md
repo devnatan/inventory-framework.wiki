@@ -43,7 +43,7 @@ In the `itemFactory` parameter you have access to everything you has: the curren
 <img src="https://user-images.githubusercontent.com/24600258/226114778-b32b5c01-550c-424c-92e3-fb570f8c37db.png" alt="Preview" align="right">
 
 ```java
-private final State<Pagination> paginationState = paginationState(
+final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "Natan", "Michael"),
     (ctx, builder, index, value) -> builder.withItem(createHead(value))
 );
