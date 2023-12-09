@@ -1,4 +1,4 @@
-Pagination is a component that allows you to display a large amount of data in an view by separating it into pages.
+Pagination is a [State](state-management)-component that allows you to display a large amount of data in an view by separating it into pages.
 
 * [Creating Pagination](#creating-a-pagination)
 * [Asynchronous Pagination](#asynchronous-data-source)
