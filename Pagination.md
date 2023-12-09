@@ -1,4 +1,4 @@
-Pagination is a [State](state-management)-component that allows you to display a large amount of data in an view by separating it into pages.
+Pagination is a state-component that allows you to display a large amount of data in an view by separating it into pages.
 
 * [Creating Pagination](#creating-a-pagination)
 * [Asynchronous Pagination](#asynchronous-data-source)
@@ -10,12 +10,12 @@ Pagination is a [State](state-management)-component that allows you to display a
 
 ## Creating Pagination
 
-To create a pagination state you have two essential parameters:
-1. `sourceProvider` will be used to **define the pagination data**, e.g.: a list of things.
-2. `itemFactory` will be used to **create the items that will be displayed** in the view for each paginated element, e.g.: a head of a player.
+To create a pagination you have two essential parameters:
+1. `sourceProvider` to **define the pagination data** e.g.: a list of names.
+2. `itemFactory` to **create the items that will be displayed to the player** in the view for each paginated element e.g.: a head of a player.
 
 Use `paginationState` to create a new static pagination.\
-There are other types of pagination that will be explained later.
+(There are other types of pagination that will be explained later)
 
 ```java
 final State<Pagination> paginationState = paginationState(sourceProvider, itemFactory);
