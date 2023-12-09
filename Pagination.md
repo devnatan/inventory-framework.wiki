@@ -1,8 +1,10 @@
 Pagination is a state-component that allows you to display a large amount of data in an view by separating it into pages.
 
 * [Creating Pagination](#creating-a-pagination)
-* [Asynchronous Pagination](#asynchronous-data-source)
+* [Static, Lazy and Computed Pagination](#static-lazy-and-computed-pagination)
 * [Pagination + Layouts](#pagination--layouts)
+* [Per-Player Data Source](#per-player-data-source)
+* [Asynchronous Pagination](#asynchronous-data-source)
 * [Diving into Pagination](#diving-into-pagination)
 * [Navigation](#navigation)
 * [Handling Page Switch](#handling-page-switch)
@@ -45,9 +47,41 @@ In the `itemFactory` parameter you have access to everything you has: the curren
 ```java
 final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "Natan", "Michael"),
-    (ctx, builder, index, value) -> builder...
+    (ctx, builder, index, value) -> [...]
 );
 ```
+
+## Static, Lazy and Computed Pagination
+
+Paginatio is a state-component that has different types of nature and way of working: statically, lazy or computed. As well as types of state (explained in [State Management](state-management)) that work in exactly the same way.
+
+#### `paginationState`
+
+Pagination is static in nature, the data is provided during initialization and does not have access to the context during its creation, that is, it is not possible to access the context to conditionally create the data to be paginated.
+
+###### Notes
+
+* Data is loaded when the context is created, before rendering phase
+* `update()` has no effect
+
+#### `lazyPaginationState`
+
+###### Notes
+
+* Data is loaded when it is needed. If the pagination component is hidden during the context rendering phase, the data is not loaded, only when the component is shown
+* `update()` has no effect
+
+#### `computedPaginationState`
+
+###### Notes
+
+* Data is loaded when the component is rendered and re-loaded when the component is updated
+* `update()` updates the component thus reloading pagination data
+
+Pagination state to State
+* `paginationState`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`mutableState`](state-management#mutable-state)
+* `lazyPaginationState`     [`lazyState`](state-management#lazy-state)
+* `computedPaginationState` [`computedState`](state-management#computed-state)
 
 ## Pagination + Layouts
 
@@ -127,7 +161,7 @@ private final State<Pagination> paginationState = paginationState(
 );
 ```
 
-## Asynchronous Data Source
+## Asynchronous Pagination
 
 ###### *Asynchronous Pagination is experimental and is not subject to the general compatibility guarantees given for the standard library: the behavior of such API may be changed or the API may be removed completely in any further release.*
 
