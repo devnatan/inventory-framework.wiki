@@ -21,18 +21,16 @@ Use `paginationState` to create a new static pagination.\
 final State<Pagination> paginationState = paginationState(sourceProvider, itemFactory);
 ```
 
-#### Data Source: what will be paginated
+In the example below, our pagination data is a list of player names: Notch, Natan and Michael.
 
-In the example below, our data to be paginated is a list of player names: Notch, Natan and Michael.
-
-The list of players name is provided by the `sourceProvider` parameter and for each name we will display a head provided by the `itemFactory` parameter.
+The list of players name is provided by the `sourceProvider` parameter and for each name we will display a player head item is provided by the `itemFactory` parameter.
 
 <img src="https://user-images.githubusercontent.com/24600258/226113985-8bdd6cb4-4ca5-4b14-9dd4-e9009a5bd424.png" alt="Preview" align="right">
 
 ```java
-private final State<Pagination> paginationState = paginationState(
+final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "Natan", "Michael"),
-    (builder, name) -> builder.withItem(new ItemStack(...))
+    (ctx, builder, index, value) -> builder.withItem(new ItemStack(...))
 );
 ```
 
@@ -40,14 +38,16 @@ private final State<Pagination> paginationState = paginationState(
 
 #### Item Factory: what will be displayed to the player
 
-The second parameter, `itemFactory`, is a `BiConsumer<T, V>` being ***T*** what you will use to define build your item, it has a set of functions like `onClick`, `withItem`, among others. We learned about it in the [Basic Usage](basic-usage). ***V*** is the type of the element that's being paginated, in our case it's `String` that's the player name.
+In the `itemFactory` parameter you have access to everything you has: the current context to get access like `ctx.getPlayer()`; a builder to construct the item instance; the current pagination index of the element being paginated; the value which is the element being paginated, in the case below it is the player's name.
+
+*Builder allows you to use everything we learned earlier in [Basic Usage](basic-usage) page.*
 
 <img src="https://user-images.githubusercontent.com/24600258/226114778-b32b5c01-550c-424c-92e3-fb570f8c37db.png" alt="Preview" align="right">
 
 ```java
 private final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "Natan", "Michael"),
-    (builder, name) -> builder.withItem(createHead(name))
+    (ctx, builder, index, value) -> builder.withItem(createHead(value))
 );
 
 private ItemStack createHead(String name) { ... }
