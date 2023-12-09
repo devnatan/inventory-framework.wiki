@@ -45,10 +45,8 @@ In the `itemFactory` parameter you have access to everything you has: the curren
 ```java
 final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "Natan", "Michael"),
-    (ctx, builder, index, value) -> builder.withItem(createHead(value))
+    (ctx, builder, index, value) -> builder...
 );
-
-private ItemStack createHead(String name) { ... }
 ```
 
 ## Pagination + Layouts
