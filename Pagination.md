@@ -30,13 +30,11 @@ The list of players name is provided by the `sourceProvider` parameter and for e
 ```java
 final State<Pagination> paginationState = paginationState(
     Arrays.asList("Notch", "Natan", "Michael"),
-    (ctx, builder, index, value) -> builder.withItem(new ItemStack(...))
+    [...]
 );
 ```
 
 <br/>
-
-#### Item Factory: what will be displayed to the player
 
 In the `itemFactory` parameter you have access to everything you has: the current context to get access like `ctx.getPlayer()`; a builder to construct the item instance; the current pagination index of the element being paginated; the value which is the element being paginated, in the case below it is the player's name.
 
