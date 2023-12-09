@@ -1,10 +1,6 @@
 Pagination is a component that allows you to display a large amount of data in an view by separating it into pages.
 
-* [Creating a Pagination](#creating-a-pagination)
-* [Data Sources](#data-sources)
-  * [Static Data Source](#static-data-source)
-  * [Lazy Data Source](#lazy-data-source)
-  * [Computed Data Source](#computed-data-source)
+* [Creating Pagination](#creating-a-pagination)
 * [Asynchronous Pagination](#asynchronous-data-source)
 * [Pagination + Layouts](#pagination--layouts)
 * [Diving into Pagination](#diving-into-pagination)
@@ -12,19 +8,20 @@ Pagination is a component that allows you to display a large amount of data in a
 * [Handling Page Switch](#handling-page-switch)
 * [Multiple Paginations](#multiple-paginations)
 
-## Creating a Pagination
+## Creating Pagination
 
 To create a pagination state you have two essential parameters:
-1. `sourceProvider` will be used to define the **pagination data**, e.g.: a list of things.
+1. `sourceProvider` will be used to **define the pagination data**, e.g.: a list of things.
 2. `itemFactory` will be used to **create the items that will be displayed** in the view for each paginated element, e.g.: a head of a player.
 
-Use `paginationState` to create a new Pagination state.
+Use `paginationState` to create a new static pagination.\
+There are other types of pagination that will be explained later.
 
 ```java
-private final State<Pagination> paginationState = paginationState(sourceProvider, itemFactory);
+final State<Pagination> paginationState = paginationState(sourceProvider, itemFactory);
 ```
 
-##### Data Source - what will be paginated
+#### Data Source: what will be paginated
 
 In the example below, our data to be paginated is a list of player names: Notch, Natan and Michael.
 
@@ -41,7 +38,7 @@ private final State<Pagination> paginationState = paginationState(
 
 <br/>
 
-##### Item Factory - how will be displayed to the player
+#### Item Factory: what will be displayed to the player
 
 The second parameter, `itemFactory`, is a `BiConsumer<T, V>` being ***T*** what you will use to define build your item, it has a set of functions like `onClick`, `withItem`, among others. We learned about it in the [Basic Usage](basic-usage). ***V*** is the type of the element that's being paginated, in our case it's `String` that's the player name.
 
