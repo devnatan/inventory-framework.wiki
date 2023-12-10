@@ -6,7 +6,7 @@ Proxy Inventory is a optional feature so you need to include it on your project 
 
 ```groovy
 // build.gradle
-implementation 'me.devnatan:inventory-framework-proxy-inventory:3.0.0'
+implementation 'me.devnatan:inventory-framework-proxy-inventory:<library-version>'
 ```
 
 ## Getting Started
