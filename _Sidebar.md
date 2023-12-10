@@ -15,6 +15,7 @@
   * [Dynamic Title Update](dynamic-title-update)
 * Extra Features
   * [Anvil Input](anvil-input)
+  * [Proxy Inventory](proxy-inventory)
 
 ### Developer Guide
 
