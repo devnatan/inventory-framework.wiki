@@ -19,7 +19,7 @@ Anvil Input is a external feature so you need to include it on your project buil
 
 ```groovy
 // build.gradle
-implementation 'me.devnatan:inventory-framework-anvil-input:3.0.0'
+implementation 'me.devnatan:inventory-framework-anvil-input:<version>'
 ```
 ```java
 import me.devnatan.inventoryframework.AnvilInputFeature.AnvilInput;
