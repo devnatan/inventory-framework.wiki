@@ -309,11 +309,11 @@ public void onFirstRender(RenderContext render) {
     Pagination rightPagination = rightPaginationState.get(render);
 
     // Manipulate "L" pagination navigation
-    render.slot(...).watch(leftPaginationState).onClick(leftPagination::back)
-    render.slot(...).watch(leftPaginationState).onClick(leftPagination::advance)
+    render.slot(...).updateOnStateChange(leftPaginationState).onClick(leftPagination::back)
+    render.slot(...).updateOnStateChange(leftPaginationState).onClick(leftPagination::advance)
 
     // Manipulate "R" pagination navigation
-    render.slot(...).watch(rightPaginationState).onClick(rightPagination::back)
-    render.slot(...).watch(rightPaginationState).onClick(rightPagination::advance)
+    render.slot(...).updateOnStateChange(rightPaginationState).onClick(rightPagination::back)
+    render.slot(...).updateOnStateChange(rightPaginationState).onClick(rightPagination::advance)
 }
 ```
