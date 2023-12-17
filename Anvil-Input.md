@@ -1,4 +1,4 @@
-Anvil Input allows tge developer to process what the player wrote in an anvil's text field.
+Anvil Input allows the developer to process what the player wrote in an anvil's text field.
 
 ###### *Anvil Input is experimental and is not subject to the general compatibility guarantees given for the standard library: the behavior of such API may be changed or the API may be removed completely in any further release.*
 
