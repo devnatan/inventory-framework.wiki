@@ -28,9 +28,7 @@ viewFrame.install(AnvilInputFeature.AnvilInput);
 
 ## Introduction
 
-Anvil Input feature is often used for "searching something", it integrates very well with other feature and having it implemented in the Inventory Framework ecosystem is incredible because you can integrate it with cool things like [Context Flows](havigating-between-views#creating-flows-with-back-and-onresume) without having to write extra code for it.
-
-
+Anvil Input feature is often used for "searching something"-like views, it integrates very well with other features like [Context Flows](havigating-between-views#creating-flows-with-back-and-onresume) without having to write extra code for it.
 
 Now you know everything!! Lets get started 🚀
 
