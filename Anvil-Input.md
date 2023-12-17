@@ -13,6 +13,17 @@ Anvil Input is a feature that allows you to process what the player wrote in an 
 
 ###### *Anvil Input is experimental and is not subject to the general compatibility guarantees given for the standard library: the behavior of such API may be changed or the API may be removed completely in any further release.*
 
+## Versions Compatibility
+
+| Server version   | Minimum IF version | Status            |
+|------------------|--------------------|-------------------|
+| 1.8-1.19         |                    | ⚠️ Not tested     |
+| 1.20             | v3.0.0             | ✅ Supported      |
+| 1.20.2           | v3.0.3             | ✅ Supported      |
+
+
+###### *Anvil Input is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent. See the Versions Compatibility table to know if it will work on your server.*
+
 ## Installation
 
 Anvil Input is a external feature so you need to include it on your project build file and install it in your ViewFrame in order to be able to use it.
@@ -26,16 +37,6 @@ import me.devnatan.inventoryframework.AnvilInputFeature.AnvilInput;
 
 viewFrame.install(AnvilInput);
 ```
-
-## Versions Compatibility
-
-| Server version   | Minimum IF version | Status            |
-|------------------|--------------------|-------------------|
-| 1.8-1.19         |                    | ⚠️ Not tested     |
-| 1.20             | v3.0.0             | ✅ Supported      |
-| 1.20.2           | v3.0.3             | ✅ Supported      |
-
-###### *Anvil Input is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent. See the Versions Compatibility table to know if it will work on your server.*
 
 ## Introduction
 
