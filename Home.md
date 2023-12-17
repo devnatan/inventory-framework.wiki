@@ -25,14 +25,15 @@ If there's any issue with a different minecraft version, please report it in
 Here is the compatibility table, see if your version is compatible before trying to use this library.\
 (This table doesn't apply to Protocol-Level Integrations)
 
-| MC version   | Minimum IF version | Status         |
-|--------------|--------------------|----------------|
-| 1.8          | v1.0               | ✅ Supported  |
-| 1.9          | v2.4.0             | ✅ Supported  |
-| 1.10–1.18    | v2.5.0             | ✅ Supported  |
+| MC version   | Minimum IF version | Status       |
+|--------------|--------------------|--------------|
+| 1.8          | v1.0               | ✅ Supported |
+| 1.9          | v2.4.0             | ✅ Supported |
+| 1.10–1.18    | v2.5.0             | ✅ Supported |
 | 1.19         | v2.5.4-rc.1        | ✅ Supported |
 | 1.20         | v3.0.0-EAP         | ✅ Supported |
 | 1.20.2       | v3.0.3             | ✅ Supported |
+| 1.20.4       | v3.1.0             | ✅ Supported |
 
 ## Third-Party
 IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible,
