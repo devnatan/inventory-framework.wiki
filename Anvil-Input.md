@@ -1,16 +1,5 @@
 Anvil Input is a feature that allows you to process what the player wrote in an anvil's text field.
 
-* [Installation](#installation)
-* [Versions Compatibility](#versions-compatibility)
-* [Introduction](#introduction)
-* [Getting Stated](#getting-started)
-  * Input Retrieval and Update
-  * Local Configuration
-  * Handling Input Change
-  * Global Configuration
-* Creating a "Search something" with Anvil Input
-* [Technical Details](#technical-details)
-
 ###### *Anvil Input is experimental and is not subject to the general compatibility guarantees given for the standard library: the behavior of such API may be changed or the API may be removed completely in any further release.*
 
 ## Versions Compatibility
