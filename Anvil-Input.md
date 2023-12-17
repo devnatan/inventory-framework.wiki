@@ -15,12 +15,14 @@ Anvil Input allows tge developer to process what the player wrote in an anvil's 
 
 ## Installation
 
-Anvil Input is a external feature so you need to include it on your project build file and install it in your ViewFrame in order to be able to use it.
+Anvil Input is a external feature so you need to include it on your project build file
 
 ```groovy
 // build.gradle
 implementation 'me.devnatan:inventory-framework-anvil-input:<version>'
 ```
+
+And install it in your ViewFrame in order to be able to use it
 ```java
 import me.devnatan.inventoryframework.AnvilInputFeature.AnvilInput;
 
