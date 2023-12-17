@@ -14,7 +14,7 @@ Here you'll learn about how IF works internally and how to use it in your projec
 * [Releases](https://github.com/DevNatan/inventory-framework/releases)
 
 ## Help & Community
-* [Issue Track](https://github.com/DevNatan/inventory-framework)
+* [Issue Track](https://github.com/DevNatan/inventory-framework/issues)
 * `devnatan` on Discord
 
 ## Versions Compatibility
