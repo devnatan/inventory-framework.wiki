@@ -9,7 +9,7 @@ Anvil Input allows the developer to process what the player wrote in an anvil's 
 | 1.8-1.19         |                    | ⚠️ Not tested     |
 | 1.20             | v3.0.0             | ✅ Supported      |
 | 1.20.2           | v3.0.3             | ✅ Supported      |
-| 1.20.4.          |                    | :x: Not supported (see [#620](https://github.com/DevNatan/inventory-framework/pull/620)) |
+| 1.20.4           |                    | :x: Not supported yet (see [#620](https://github.com/DevNatan/inventory-framework/pull/620)) |
 
 
 ###### *Anvil Input is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent. See the Versions Compatibility table to know if it will work on your server.*
