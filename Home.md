@@ -33,7 +33,7 @@ Here is the compatibility table, see if your version is compatible before trying
 | 1.19         | v2.5.4-rc.1        | ✅ Supported |
 | 1.20         | v3.0.0-EAP         | ✅ Supported |
 | 1.20.2       | v3.0.3             | ✅ Supported |
-| 1.20.4       | v3.1.0             | ✅ Supported |
+| 1.20.4       |                    | :x: Not supported |
 
 ## Third-Party
 IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible,
