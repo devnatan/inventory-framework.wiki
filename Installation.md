@@ -1,4 +1,4 @@
-Inventory Framework releases are published on Maven Central repository.
+Inventory Framework releases are published on Maven Central repository
 ```groovy
 repositories {
     mavenCentral()
