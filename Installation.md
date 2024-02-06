@@ -1,4 +1,4 @@
-Inventory Framework is published on Maven Central repository.
+Inventory Framework releases are published on Maven Central repository.
 ```groovy
 repositories {
     mavenCentral()
@@ -6,6 +6,14 @@ repositories {
 
 dependencies {
     implementation 'me.devnatan:inventory-framework-platform-bukkit:3.1.0-rc'
+}
+```
+
+Inventory Framework development builds are published on Maven Central Snapshots Repository
+
+```groovy
+repositories {
+    maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
 }
 ```
 
