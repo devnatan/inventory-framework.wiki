@@ -8,7 +8,7 @@ The Dynamic Title Update feature allows the developer to change the title of a v
 | 1.9-1.16         | v2.4.0             | ✅ Supported     |
 | 1.17–1.18        | v3.0.0             | ✅ Supported     |
 | 1.19             | v3.0.0-rc.2        | ✅ Supported     |
-| 1.20.+           | v3.0.2             | ✅ Supported     |
+| 1.20             | v3.0.2             | ✅ Supported     |
 | 1.20.4           | v3.1.0             | ✅ Supported     |
 
 ###### *Dynamic Title Update is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent. See the Versions Compatibility table to know if it will work on your server.*
