@@ -15,7 +15,7 @@ Here you'll learn about how IF works internally and how to use it in your projec
 
 ## Help & Community
 * [Issue Tracker](https://github.com/DevNatan/inventory-framework/issues)
-* `devnatan` on Discord
+* `dev.natan` on Discord
 
 ## Versions Compatibility
 Currently, we should support any Minecraft Server versions due to its compatibility with Bukkit.
