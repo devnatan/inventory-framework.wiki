@@ -1,5 +1,4 @@
 ### User Guide
-
 * [Installation](installation)
 * [Basic Usage](basic-usage)
 * [Configuration Guide](configuration-guide)
