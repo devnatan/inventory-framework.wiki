@@ -2,13 +2,13 @@
 * [Installation](installation)
 * [Basic Usage](basic-usage)
 * [Configuration Guide](configuration-guide)
-* [Interaction Handling](Interaction-Handling)
-* [Navigating Between Views](Navigating-Between-Views)
-* [Shared Contexts](Shared-Contexts)
-* [State Management](State-Management)
+* [Interaction Handling](interaction-handling)
+* [Navigating Between Views](navigating-between-views)
+* [Shared Contexts](shared-contexts)
+* [State Management](state-management)
 * [Refs API](refs-api)
 * Built-In Features
-  * [Pagination](Pagination)
+  * [Pagination](pagination)
   * [Scheduled Updates](scheduled-updates)
   * [Layouts (aka Masks or Patterns)](layouts)
   * [Dynamic Title Update](dynamic-title-update)
@@ -19,8 +19,8 @@
 
 ### Technical Details
 
-* [Protocol-Level Integrations](Protocol-Level-Integrations)
+* [Protocol-Level Integrations](protocol-level-integrations)
 
 ### Code Samples
 
-* [Counter](Code-Samples#Counter)
+* [Counter](code-samples#Counter)
