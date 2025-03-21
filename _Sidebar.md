@@ -10,13 +10,12 @@
 * Built-In Features
   * [Pagination](Pagination)
   * [Scheduled Updates](scheduled-updates)
-  * [Layouts (aka Masks or Patterns)](Layouts)
+  * [Layouts (aka Masks or Patterns)](layouts)
   * [Dynamic Title Update](dynamic-title-update)
+  * [Endless Contexts](endless-contexts)
 * Extra Features
   * [Anvil Input](anvil-input)
   * [Proxy Inventory](proxy-inventory)
-* [Creating a Custom Component](creating-a-custom-component)
-* [IntelliJ Tooling Plugin](intellij-tooling-plugin)
 
 ### Technical Details
 
