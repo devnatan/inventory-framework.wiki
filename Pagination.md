@@ -1,7 +1,7 @@
 Pagination is a state-component that allows you to display a large amount of data in an view by separating it into pages.
 
 * [Creating Pagination](#creating-a-pagination)
-* [Static, Lazy and Computed Pagination](#static-lazy-and-computed-pagination)
+* [Behaviors](#behaviors)
 * [Asynchronous Pagination](#asynchronous-data-source)
 * [Pagination + Layouts](#pagination--layouts)
 * [Diving into Pagination](#diving-into-pagination)
@@ -50,58 +50,16 @@ final State<Pagination> paginationState = paginationState(
 );
 ```
 
-## Static, Lazy and Computed Pagination
+## Behaviors
 
 Pagination is a state-component that has different types of nature and way of working: statically, lazy or computed. As well as types of state (explained in [State Management](state-management)) that work in exactly the same way.
 
-#### `paginationState`
+Each type of pagination behave in a different way.
+* **Static**: data is loaded once the state is **created**. State creation happens when you use `state(...)` in view class top-level.
+* **Lazy**: data is loaded once the state is initialized. State initialization happens when a player opens the view inventory, that data is used for the entirety of the context lifetime, that means, while the player inventory stills open.
+* **Computed**: data is loaded in each inventory render. Inventory render happens when a player opens the view inventory and each time the view is updated.
 
-Pagination is static in nature, the data is provided during initialization and does not have access to the context during its creation, that is, it is not possible to access the context to conditionally create the data to be paginated.
-
-```java
-public final <T> State<Pagination> paginationState(
-    List<? super T>! sourceProvider,
-    PaginationValueConsumer<[...], T>! elementFactory
-);
-```
-
-###### Notes
-
-* Data is loaded when the context is created, before rendering phase
-* `update()` has no effect
-
-#### `lazyPaginationState`
-
-```java
-<T> State<Pagination> lazyPaginationState(
-    Function<[...], List<? super T>!>! sourceProvider,
-    PaginationValueConsumer<[...], T>! elementFactory
-);
-```
-
-###### Notes
-
-* Data is loaded when it is needed. If the pagination component is hidden during the context rendering phase, the data is not loaded, only when the component is shown
-* `update()` has no effect
-
-#### `computedPaginationState`
-
-```java
-<T> State<Pagination> computedPaginationState(
-    Function<[...], List<? super T>!>! sourceProvider,
-    PaginationValueConsumer<[...], T>! elementFactory
-);
-```
-
-###### Notes
-
-* Data is loaded when the component is rendered and re-loaded when the component is updated
-* `update()` updates the component thus reloading pagination data
-
-Pagination state to State
-* `paginationState`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[`mutableState`](state-management#mutable-state)
-* `lazyPaginationState`     [`lazyState`](state-management#lazy-state)
-* `computedPaginationState` [`computedState`](state-management#computed-state)
+Async pagination is the exactly same as all of the types above but with a difference that is waits a CompletableFuture to complete to get the data to render the inventory. So everything that I explained happens only when a CompletableFuture, supplied by the user, completes.
 
 ## Asynchronous Pagination
 
