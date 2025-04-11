@@ -1,6 +1,6 @@
 Welcome to the inventory-framework wiki!
 
-Inventory Framework is a Bukkit Inventory API framework that allows you to create custom inventories
+Inventory Framework is a Minecraft Inventory API framework that allows you to create custom inventories
 with varied interaction treatments that would be almost impossible to create manually by the developer.
 
 Here you'll learn about how IF works internally and how to use it in your projects.
@@ -28,14 +28,20 @@ Here is the compatibility table, see if your version is compatible before trying
 
 | MC version   | Minimum IF version | Status       |
 |--------------|--------------------|--------------|
-| 1.8          | v1.0               | ✅ Supported |
-| 1.9          | v2.4.0             | ✅ Supported |
-| 1.10–1.18    | v2.5.0             | ✅ Supported |
+| 1.8          | v1.x               | ✅ Supported |
+| 1.9          | v2.4.x             | ✅ Supported |
+| 1.10–1.18    | v2.5.x             | ✅ Supported |
 | 1.19         | v2.5.4-rc.1        | ✅ Supported |
 | 1.20         | v3.0.0-EAP         | ✅ Supported |
 | 1.20.2       | v3.0.3             | ✅ Supported |
 | 1.20.4       | v3.1.0-beta        | ✅ Supported |
-| 1.21.*       | 3.2.0              | ✅ Supported |
+| 1.21.*       | v3.2.0              | ✅ Supported |
+
+| Software   | Minimum IF version | Status       |
+|--------------|--------------------|--------------|
+| Bukkit   | v1.x | ✅ Supported | 
+| Paper   | v2.x | ✅ Supported | 
+| Minestom | v3.3.0   | ✅ Supported |
 
 ## Third-Party
 IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible,
