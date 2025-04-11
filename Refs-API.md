@@ -6,7 +6,7 @@ Refs API allows you to assign a reference to a component in a context, that is a
 
 ## Introduction
 
-Refs API is a very simple API that creates a link to a component. A common use case of Refs API is: I have a component X in my view, specified in `onRender` and I want to update it on some other handler like `onClick`, how do I do it?
+Refs API is a very simple API that creates a link to a component. A common use case of Refs API is: I have a component X in my view, specified in `onRender` and I want to update it on some other handler like `onClick`, how do I do it? Let's see!
 
 ```java
 abstract class PlatformView {
