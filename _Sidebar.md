@@ -1,12 +1,12 @@
 ### User Guide
 * [Installation](installation)
-* Learn
+* Introduction
   * [Basic Usage](basic-usage)
   * [State Management](state-management)
   * [Configuration Guide](configuration-guide)
   * [Interaction Handling](interaction-handling)
   * [Navigating Between Views](navigating-between-views)
-* Advanced
+* Advanced Usage
   * [Shared Contexts](shared-contexts)
   * [Refs API](refs-api)
 * Built-In Features
