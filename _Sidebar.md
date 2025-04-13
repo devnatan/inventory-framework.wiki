@@ -2,8 +2,8 @@
 * [Installation](installation)
 * Introduction
   * [Basic Usage](basic-usage)
-  * [State Management](state-management)
   * [Configuration Guide](configuration-guide)
+  * [State Management](state-management)
   * [Interaction Handling](interaction-handling)
   * [Navigating Between Views](navigating-between-views)
 * Advanced Usage
