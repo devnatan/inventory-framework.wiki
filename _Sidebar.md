@@ -17,7 +17,7 @@
   * [Endless Contexts](endless-contexts)
 * Extra Features
   * [Anvil Input](anvil-input)
-  * [Proxy Inventory](proxy-inventory)
+  * Proxy Inventory
 
 ### Technical Details
 
