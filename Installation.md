@@ -1,18 +1,12 @@
-Inventory Framework releases are published on Maven Central repository
+Inventory Framework releases are published on Maven Central repository and development builds are published on Maven Central Snapshots Repository
 ```groovy
 repositories {
-    mavenCentral()
+    mavenCentral() // for releases
+    maven { url 'https://oss.sonatype.org/content/repositories/snapshots' } // for development builds
 }
 ```
 
-Development builds are published on Maven Central Snapshots Repository
-
-```groovy
-repositories {
-    maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
-}
-```
-
+## Platforms
 ### Bukkit
 ```groovy
 dependencies {
