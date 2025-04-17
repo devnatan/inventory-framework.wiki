@@ -3,13 +3,9 @@ Inventory Framework releases are published on Maven Central repository
 repositories {
     mavenCentral()
 }
-
-dependencies {
-    implementation 'me.devnatan:inventory-framework-platform-bukkit:3.2.0'
-}
 ```
 
-Inventory Framework development builds are published on Maven Central Snapshots Repository
+Development builds are published on Maven Central Snapshots Repository
 
 ```groovy
 repositories {
@@ -17,12 +13,25 @@ repositories {
 }
 ```
 
-**PaperSpigot with Kyori's Adventure support**
+### Bukkit
+```groovy
+dependencies {
+    implementation 'me.devnatan:inventory-framework-platform-bukkit:3.3.5'
+}
+```
 
+### Paper
+Includes with Kyori's Adventure support on inventory titles.\
 Only needed if you use Inventory Framework as a shaded library in your project.
 
 ```groovy
-implementation 'me.devnatan:inventory-framework-platform-paper:3.2.0'
+implementation 'me.devnatan:inventory-framework-platform-paper:3.3.5'
+```
+
+### Minestom
+
+```groovy
+implementation 'me.devnatan:inventory-framework-platform-minestom:3.3.5'
 ```
 
 </td>
