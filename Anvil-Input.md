@@ -6,7 +6,7 @@ Anvil Input allows the developer to process what the player wrote in an anvil's 
 
 | Server version   | Minimum IF version | Status            |
 |------------------|--------------------|-------------------|
-| 1.8-1.19         |                    | ⚠️ Not tested     |
+| 1.8–1.19         |                    | ⚠️ Not tested     |
 | 1.20             | v3.0.0             | ✅ Supported      |
 | 1.20.2           | v3.0.3             | ✅ Supported      |
 | 1.20.4           | v3.1.0             | ✅ Supported      |
