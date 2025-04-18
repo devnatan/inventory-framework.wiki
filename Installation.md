@@ -59,7 +59,7 @@ In this example we will use the [Anvil Input](anvil-input) feature.
 1. Include the dependency on your project.
 ```java
 dependencies {
-    implementation 'me.devnatan:inventory-framework-anvil-input:3.2.0'
+    implementation 'me.devnatan:inventory-framework-anvil-input:3.3.5'
 }
 ```
 
