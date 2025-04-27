@@ -1,4 +1,4 @@
-Inventory Framework releases are published on Maven Central repository] and development builds are published on Maven Central Snapshots Repository
+Inventory Framework releases are published on Maven Central repository] and development builds are published on Maven Central Snapshots Repository. [Click here to see the latest and all available versions](https://central.sonatype.com/artifact/me.devnatan/inventory-framework-api/versions).
 ```groovy
 repositories {
     mavenCentral() // for releases
