@@ -1,5 +1,7 @@
 Welcome to the inventory-framework wiki!
 
+Looking for Gradle, version or something like that? Go to [Installation](Installation) page!
+
 ## Resources
 
 * [Software Compatibility Table](#software-compatibility-table)
