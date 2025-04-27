@@ -2,7 +2,7 @@ States are a data manipulation feature used to **store data from a context** or 
 In practical words it's an map with a key and value with types.
 
 * [Introduction](#introduction)
-* [Getting Started](#getting-started)
+* [Types of State](#getting-started)
   * [`state`](#state)
   * [`mutableState`](#mutableState)
   * [`mutableIntState`](#mutableIntState)
