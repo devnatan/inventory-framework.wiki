@@ -1,4 +1,4 @@
-Inventory Framework releases [are published on Maven Central repository](https://central.sonatype.com/search?q=inventory-framework&namespace=me.devnatan) and development builds are published on Maven Central Snapshots Repository
+Inventory Framework releases are published on Maven Central repository] and development builds are published on Maven Central Snapshots Repository
 ```groovy
 repositories {
     mavenCentral() // for releases
@@ -6,11 +6,22 @@ repositories {
 }
 ```
 
-## Platforms
+---
+
+## Table of Contents
+
+* [Platform](#platforms)
+  * [Bukkit](#bukkit)
+  * [Paper](#paper)
+  * [Minestom](#minestom)
+  * [Folia](#folia)
+* [Preventing Library Conflicts](#preventing-library-conflicts)
+* [Integration with External Features](#integration-with-external-features)
+
 ### Bukkit
 ```groovy
 dependencies {
-    implementation 'me.devnatan:inventory-framework-platform-bukkit:3.3.5'
+    implementation 'me.devnatan:inventory-framework-platform-bukkit:<latest-version>'
 }
 ```
 
@@ -19,13 +30,22 @@ Includes with Kyori's Adventure support on inventory titles.\
 Only needed if you use Inventory Framework as a shaded library in your project.
 
 ```groovy
-implementation 'me.devnatan:inventory-framework-platform-paper:3.3.5'
+implementation 'me.devnatan:inventory-framework-platform-paper:<version>'
 ```
 
 ### Minestom
 
+Available since Inventory Framework v3.3.0.
 ```groovy
-implementation 'me.devnatan:inventory-framework-platform-minestom:3.3.5'
+implementation 'me.devnatan:inventory-framework-platform-minestom:<version>'
+```
+
+### Folia
+
+Available since Inventory Framework v3.5.0.
+
+```groovy
+implementation 'me.devnatan:inventory-framework-platform-folia:<version>'
 ```
 
 </td>
@@ -59,7 +79,7 @@ In this example we will use the [Anvil Input](anvil-input) feature.
 1. Include the dependency on your project.
 ```java
 dependencies {
-    implementation 'me.devnatan:inventory-framework-anvil-input:3.3.5'
+    implementation 'me.devnatan:inventory-framework-anvil-input:<version>'
 }
 ```
 
