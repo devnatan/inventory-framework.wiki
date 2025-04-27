@@ -17,6 +17,7 @@ Looking for Gradle, version or something like that? Go to [Installation](Install
 | Bukkit   | v1.x | ✅ Supported | 
 | Paper   | v2.x | ✅ Supported | 
 | Minestom | v3.3.0   | ✅ Supported |
+| Folia | v3.5.0 | :x: Not supported |
 
 ## Versions Compatibility Table
 
