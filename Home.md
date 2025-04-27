@@ -6,10 +6,13 @@ Welcome to the inventory-framework wiki!
 * [Code Samples](Code-Samples)
 * [Releases](https://github.com/DevNatan/inventory-framework/releases)
 
-## Help & Community
-* [Issue Tracker](https://github.com/DevNatan/inventory-framework/issues)
-* My personal Discord `dev.natan` ([click to send friend request](https://discord.com/users/1275209324377145416))
-* We are on [PaperMC Discord at #paper-dev](https://discord.com/invite/papermc) as well
+## Software Compatibility Table
+
+| Software   | Minimum IF version | Status       |
+|--------------|--------------------|--------------|
+| Bukkit   | v1.x | ✅ Supported | 
+| Paper   | v2.x | ✅ Supported | 
+| Minestom | v3.3.0   | ✅ Supported |
 
 ## Versions Compatibility
 Currently, we should support any Minecraft Server versions due to its compatibility with Bukkit.
@@ -30,28 +33,21 @@ Here is the compatibility table, see if your version is compatible before trying
 | 1.20.4       | v3.1.0-beta        | ✅ Supported |
 | 1.21.*       | v3.2.0              | ✅ Supported |
 
-| Software   | Minimum IF version | Status       |
-|--------------|--------------------|--------------|
-| Bukkit   | v1.x | ✅ Supported | 
-| Paper   | v2.x | ✅ Supported | 
-| Minestom | v3.3.0   | ✅ Supported |
-
 ## Third-Party
+
 IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible,
 see the list of [third-party libraries](https://github.com/DevNatan/inventory-framework/blob/main/THIRDPARTY.md) and their licenses used in the project.
 
 ## Local Development
-You will need to have **Java Development Kit (JDK) v17**
-and **Kotlin SDK** if you are going to develop in the Kotlin module.
 
-Clone the project repository
+The required JDK depends on which platform you will develop.\
+Minimum requirement is JDK 21 but Inventory Framework souce is written in Language Level 8!
+
+Install **Kotlin SDK** if you are going to develop in Kotlin source sets (available in all modules).
+
+To get started, clone the project repository
 ```
 git clone https://github.com/DevNatan/inventory-framework
-```
-
-Run code format checks and see if the tests are passing
-```
-./gradlew check
 ```
 
 Publish this to your local repository to use in your projects
@@ -63,3 +59,15 @@ Create an executable plugin for all supported platforms
 ```
 ./gradlew shadowJar
 ```
+
+Before creating a PR, check if everything is OK with lint, javadoc and build!\
+Run `./gradlew lint` to format code and `./gradlew build` to run checks!
+```
+./gradlew lint build
+```
+
+## Help & Community
+
+* [Issue Tracker](https://github.com/DevNatan/inventory-framework/issues)
+* My personal Discord `dev.natan` ([click to send friend request](https://discord.com/users/1275209324377145416))
+* We are on [PaperMC Discord at #paper-dev](https://discord.com/invite/papermc) as well
