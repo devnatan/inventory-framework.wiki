@@ -10,8 +10,8 @@ Anvil Input allows the developer to process what the player wrote in an anvil's 
 | 1.20             | v3.0.0             | ✅ Supported      |
 | 1.20.2           | v3.0.3             | ✅ Supported      |
 | 1.20.4           | v3.1.0             | ✅ Supported      |
-| 1.21             | v3.2.0             | ✅ Supported      |
-| 1.21.4           | v3.3.1             | ✅ Supported      |
+| 1.21.x           | v3.2.0             | ✅ Supported      |
+| 1.21.4,  1.21.5  | v3.3.1             | ✅ Supported      |
 
 ###### *Anvil Input is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent. See the Versions Compatibility table to know if it will work on your server.*
 
