@@ -10,13 +10,17 @@ repositories {
 
 ## Table of Contents
 
-* [Platform](#platforms)
+* [Available Platforms](#available-platforms)
   * [Bukkit](#bukkit)
   * [Paper](#paper)
   * [Minestom](#minestom)
   * [Folia](#folia)
 * [Preventing Library Conflicts](#preventing-library-conflicts)
 * [Integration with External Features](#integration-with-external-features)
+
+## Available Platforms
+
+Inventory Framework is available in a per-platform basis with each platform having its own exclusive features like Paper with Kyori's Adventure Components so you need to import them accordingly.
 
 ### Bukkit
 ```groovy
