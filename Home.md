@@ -37,7 +37,7 @@ Here is the compatibility table, see if your version is compatible before trying
 | 1.20         | v3.0.0-EAP         | ✅ Supported |
 | 1.20.2       | v3.0.3             | ✅ Supported |
 | 1.20.4       | v3.1.0-beta        | ✅ Supported |
-| 1.21.*       | v3.2.0              | ✅ Supported |
+| 1.21.x       | v3.2.0              | ✅ Supported |
 | 1.21.5       | v3.3.0              | ✅ Supported |
 
 ## About Third-Party
