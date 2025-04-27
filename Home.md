@@ -1,6 +1,15 @@
 Welcome to the inventory-framework wiki!
 
 ## Resources
+
+* [Software Compatibility Table](#software-compatibility-table)
+* [Versions Compatibility Table](#versions-compatibility-table)
+* [Local Development](#local-development)
+* [About Third Party Libraries](#about-third-party-libraries)
+* [Help & Community](#help-&-community)
+
+## Developer Guide
+
 * [Installation](Installation)
 * [Basic Usage](Basic-Usage)
 * [Code Samples](Code-Samples)
@@ -14,7 +23,8 @@ Welcome to the inventory-framework wiki!
 | Paper   | v2.x | ✅ Supported | 
 | Minestom | v3.3.0   | ✅ Supported |
 
-## Versions Compatibility
+## Versions Compatibility Table
+
 Currently, we should support any Minecraft Server versions due to its compatibility with Bukkit.
 If there's any issue with a different minecraft version, please report it in
 [Issue Reporting](https://github.com/DevNatan/inventory-framework/issues) section.
@@ -33,14 +43,13 @@ Here is the compatibility table, see if your version is compatible before trying
 | 1.20.4       | v3.1.0-beta        | ✅ Supported |
 | 1.21.*       | v3.2.0              | ✅ Supported |
 
-## Third-Party
+## About Third-Party
 
 IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible,
 see the list of [third-party libraries](https://github.com/DevNatan/inventory-framework/blob/main/THIRDPARTY.md) and their licenses used in the project.
 
 ## Local Development
 
-The required JDK depends on which platform you will develop.\
 Minimum requirement is JDK 21 but Inventory Framework souce is written in Language Level 8!
 
 Install **Kotlin SDK** if you are going to develop in Kotlin source sets (available in all modules).
