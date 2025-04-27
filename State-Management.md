@@ -1,5 +1,21 @@
 States are a data manipulation feature used to **store data from a context** or a **store data for specific viewer (a.k.a. player) in a context**.
-In practical words it's an in-context map with a key and value, but, InventoryFramework created types for it.
+In practical words it's an map with a key and value with types.
+
+* [Introduction](#introduction)
+* [Getting Started](#getting-started)
+  * [`state`](#state)
+  * [`mutableState`](#mutableState)
+  * [`mutableIntState`](#mutableIntState)
+  * [`initialState`](#initialState)
+  * [`lazyState`](#lazyState)
+  * [`computedState`](#computedState)
+  * [`timerState`](#timerState)
+* [Real World Cases](#real-world-cases)
+  * [User Profile](#user-profile)
+
+## Introduction
+
+
 
 **Let's imagine a usage scenario**
 
@@ -163,100 +179,3 @@ viewFrame.open(
     ImmutableMap.of(SOME_ID, "github")
 );
 ```
-
-## Migrating from `get/set` to states
-
-All `context.get`s have been replaced by states, so you will no longer use the context as the source of the state, but rather as a reference to it.
-
-Keep in mind that there are two variations of state: mutable and immutable, by default all states are immutable, and mutable states are explicitly defined by the prefix `Mutable`.
-
-<table>
-<thead>
-<th>Before</th>
-<th>After</th>
-</thead>
-<tbody>
-<tr>
-<td>
-
-```java
-context.get<Integer>("my-awesome-context-key");
-```
-
-</td>
-<td>
-
-```java
-State<Int> myAwesomeState = mutableState(0);
-myAwesomeState.get(context);
-```
-
-</td>
-</tr>
-</tbody>
-</table>
-
-For initial values, set during view opening for a player were replaced by `initialState`.
-
-The examples below using strings as keys are only supported due to backwards compatibility. It is **not recommended to usekeys** as a way to get the initial state, use a typed value instead.
-
-<table>
-<thead>
-<th>Before</th>
-<th>After</th>
-</thead>
-<tbody>
-<tr>
-<td>
-
-```java
-context.get<User>("user");
-```
-
-</td>
-<td>
-
-```java
-State<User> userState = initialState("user");
-userState.get(context);
-```
-
-</td>
-</tr>
-</tbody>
-</table>
-
-You can pass an entire object now.
-
-<table>
-<thead>
-<th>Before</th>
-<th>After</th>
-</thead>
-<tbody>
-<tr>
-<td>
-
-```java
-context.get<User>("user");
-```
-
-</td>
-<td>
-
-```java
-State<User> userState = initialState();
-userState.get(context);
-```
-```java
-viewFrame.open(MyView.class, player, user);
-```
-
-</td>
-</tr>
-</tbody>
-</table>
-
-## Next Topics
-You handle the data very well, congratulations! Now it is necessary to improve the player experience.\
-Organize your view using [Pagination](Pagination).
