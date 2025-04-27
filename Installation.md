@@ -25,11 +25,12 @@ Inventory Framework is available in a per-platform basis with each platform havi
 ### Bukkit
 ```groovy
 dependencies {
-    implementation 'me.devnatan:inventory-framework-platform-bukkit:<latest-version>'
+    implementation 'me.devnatan:inventory-framework-platform-bukkit:<version>'
 }
 ```
 
 ### Paper
+
 Includes with Kyori's Adventure support on inventory titles.\
 Only needed if you use Inventory Framework as a shaded library in your project.
 
