@@ -8,13 +8,6 @@ Welcome to the inventory-framework wiki!
 * [About Third Party Libraries](#about-third-party-libraries)
 * [Help & Community](#help-&-community)
 
-## Developer Guide
-
-* [Installation](Installation)
-* [Basic Usage](Basic-Usage)
-* [Code Samples](Code-Samples)
-* [Releases](https://github.com/DevNatan/inventory-framework/releases)
-
 ## Software Compatibility Table
 
 | Software   | Minimum IF version | Status       |
