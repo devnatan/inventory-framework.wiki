@@ -23,6 +23,8 @@ repositories {
 
 ## Available Platforms
 
+[![Maven Central](https://img.shields.io/maven-central/v/me.devnatan/inventory-framework-api)](https://github.com/DevNatan/inventory-framework/wiki/Installation)
+
 Inventory Framework is available in a per-platform basis with each platform having its own exclusive features like Paper with Kyori's Adventure Components so you need to import them accordingly.
 
 ### Bukkit
