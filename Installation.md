@@ -1,6 +1,7 @@
-Releases are published on Maven Central repository and development builds are published on Maven Central Snapshots Repository. [Click here to see the latest and all available versions](https://central.sonatype.com/artifact/me.devnatan/inventory-framework-api/versions).
+Releases are published on Maven Central repository and development builds are published on Maven Central Snapshots Repository.
 
-Inventory Framework is Java 1.8 source compatible.
+Latest version: [![Maven Central](https://img.shields.io/maven-central/v/me.devnatan/inventory-framework-api)](https://github.com/DevNatan/inventory-framework/wiki/Installation)\
+[Click here to see the latest and all available versions](https://central.sonatype.com/artifact/me.devnatan/inventory-framework-api/versions).
 
 ```groovy
 repositories {
@@ -23,11 +24,10 @@ repositories {
 
 ## Available Platforms
 
-[![Maven Central](https://img.shields.io/maven-central/v/me.devnatan/inventory-framework-api)](https://github.com/DevNatan/inventory-framework/wiki/Installation)
-
 Inventory Framework is available in a per-platform basis with each platform having its own exclusive features like Paper with Kyori's Adventure Components so you need to import them accordingly.
 
 ### Bukkit
+
 ```groovy
 dependencies {
     implementation 'me.devnatan:inventory-framework-platform-bukkit:<version>'
@@ -39,6 +39,7 @@ dependencies {
 Includes with Kyori's Adventure support on inventory titles.\
 Only needed if you use Inventory Framework as a shaded library in your project.
 
+
 ```groovy
 implementation 'me.devnatan:inventory-framework-platform-paper:<version>'
 ```
@@ -46,13 +47,15 @@ implementation 'me.devnatan:inventory-framework-platform-paper:<version>'
 ### Minestom
 
 Available since Inventory Framework v3.3.0.
+
+
 ```groovy
 implementation 'me.devnatan:inventory-framework-platform-minestom:<version>'
 ```
 
 ### Folia
 
-Available since Inventory Framework v3.5.0.
+Will be available in Inventory Framework v3.4.*+.
 
 ```groovy
 implementation 'me.devnatan:inventory-framework-platform-folia:<version>'
