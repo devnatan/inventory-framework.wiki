@@ -3,7 +3,6 @@ In practical terms, a state behaves like a type-safe key-value map that exists w
 
 ## How States Work
 
-<img width="40%" height="40%" align="right" alt="image" src="https://github.com/user-attachments/assets/afe07e70-eee2-477e-b0a2-66695af1e6f0" />
 
 States in InventoryFramework are tied to the lifecycle of a context, such as a inventory view. 
 They act as a scoped and type-safe key-value storage system, designed to make working with dynamic or viewer-specific data easier and safer.
@@ -15,6 +14,8 @@ There are three main scopes for state:
 
 Each state is identified by a explicit key or a implicit key (automatically generated), and its value can be of any type.
 The state system ensures type safety, so you can store and retrieve values without manual casting.
+
+<img width="40%" height="40%" align="right" alt="image" src="https://github.com/user-attachments/assets/afe07e70-eee2-477e-b0a2-66695af1e6f0" />
 
 #### Lifecycle
 
