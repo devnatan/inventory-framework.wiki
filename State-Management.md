@@ -27,9 +27,9 @@ That means:
 
 This design ensures a clean separation of data per context instance.
 
-## Introduction
-
 ---
+
+## Introduction
 
 **Let's imagine a usage scenario**
 
