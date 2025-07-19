@@ -1,21 +1,33 @@
-States are a data manipulation feature used to **store data from a context** or a **store data for specific viewer (a.k.a. player) in a context**.
-In practical words it's an map with a key and value with types.
+States are a data management feature used to store and access context-specific data within InventoryFramework.
+In practical terms, a state behaves like a type-safe key-value map that exists within the lifecycle of a context.
 
-* [Introduction](#introduction)
-* [Types of State](#getting-started)
-  * [`state`](#state)
-  * [`mutableState`](#mutableState)
-  * [`mutableIntState`](#mutableIntState)
-  * [`initialState`](#initialState)
-  * [`lazyState`](#lazyState)
-  * [`computedState`](#computedState)
-  * [`timerState`](#timerState)
-* [Real World Cases](#real-world-cases)
-  * [User Profile](#user-profile)
+## How States Work
+
+<img width="30%" height="30%" align="right" alt="image" src="https://github.com/user-attachments/assets/afe07e70-eee2-477e-b0a2-66695af1e6f0" />
+
+States in InventoryFramework are tied to the lifecycle of a context, such as a inventory view. 
+They act as a scoped and type-safe key-value storage system, designed to make working with dynamic or viewer-specific data easier and safer.
+
+There are three main scopes for state:
+* **Global State**: shared across all viewers of a context.
+* **Viewer State**: isolated per viewer (usually per player), allowing personalized data storage.
+* **Component State**: isolated to a component, allowing personalized item type, display name, lore, etc.
+
+Each state is identified by a explicit key or a implicit key (automatically generated), and its value can be of any type.
+The state system ensures type safety, so you can store and retrieve values without manual casting.
+
+#### Lifecycle
+
+States are automatically created and destroyed along with the context. That means:
+* A new StateValue map is initialized when a inventory of a context is opened.
+* Global and viewer-specific data live as long as the inventory is open.
+* Once the inventory is closed for all viewers, all associated state data is discarded.
+
+This design ensures a clean separation of data per context instance.
 
 ## Introduction
 
-
+---
 
 **Let's imagine a usage scenario**
 
