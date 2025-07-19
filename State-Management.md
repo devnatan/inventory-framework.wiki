@@ -19,7 +19,8 @@ The state system ensures type safety, so you can store and retrieve values witho
 
 ### Lifecycle
 
-States are automatically created and destroyed along with the context. That means:
+States are automatically created and destroyed along with the context.\
+That means:
 * A new StateValue map is initialized when a inventory of a context is opened.
 * Global and viewer-specific data live as long as the inventory is open.
 * Once the inventory is closed for all viewers, all associated state data is discarded.
