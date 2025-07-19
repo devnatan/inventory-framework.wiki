@@ -17,7 +17,7 @@ The state system ensures type safety, so you can store and retrieve values witho
 
 <img width="40%" height="40%" align="right" alt="image" src="https://github.com/user-attachments/assets/afe07e70-eee2-477e-b0a2-66695af1e6f0" />
 
-## Lifecycle
+### Lifecycle
 
 States are automatically created and destroyed along with the context. That means:
 * A new StateValue map is initialized when a inventory of a context is opened.
