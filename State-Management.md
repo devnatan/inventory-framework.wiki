@@ -4,7 +4,7 @@ In practical terms, a state behaves like a type-safe key-value map that exists w
 ## How States Work
 
 
-States in InventoryFramework are tied to the lifecycle of a context, such as a inventory view. 
+States in InventoryFramework are tied to the lifecycle of a context. 
 They act as a scoped and type-safe key-value storage system, designed to make working with dynamic or viewer-specific data easier and safer.
 
 There are three main scopes for state:
