@@ -45,7 +45,7 @@ implementation 'me.devnatan:inventory-framework-platform-minestom:<version>'
 
 ### Folia
 
-Will be available in Inventory Framework v3.4.*+.
+Available since Inventory Framework v3.4.0.
 
 ```groovy
 implementation 'me.devnatan:inventory-framework-platform-folia:<version>'
