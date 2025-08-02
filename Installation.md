@@ -6,11 +6,9 @@ Latest version: [![Maven Central](https://img.shields.io/maven-central/v/me.devn
 ```groovy
 repositories {
     mavenCentral()
-    maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
+    maven { url 'https://oss.sonatype.org/content/repositories/snapshots' } // optional
 }
 ```
-
----
 
 ## Available Platforms
 
@@ -26,7 +24,7 @@ dependencies {
 
 ### Paper
 
-Includes with Kyori's Adventure support on inventory titles.
+Includes with Kyori's Adventure support on inventory titles.\
 Folia is supported since Inventory Framework v3.4.0.
 
 ```groovy
