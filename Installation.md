@@ -27,8 +27,8 @@ dependencies {
 ### Paper
 
 Includes with Kyori's Adventure support on inventory titles.\
-Only needed if you use Inventory Framework as a shaded library in your project.
 
+Folia is supported since Inventory Framework v3.4.0.
 
 ```groovy
 implementation 'me.devnatan:inventory-framework-platform-paper:<version>'
@@ -41,14 +41,6 @@ Available since Inventory Framework v3.3.0.
 
 ```groovy
 implementation 'me.devnatan:inventory-framework-platform-minestom:<version>'
-```
-
-### Folia
-
-Available since Inventory Framework v3.4.0.
-
-```groovy
-implementation 'me.devnatan:inventory-framework-platform-folia:<version>'
 ```
 
 </td>
