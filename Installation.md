@@ -26,8 +26,7 @@ dependencies {
 
 ### Paper
 
-Includes with Kyori's Adventure support on inventory titles.\
-
+Includes with Kyori's Adventure support on inventory titles.
 Folia is supported since Inventory Framework v3.4.0.
 
 ```groovy
