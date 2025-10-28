@@ -1,14 +1,9 @@
-Scheduled Updates is a Inventory Framework built-in feature that allows the developer to schedule automatic updates for any view, basically it's a "call update every X period".
-
-## Table of Contents
-* [Configuration](#configuration)
-* [Code Examples](#code-examples)
-* [How It Works Internally](#how-it-works-internally)
+**Scheduled Updates** is a built-in feature of the Inventory Framework that allows developers to automatically refresh any view at fixed intervals — essentially, it “calls update() every X ticks.”
 
 ## Configuration
 
-Scheduled update is part of the view configuration, so use `onInit` to set it.\
-The configuration is called `scheduleUpdate` and has as a parameter the time interval of each update in ticks.
+Scheduled updates are defined in the [view configuration](configuration-guide) using the `onInit` method.
+Use the `scheduleUpdate` setting to specify the update interval (in ticks).
 
 ```java
 @Override
