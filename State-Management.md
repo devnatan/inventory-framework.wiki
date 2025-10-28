@@ -1,7 +1,7 @@
 States are a data management feature used to store and access context-specific data within InventoryFramework.
 In practical terms, a state behaves like a type-safe key-value map that exists within the lifecycle of a context.
 
-## How States Work
+## Internal Mechanism
 
 
 States in InventoryFramework are tied to the lifecycle of a context. 
