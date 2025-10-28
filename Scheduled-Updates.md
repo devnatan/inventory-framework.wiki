@@ -2,8 +2,8 @@
 
 ## Configuration
 
-Scheduled updates are defined in the [view configuration](configuration-guide) using the `onInit` method.
-Use the `scheduleUpdate` setting to specify the update interval (in ticks).
+Scheduled updates are defined in the [view configuration](configuration-guide) using the `onInit` method.\
+Use the `scheduleUpdate` setting to specify the update interval in ticks or [`Duration`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html).
 
 ```java
 @Override
@@ -14,22 +14,26 @@ public void onInit(ViewConfigBuilder config) {
 
 ## Code Examples
 
-Automatic update every 1 second (20 ticks)
+**Example:** Automatically update the view every 1 second (20 ticks):
+
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.scheduleUpdate(20L);
+    config.scheduleUpdate(20L /* ticks */);
+    config.scheduleUpdate(Duration.ofSeconds(1));
 }
 ```
 
-Since auto-update just updates the view, dynamically-rendered items will react to this update.\
-The example below uses [Dynamic Item Rendering](Basic-Usage#rendering-dynamic-items) and [Advanced State Management](Advanced-State-Management).
+Since scheduled updates only trigger a view refresh, dynamically rendered items will automatically react to these updates.
+
+The example below demonstrates [Dynamic Item Rendering](Basic-Usage#rendering-dynamic-items) and [Advanced State Management](Advanced-State-Management).
+
 ```java
 private final MutableIntState counterState = mutableState(0);
 
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.scheduleUpdate(20L);
+    config.scheduleUpdate(20L /* ticks */);
 }
 
 @Override
@@ -41,11 +45,12 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
-## How It Works Internally
+## Internal Mechanics
 
-There is a global scheduler for all scheduled updates for all contexts in a view.
+A global scheduler manages all scheduled updates across views.
 
-When a new player opens a view, this view is added to a collection of lists of this scheduler responsible for the automatic update that every certain period of time executes the `update()` function of all the contexts currently present in the view.
+When a player opens a view, it is added to the scheduler’s task list.\
+At each interval, the scheduler executes the `update()` method for all active view contexts.
 
-* The trigger for the internal scheduler to run the automatic update is the beginning of a new player's view `onOpen`.
-* When a player closes a view, if its context is considered invalid (there is no other viewer in the same context), also applying to all other contexts present in that view, the scheduler is interrupted.
+* The scheduler is initialized when a new player's view triggers `onOpen`.
+* When a player closes a view, if its context becomes invalid (i.e., no other viewers share it), the scheduler stops executing updates for that context.
