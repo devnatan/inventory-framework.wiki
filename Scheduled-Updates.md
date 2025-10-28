@@ -26,7 +26,7 @@ public void onInit(ViewConfigBuilder config) {
 
 Since scheduled updates only trigger a view refresh, dynamically rendered items will automatically react to these updates.
 
-The example below demonstrates [Dynamic Item Rendering](Basic-Usage#rendering-dynamic-items) and [Advanced State Management](Advanced-State-Management).
+The example below demonstrates [Dynamic Item Rendering](Basic-Usage#rendering-dynamic-items) and [State Management](State-Management).
 
 ```java
 private final MutableIntState counterState = mutableState(0);
