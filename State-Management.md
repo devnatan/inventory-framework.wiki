@@ -1,31 +1,31 @@
-States are a data management feature used to store and access context-specific data within InventoryFramework.
-In practical terms, a state behaves like a type-safe key-value map that exists within the lifecycle of a context.
+**States** are a data management feature in InventoryFramework used to store and access context-specific data
+In practice, a state functions as a **type-safe key-value store** that exists for the duration of a context’s lifecycle.
 
 ## Internal Mechanism
 
+States are bound to the context lifecycle, providing scoped, type-safe storage for dynamic or viewer-specific data.
+They make it easier and safer to manage information that changes per viewer or component.
 
-States in InventoryFramework are tied to the lifecycle of a context. 
-They act as a scoped and type-safe key-value storage system, designed to make working with dynamic or viewer-specific data easier and safer.
+There are three main state scopes:
 
-There are three main scopes for state:
-* **Global State**: shared across all viewers of a context.
-* **Viewer State**: isolated per viewer (usually per player), allowing personalized data storage.
-* **Component State**: isolated to a component, allowing personalized item type, display name, lore, etc.
+* **Global State** — shared across all viewers of a context.
+* **Viewer State** — isolated per viewer, enabling personalized data.
+* **Component State** — scoped to a component, allowing customization of item type, name, lore, etc.
 
-Each state is identified by a explicit key or a implicit key (automatically generated), and its value can be of any type.
-The state system ensures type safety, so you can store and retrieve values without manual casting.
+Each state is identified by an **explicit key** or an **implicit key (automatically generated)**, and its value can be of any type.
+The system enforces **type safety**, allowing values to be stored and retrieved without manual casting.
 
 <img width="40%" height="40%" align="right" alt="image" src="https://github.com/user-attachments/assets/afe07e70-eee2-477e-b0a2-66695af1e6f0" />
 
 ### Lifecycle
 
-States are automatically created and destroyed along with the context.\
-That means:
-* A new StateValue map is initialized when a inventory of a context is opened.
-* Global and viewer-specific data live as long as the inventory is open.
-* Once the inventory is closed for all viewers, all associated state data is discarded.
+States are automatically managed alongside the context lifecycle:
 
-This design ensures a clean separation of data per context instance.
+* A new state map is created when a context inventory is opened.
+* Global and viewer-specific data persist while the inventory remains open.
+* When the inventory is closed for all viewers, all related state data is automatically cleared.
+
+This design guarantees clean, isolated data handling for each context instance.
 
 ---
 
