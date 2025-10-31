@@ -8,10 +8,24 @@ In your view configuration, you can define which layout will be applied to the v
 * The number of **rows** in the array must match the number of rows in the inventory.
 * Each string in the array must have the same **length** as the number of inventory columns.
 
+<img alt="image" src="https://github.com/user-attachments/assets/9091cd1a-8c37-4ef7-85f7-54309d7ebec5" align="right" />
+
 ```java
 @Override
-public void onInit(ViewConfigBuilder config) {
-    config.layout(your layout here);
+public void onInit(@NotNull ViewConfigBuilder config) {
+    config.layout(
+        "#########",
+        "#       #",
+        "#       #",
+        "#       #",
+        "#       #",
+        "#########"
+    );
+}
+
+@Override
+public void onFirstRender(@NotNull RenderContext render) {
+    render.layoutSlot('#', new ItemStack(Material.BLACK_STAINED_GLASS_PANE));
 }
 ```
 
