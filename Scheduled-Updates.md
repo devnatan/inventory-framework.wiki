@@ -28,6 +28,8 @@ Since scheduled updates only trigger a view refresh, dynamically rendered items 
 
 The example below demonstrates [Dynamic Item Rendering](Basic-Usage#rendering-dynamic-items) and [State Management](State-Management).
 
+<img src="https://github.com/user-attachments/assets/40911188-d6a2-4eb5-aa49-58bb6a33a05f" align="right" />
+
 ```java
 private final MutableIntState counterState = mutableState(0);
 
@@ -44,6 +46,7 @@ public void onFirstRender(RenderContext render) {
     ));
 }
 ```
+
 
 ## Internal Mechanics
 
