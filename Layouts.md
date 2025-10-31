@@ -41,12 +41,12 @@ public void onFirstRender(@NotNull RenderContext render) {
 }
 ```
 
+###### Extending layout slot behavior
+
 You may have noticed that even if there are multiple **“#”** symbols in the layout, a single `layoutSlot('#', ...)` call is enough to fill **all** of them.\
-Each matching character automatically gets assigned the same item or behavior.
+**Each matching character automatically gets assigned the same item or behavior.**
 
 If you want to change which item is displayed based on the **slot index**, you can extend the `layoutSlot` call by providing a lambda that receives the slot’s index and item builder..
-
-###### Example
 
 <img alt="image" src="https://github.com/user-attachments/assets/3e35be92-28e4-4087-9927-d0c220f3bfe0" align="right" />
 
