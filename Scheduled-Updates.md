@@ -12,25 +12,6 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-## Global Trigger
-
-When scheduled updates are enabled for a view, the global `onUpdate` trigger is automatically invoked each time the view’s scheduled update interval elapses.
-
-This allows you to execute recurring logic (e.g., dynamic data updates, or timed effects like changing items) without manually managing a [Timer State](state-management).
-
-```java
-@Override
-public void onInit(ViewConfigBuilder config) {
-    // Schedules every 20 ticks
-    config.scheduleUpdate(20L);
-}
-
-@Override
-public void onUpdate(Context render) {
-    // Called automatically every 20 ticks
-}
-```
-
 ## Code Examples
 
 **Example:** Automatically update the view every 1 second (20 ticks):
@@ -62,6 +43,25 @@ public void onFirstRender(RenderContext render) {
             /* type = */   Material.DIAMOND, 
             /* amount = */ counterState.increment(render)
     ));
+}
+```
+
+## Global Trigger
+
+When scheduled updates are enabled for a view, the global `onUpdate` trigger is automatically invoked each time the view’s scheduled update interval elapses.
+
+This allows you to execute recurring logic (e.g., dynamic data updates, or timed effects like changing items) without manually managing a [Timer State](state-management).
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    // Schedules every 20 ticks
+    config.scheduleUpdate(20L);
+}
+
+@Override
+public void onUpdate(Context render) {
+    // Called automatically every 20 ticks
 }
 ```
 
