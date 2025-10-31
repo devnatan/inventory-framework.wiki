@@ -43,8 +43,7 @@ public void onFirstRender(@NotNull RenderContext render) {
 
 ###### Extending layout slot behavior
 
-You may have noticed that even if there are multiple **“#”** symbols in the layout, a single `layoutSlot('#', ...)` call is enough to fill **all** of them.\
-**Each matching character automatically gets assigned the same item or behavior.**
+You may have noticed that even if there are multiple **“#”** symbols in the layout, a single `layoutSlot('#', ...)` call is enough to fill **all** of them. **Each matching character automatically gets assigned the same item or behavior.**
 
 If you want to change which item is displayed based on the **slot index**, you can extend the `layoutSlot` call by providing a lambda that receives the slot’s index and item builder..
 
@@ -59,8 +58,8 @@ public void onInit(@NotNull ViewConfigBuilder config) {
 @Override
 public void onFirstRender(@NotNull RenderContext render) {
     render.layoutSlot('A', new ItemStack(Material.DIAMOND));
-    render.layoutSlot('#', (index, item) ->
-        item.withItem(new ItemStack(Material.BLACK_STAINED_GLASS_PANE, index + 1))
+    render.layoutSlot('#', (index, item) -> item.withItem(
+        new ItemStack(Material.BLACK_STAINED_GLASS_PANE, index + 1))
     );
 }
 ```
