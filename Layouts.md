@@ -20,6 +20,8 @@ public void onInit(ViewConfigBuilder config) {
 
 Each slot in your layout corresponds to a character, and you can map items to those characters using `layoutSlot`. In the example below, both “A” and “#” WILL represent an item, defined later in `onFirstRender` trigger.
 
+<img alt="image" src="https://github.com/user-attachments/assets/91a8a6f4-a271-4f58-92a0-01a1716c0f4e" align="right"/>
+
 ```java
 @Override
 public void onInit(@NotNull ViewConfigBuilder config) {
