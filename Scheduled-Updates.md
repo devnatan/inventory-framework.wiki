@@ -1,5 +1,10 @@
 **Scheduled Updates** is a built-in feature of the Inventory Framework that allows developers to automatically refresh any view at fixed intervals — essentially, it “calls update() every X ticks.”
 
+* [Configuration](#configuration)
+* [Global Trigger](#global-trigger)
+* [Code Examples](#code-examples)
+* [Internal Mechanism](#internal-mechanism)
+
 ## Configuration
 
 Scheduled updates are defined in the [view configuration](configuration-guide) using the `onInit` method.\
