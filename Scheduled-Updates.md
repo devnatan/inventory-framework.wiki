@@ -26,7 +26,7 @@ public void onInit(ViewConfigBuilder config) {
 
 Since scheduled updates only trigger a view refresh, dynamically rendered items will automatically react to these updates.
 
-The example below demonstrates [Dynamic Item Rendering](Basic-Usage#rendering-dynamic-items) and [State Management](State-Management).
+The example below demonstrates [Dynamic Item Rendering](basic-usage#rendering-dynamic-items) and [State Management](state-management).
 
 <img src="https://github.com/user-attachments/assets/40911188-d6a2-4eb5-aa49-58bb6a33a05f" align="right" />
 
@@ -51,7 +51,7 @@ public void onFirstRender(RenderContext render) {
 
 When scheduled updates are enabled for a view, the global `onUpdate` trigger is automatically invoked each time the view’s scheduled update interval elapses.
 
-This allows you to execute recurring logic (e.g., dynamic data updates, or timed effects like changing items) without manually managing a [Timer State](State-Management).
+This allows you to execute recurring logic (e.g., dynamic data updates, or timed effects like changing items) without manually managing a [Timer State](state-management).
 
 ```java
 @Override
