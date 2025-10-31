@@ -7,6 +7,39 @@ In your view configuration, you can define which layout will be applied to the v
 * A **layout** is represented as a `String[]`, where each string corresponds to a row.
 * The number of **rows** in the array must match the number of rows in the inventory.
 * Each string in the array must have the same **length** as the number of inventory columns.
+* If you define a layout but don’t specify a fixed inventory size, the inventory will automatically use the dimensions of the layout.
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.layout(yourLayoutHere);
+}
+```
+
+## Adding Items to Layout
+
+Each slot in your layout corresponds to a character, and you can map items to those characters using `layoutSlot`. In the example below, both “A” and “#” WILL represent an item, defined later in `onFirstRender` trigger.
+
+```java
+@Override
+public void onInit(@NotNull ViewConfigBuilder config) {
+    config.layout(
+        "### A ###",
+    );
+}
+
+@Override
+public void onFirstRender(@NotNull RenderContext render) {
+    render.layoutSlot('A', new ItemStack(Material.DIAMOND));
+    render.layoutSlot('#', new ItemStack(Material.BLACK_STAINED_GLASS_PANE));
+}
+```
+
+> [!TIP]
+> Other Inventory Framework features integrate with layouts out of the box.\
+> For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
+
+## Example Usage
 
 <img alt="image" src="https://github.com/user-attachments/assets/9091cd1a-8c37-4ef7-85f7-54309d7ebec5" align="right" />
 
@@ -29,10 +62,7 @@ public void onFirstRender(@NotNull RenderContext render) {
 }
 ```
 
-> [!TIP]
-> If you define a layout but **don’t specify** a fixed inventory size, the inventory will automatically use the dimensions of the layout.
-
-## Example Usage
+## Code Examples
 
 After configuring the layout, it is necessary to define the item that will be rendered for each character, use the `layoutSlot` function of the rendering context for that.
 
