@@ -1,10 +1,5 @@
 **Scheduled Updates** is a built-in feature of the Inventory Framework that allows developers to automatically refresh any view at fixed intervals — essentially, it “calls update() every X ticks.”
 
-* [Configuration](#configuration)
-* [Global Trigger](#global-trigger)
-* [Code Examples](#code-examples)
-* [Internal Mechanism](#internal-mechanism)
-
 ## Configuration
 
 Scheduled updates are defined in the [view configuration](configuration-guide) using the `onInit` method.\
@@ -14,6 +9,25 @@ Use the `scheduleUpdate` setting to specify the update interval in ticks.
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.scheduleUpdate(intervalInTicks);
+}
+```
+
+## Global Trigger
+
+When scheduled updates are enabled for a view, the global `onUpdate` trigger is automatically invoked each time the view’s scheduled update interval elapses.
+
+This allows you to execute recurring logic (e.g., dynamic data updates, or timed effects like changing items) without manually managing a [Timer State](state-management).
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    // Schedules every 20 ticks
+    config.scheduleUpdate(20L);
+}
+
+@Override
+public void onUpdate(Context render) {
+    // Called automatically every 20 ticks
 }
 ```
 
@@ -48,25 +62,6 @@ public void onFirstRender(RenderContext render) {
             /* type = */   Material.DIAMOND, 
             /* amount = */ counterState.increment(render)
     ));
-}
-```
-
-## Global Trigger
-
-When scheduled updates are enabled for a view, the global `onUpdate` trigger is automatically invoked each time the view’s scheduled update interval elapses.
-
-This allows you to execute recurring logic (e.g., dynamic data updates, or timed effects like changing items) without manually managing a [Timer State](state-management).
-
-```java
-@Override
-public void onInit(ViewConfigBuilder config) {
-    // Schedules every 20 ticks
-    config.scheduleUpdate(20L);
-}
-
-@Override
-public void onUpdate(Context render) {
-    // Called automatically every 20 ticks
 }
 ```
 
