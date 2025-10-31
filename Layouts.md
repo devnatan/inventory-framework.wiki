@@ -1,7 +1,6 @@
 **Layouts** is a InventoryFramework feature that let you organize items in a view by “drawing” where each item should go.
 
-Other Inventory Framework features integrate with layouts out of the box.\
-For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
+Other Inventory Framework features integrate with layouts out of the box. For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
 
 ## Configuration
 
