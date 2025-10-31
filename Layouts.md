@@ -33,7 +33,7 @@ public void onFirstRender(@NotNull RenderContext render) {
 }
 ```
 
-<img alt="image" src="https://github.com/user-attachments/assets/91a8a6f4-a271-4f58-92a0-01a1716c0f4e" align="right"/>
+<img alt="image" src="https://github.com/user-attachments/assets/91a8a6f4-a271-4f58-92a0-01a1716c0f4e" align="center" />
 
 > [!TIP]
 > Other Inventory Framework features integrate with layouts out of the box.\
