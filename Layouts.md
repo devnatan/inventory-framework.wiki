@@ -23,9 +23,7 @@ Each slot in your layout corresponds to a character, and you can map items to th
 ```java
 @Override
 public void onInit(@NotNull ViewConfigBuilder config) {
-    config.layout(
-        "### A ###",
-    );
+    config.layout("### A ###");
 }
 
 @Override
