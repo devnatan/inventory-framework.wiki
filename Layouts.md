@@ -8,15 +8,15 @@ In your view configuration, you can define which layout will be applied to the v
 * The number of **rows** in the array must match the number of rows in the inventory.
 * Each string in the array must have the same **length** as the number of inventory columns.
 
-> [!TIP]
-> If you define a layout but **don’t specify** a fixed inventory size, the inventory will automatically use the dimensions of the layout.
-
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.layout(your layout here);
 }
 ```
+
+> [!TIP]
+> If you define a layout but **don’t specify** a fixed inventory size, the inventory will automatically use the dimensions of the layout.
 
 ## Example Usage
 
