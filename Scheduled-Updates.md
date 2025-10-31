@@ -12,7 +12,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-## Code Examples
+## Example Usage
 
 **Example:** Automatically update the view every 1 second (20 ticks):
 
