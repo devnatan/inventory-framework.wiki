@@ -16,7 +16,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-## Adding Items to Layout
+## Assigning Layout Items
 
 Each slot in your layout corresponds to a character, and you can map items to those characters using `layoutSlot`. In the example below, both “A” and “#” WILL represent an item, defined later in `onFirstRender` trigger.
 
