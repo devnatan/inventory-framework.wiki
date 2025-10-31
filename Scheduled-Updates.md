@@ -3,7 +3,7 @@
 ## Configuration
 
 Scheduled updates are defined in the [view configuration](configuration-guide) using the `onInit` method.\
-Use the `scheduleUpdate` setting to specify the update interval in ticks or [`Duration`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html).
+Use the `scheduleUpdate` setting to specify the update interval in ticks.
 
 ```java
 @Override
@@ -20,7 +20,6 @@ public void onInit(ViewConfigBuilder config) {
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.scheduleUpdate(20L /* ticks */);
-    config.scheduleUpdate(Duration.ofSeconds(1));
 }
 ```
 
