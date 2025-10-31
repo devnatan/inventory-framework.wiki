@@ -43,6 +43,8 @@ public void onFirstRender(@NotNull RenderContext render) {
 
 ## Example Usage
 
+**Example:** In the example below, we use layout to create a black glass pane pattern around the inventory.
+
 <img alt="image" src="https://github.com/user-attachments/assets/9091cd1a-8c37-4ef7-85f7-54309d7ebec5" align="right" />
 
 ```java
