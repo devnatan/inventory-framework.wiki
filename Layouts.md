@@ -1,30 +1,16 @@
-<!--
-
-<img src="https://github.com/DevNatan/inventory-framework/assets/24600258/44f918a3-3768-4afd-83a8-979eca5f3431" alt="Preview" align="Right">
-
-```java
-"         "
-" ####### "
-" ####### "
-" ####### "
-" ####### "
-"         "
-```
-
--->
-
-Layouts are used to organize the items in a view in an orderly or specific way by "drawing" the spaces where the items will be placed on. 
-
-## Table of Contents
-* [Configuration](#configuration)
-* [Example Usage](#example-usage)
+**Layouts** is a InventoryFramework feature that let you organize items in a view by “drawing” where each item should go.
 
 ## Configuration
 
-Define in your view configuration the layout that will be used on your view. There are a few points you need to know first:
-* Layout is a `String` array and the size of this array **must be the same number of rows as the inventory**.
-* Each `String` in the layout **must have the same length as the inventory columns count**.
-* If you specify a layout but doesn't specify a fixed container size, the size of the created container will be the size of the layout.
+In your view configuration, you can define which layout will be applied to the view. Before doing so, keep in mind the following:
+
+* A **layout** is represented as a `String[]`, where each string corresponds to a row.
+* The number of **rows** in the array must match the number of rows in the inventory.
+* Each string in the array must have the same **length** as the number of inventory columns.
+
+> [!TIP]
+> If you define a layout but **don’t specify** a fixed inventory size, the inventory will automatically use the dimensions of the layout.\
+> Use that to create inventories with dynamic size.
 
 ```java
 @Override
