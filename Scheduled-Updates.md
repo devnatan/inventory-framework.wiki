@@ -42,7 +42,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-Since scheduled updates only trigger a view refresh, dynamically rendered items will automatically react to these updates.
+Since scheduled updates only trigger a view update, dynamically rendered items will automatically react to these updates.
 
 The example below demonstrates [Dynamic Item Rendering](basic-usage#rendering-dynamic-items) and [State Management](state-management).
 
