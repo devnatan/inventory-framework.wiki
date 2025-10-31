@@ -31,7 +31,8 @@ public void onInit(@NotNull ViewConfigBuilder config) {
 @Override
 public void onFirstRender(@NotNull RenderContext render) {
     render.layoutSlot('A', new ItemStack(Material.DIAMOND));
-    render.layoutSlot('#', new ItemStack(Material.BLACK_STAINED_GLASS_PANE));
+    render.layoutSlot('#')
+        .withItem(new ItemStack(Material.BLACK_STAINED_GLASS_PANE));
 }
 ```
 
