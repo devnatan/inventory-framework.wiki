@@ -9,8 +9,7 @@ In your view configuration, you can define which layout will be applied to the v
 * Each string in the array must have the same **length** as the number of inventory columns.
 
 > [!TIP]
-> If you define a layout but **don’t specify** a fixed inventory size, the inventory will automatically use the dimensions of the layout.\
-> Use that to create inventories with dynamic size.
+> If you define a layout but **don’t specify** a fixed inventory size, the inventory will automatically use the dimensions of the layout.
 
 ```java
 @Override
