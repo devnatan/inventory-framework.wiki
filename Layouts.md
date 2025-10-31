@@ -1,5 +1,8 @@
 **Layouts** is a InventoryFramework feature that let you organize items in a view by “drawing” where each item should go.
 
+Other Inventory Framework features integrate with layouts out of the box.\
+For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
+
 ## Configuration
 
 In your view configuration, you can define which layout will be applied to the view. Before doing so, keep in mind the following:
@@ -35,11 +38,6 @@ public void onFirstRender(@NotNull RenderContext render) {
         .withItem(new ItemStack(Material.BLACK_STAINED_GLASS_PANE));
 }
 ```
-
-
-> [!TIP]
-> Other Inventory Framework features integrate with layouts out of the box.\
-> For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
 
 ## Example Usage
 
