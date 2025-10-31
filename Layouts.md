@@ -20,8 +20,6 @@ public void onInit(ViewConfigBuilder config) {
 
 Each slot in your layout corresponds to a character, and you can map items to those characters using `layoutSlot`. In the example below, both “A” and “#” WILL represent an item, defined later in `onFirstRender` trigger.
 
-<img alt="image" src="https://github.com/user-attachments/assets/91a8a6f4-a271-4f58-92a0-01a1716c0f4e" align="right"/>
-
 ```java
 @Override
 public void onInit(@NotNull ViewConfigBuilder config) {
@@ -34,6 +32,8 @@ public void onFirstRender(@NotNull RenderContext render) {
     render.layoutSlot('#', new ItemStack(Material.BLACK_STAINED_GLASS_PANE));
 }
 ```
+
+<img alt="image" src="https://github.com/user-attachments/assets/91a8a6f4-a271-4f58-92a0-01a1716c0f4e" align="right"/>
 
 > [!TIP]
 > Other Inventory Framework features integrate with layouts out of the box.\
