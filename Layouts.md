@@ -41,6 +41,30 @@ public void onFirstRender(@NotNull RenderContext render) {
 }
 ```
 
+You may have noticed that even if there are multiple **“#”** symbols in the layout, a single `layoutSlot('#', ...)` call is enough to fill **all** of them.\
+Each matching character automatically gets assigned the same item or behavior.
+
+If you want to change which item is displayed based on the **slot index**, you can extend the `layoutSlot` call by providing a lambda that receives the slot’s index and item builder..
+
+###### Example
+
+<img alt="image" src="https://github.com/user-attachments/assets/3e35be92-28e4-4087-9927-d0c220f3bfe0" align="right" />
+
+```java
+@Override
+public void onInit(@NotNull ViewConfigBuilder config) {
+    config.layout("### A ###");
+}
+
+@Override
+public void onFirstRender(@NotNull RenderContext render) {
+    render.layoutSlot('A', new ItemStack(Material.DIAMOND));
+    render.layoutSlot('#', (index, item) ->
+        item.withItem(new ItemStack(Material.BLACK_STAINED_GLASS_PANE, index + 1))
+    );
+}
+```
+
 ## Example Usage
 
 **Example:** In the example below, we use layout to create a black glass pane pattern around the inventory.
