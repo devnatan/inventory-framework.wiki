@@ -60,7 +60,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 
 @Override
-public void onUpdate(Context render) {
+public void onUpdate(Context context) {
     // Called automatically every 20 ticks
 }
 ```
