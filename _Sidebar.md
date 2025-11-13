@@ -1,4 +1,4 @@
-
+## 🏠 Home
 Welcome to the **Inventory Framework** documentation.
 Here you’ll find everything you need to set up, configure, and create inventories using IF.
 
