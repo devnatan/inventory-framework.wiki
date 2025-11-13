@@ -1,4 +1,4 @@
-Welcome to the **Inventory Framework documentation**.
+Welcome to the **Inventory Framework** documentation.
 
 You can find practical examples in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
 
