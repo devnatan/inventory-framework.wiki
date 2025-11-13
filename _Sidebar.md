@@ -22,6 +22,4 @@
 
 * [Protocol-Level Integrations](protocol-level-integrations)
 
-### Code Samples
-
-* [Counter](code-samples#Counter)
+Samples can be found in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
