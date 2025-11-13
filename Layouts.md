@@ -2,13 +2,12 @@
 
 Other Inventory Framework features integrate with layouts out of the box. For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
 
+<img alt="image" src="https://github.com/user-attachments/assets/9091cd1a-8c37-4ef7-85f7-54309d7ebec5" align="center" />
+
 ## Configuration
-
-
 
 In your view configuration, you can define which layout will be applied to the view. Before doing so, keep in mind the following:
 
-<img alt="image" src="https://github.com/user-attachments/assets/9091cd1a-8c37-4ef7-85f7-54309d7ebec5" align="right" />
 
 * A **layout** is represented as a `String[]`, where each string corresponds to a row.
 * The number of **rows** in the array must match the number of rows in the inventory.
