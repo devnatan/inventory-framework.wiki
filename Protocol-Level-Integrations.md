@@ -1,23 +1,23 @@
-Inventory Framework by default tries to maintain consistency and stability between all features regardless of server or software version, however, this does not apply to protocol-level integrations.
-
-## Table of Contents
-* [What's a Protocol-Level Integration](#whats-a-protocol-level-integration)
-* [Implementation In Project](#implementation-in-project)
+Inventory Framework aims to provide consistent and stable behavior across all features, regardless of the server or software version.
+However, this consistency **does not apply to protocol-level integrations.**
 
 ## What's a Protocol-Level Integration
 
-Protocol-level integrations are features whose behavior may differ depending on the software or server version it is running on.
+Protocol-level integrations are features whose behavior can vary depending on the Minecraft server version or software implementation they run on.
 
-**Consider a protocol-level integration those that:**
-* Interacts directly with the [Minecraft Protocol](https://wiki.vg)
-* The final behavior is not the same for all versions and types of server software.
+**A feature is considered a protocol-level integration if it:**
+* Interacts directly with the [Minecraft Protocol](https://minecraft.wiki/w/Java_Edition_protocol)
+* Has behavior that differs across Minecraft versions or server types
 
-These integrations have their own version and software compatibility table.
+Each protocol-level integration has its own **version and software compatibility table**, which defines the supported environments.
 
-## Implementation In Project
+## Using a Protocol-Level Integration in Your Project
 
-Normally, an integration is not loaded together with the Inventory Framework library, requiring the extra addition of a new artifact that represents this integration, and, it is necessary to integrate using the Inventory Framework Features System.
+Protocol-level integrations **are not included** with the main Inventory Framework library bundle by default.
+To use one, you’ll need to:
 
-In any external feature documentation there is a "Project Setup" section to learn how to apply that feature in your project.
+1. Add the corresponding **integration artifact** as a project dependency.
+2. Register it through the **Inventory Framework Features System**.
 
+Every external feature includes a **“Project Setup”** section in its documentation that explains how to add and configure it in your project.
 
