@@ -1,6 +1,6 @@
 
 Welcome to the **Inventory Framework** documentation.
-Here you’ll find everything you need to set up, configure, and extend your inventory-based views.
+Here you’ll find everything you need to set up, configure, and create inventories using IF.
 
 You can find practical examples in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
 
