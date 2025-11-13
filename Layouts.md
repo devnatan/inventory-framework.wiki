@@ -4,6 +4,10 @@
 
 [Click here to see a pratical example of how layouts work.](#example-usage)
 
+* [Assigning Layout Items](#assigning-layout-items)
+* [Configuration Rules](#configuration-rules)
+* [Example Usage](#example-usage)
+
 > [!NOTE]
 > Other Inventory Framework features integrate with layouts out of the box. For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
 
@@ -52,6 +56,15 @@ public void onFirstRender(@NotNull RenderContext render) {
     );
 }
 ```
+
+## Configuration Rules
+
+In your view configuration, you can define which layout will be applied to the view. Before doing so, keep in mind the following:
+
+* A **layout** is represented as a `String[]`, where each string corresponds to a row.
+* The number of **rows** in the array must match the number of rows in the inventory.
+* Each string in the array must have the same **length** as the number of inventory columns.
+* If you define a layout but don’t specify a fixed inventory size, the inventory will automatically use the dimensions of the layout.
 
 ## Example Usage
 
