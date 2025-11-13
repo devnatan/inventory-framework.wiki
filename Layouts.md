@@ -7,9 +7,6 @@
 * [Configuration Rules](#configuration-rules)
 * [Example Usage](#example-usage)
 
-> [!NOTE]
-> Other Inventory Framework features integrate with layouts out of the box. For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
-
 ## Assigning Layout Items
 
 Each slot in your layout corresponds to a character.\
