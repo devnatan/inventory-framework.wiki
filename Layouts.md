@@ -2,8 +2,6 @@
 
 **Layouts** is a InventoryFramework feature that let you organize items in a view by “drawing” where each item should go.
 
-[Click here to see a pratical example of how layouts work.](#example-usage)
-
 * [Assigning Layout Items](#assigning-layout-items)
 * [Configuration Rules](#configuration-rules)
 * [Example Usage](#example-usage)
