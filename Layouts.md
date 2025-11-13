@@ -6,7 +6,7 @@ Other Inventory Framework features integrate with layouts out of the box. For in
 
 [Click here to see a pratical example of how layouts work.](#example-usage)
 
-<br><br>
+<br>
 
 ## Configuration
 
