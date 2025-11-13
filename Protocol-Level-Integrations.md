@@ -1,4 +1,4 @@
-Inventory Framework aims to provide consistent and stable behavior across all features, regardless of the server or software version.\
+Inventory Framework aims to provide consistent and stable behavior across all features, regardless of the server or software version.
 However, this consistency **does not apply to protocol-level integrations.**
 
 ## What's a Protocol-Level Integration
