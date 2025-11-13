@@ -1,10 +1,10 @@
-<img alt="image" src="https://github.com/user-attachments/assets/9091cd1a-8c37-4ef7-85f7-54309d7ebec5" align="left" />
+<img alt="image" src="https://github.com/user-attachments/assets/9091cd1a-8c37-4ef7-85f7-54309d7ebec5" align="right" />
 
 **Layouts** is a InventoryFramework feature that let you organize items in a view by “drawing” where each item should go.
 
 Other Inventory Framework features integrate with layouts out of the box. For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
 
-<br><br><br><br><br><br><br>
+<br><br><br><br>
 
 ## Configuration
 
