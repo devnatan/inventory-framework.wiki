@@ -18,7 +18,7 @@
   * [Anvil Input](anvil-input)
   * Proxy Inventory
 
-### Technical Details
+## Technical Details
 
 * [Protocol-Level Integrations](protocol-level-integrations)
 
