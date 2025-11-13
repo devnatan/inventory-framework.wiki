@@ -2,12 +2,14 @@
 
 **Layouts** is a InventoryFramework feature that let you organize items in a view by “drawing” where each item should go.
 
-* [Assigning Layout Items](#assigning-layout-items)
+* [Rending Layout Items](#rendering-layout-items)
   * [Extending Layout Slot Behavior](#extending-layout-slot-behavior)
 * [Configuration Rules](#configuration-rules)
 * [Example Usage](#example-usage)
 
-## Assigning Layout Items
+<br>
+
+## Rendering Layout Items
 
 Each slot in your layout corresponds to a character.\
 You can map items to those characters using `layoutSlot`.
