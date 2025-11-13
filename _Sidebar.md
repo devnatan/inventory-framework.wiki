@@ -14,15 +14,15 @@ Welcome to the **Inventory Framework** documentation.
 * [Pagination](pagination) — Display large collections of items across multiple pages.
 * [Layouts (a.k.a. Masks or Patterns)](layouts) — Define visual patterns for item placement.
 * [Scheduled Updates](scheduled-updates)
-* [Endless Contexts](endless-contexts)
-
-## 🤓 Advanced Usage
-* [Shared Contexts](shared-contexts)
-* [Refs API](refs-api)
 
 ## 🧰 Extra Features
 * [Anvil Input](anvil-input) — Capture text input from players using an anvil GUI.
 * [Dynamic Title Update](dynamic-title-update) — Update the inventory’s title in real time.
+
+## 🤓 Advanced Usage
+* [Shared Contexts](shared-contexts)
+* [Refs API](refs-api)
+* [Endless Contexts](endless-contexts)
 
 ## ⚙️ Internal Mechanisms
 * [Protocol-Level Integrations](protocol-level-integrations)
