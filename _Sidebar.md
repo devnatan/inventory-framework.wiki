@@ -11,8 +11,8 @@ Welcome to the **Inventory Framework** documentation.
 * [Navigating Between Views](navigating-between-views)
 
 ## 💡 Built-In Features
-* [Pagination](pagination)
-* [Layouts (a.k.a. Masks or Patterns)](layouts)
+* [Pagination](pagination) — Display large collections of items across multiple pages.
+* [Layouts (a.k.a. Masks or Patterns)](layouts) — Define visual patterns for item placement.
 * [Scheduled Updates](scheduled-updates)
 * [Endless Contexts](endless-contexts)
 
