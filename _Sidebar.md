@@ -1,3 +1,5 @@
+You can find practical examples in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
+
 ## ▶️ Introduction
 * [Installation](installation)
 * [Basic Usage](basic-usage)
@@ -24,5 +26,3 @@
 
 ## ⚙️ Internal Mechanisms
 * [Protocol-Level Integrations](protocol-level-integrations)
-
-You can find practical examples in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
