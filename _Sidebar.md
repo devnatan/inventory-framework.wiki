@@ -1,4 +1,4 @@
-## User Guide
+## Introduction
 * [Installation](installation)
 * [Basic Usage](basic-usage)
 * [Configuration Guide](configuration-guide)
@@ -14,9 +14,9 @@
   * [Layouts (aka Masks or Patterns)](layouts)
   * [Dynamic Title Update](dynamic-title-update)
   * [Endless Contexts](endless-contexts)
-* Extra Features
-  * [Anvil Input](anvil-input)
-  * Proxy Inventory
+
+## Extra Features
+* [Anvil Input](anvil-input)
 
 ## Internal Mechanisms
 
