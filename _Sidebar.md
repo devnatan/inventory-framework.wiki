@@ -1,8 +1,6 @@
 Welcome to the **Inventory Framework** documentation.
 Here you’ll find everything you need to set up, configure, and create inventories using IF.
 
-You can find practical examples in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
-
 ## 🫰 Introduction
 * [Installation](installation)
 * [Basic Usage](basic-usage)
@@ -30,3 +28,4 @@ You can find practical examples in the [examples directory](https://github.com/d
 ## ⚙️ Internal Mechanisms
 * [Protocol-Level Integrations](protocol-level-integrations)
 
+You can find practical examples in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
