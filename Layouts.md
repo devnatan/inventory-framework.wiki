@@ -7,8 +7,6 @@
 * [Configuration Rules](#configuration-rules)
 * [Example Usage](#example-usage)
 
-###### Other Inventory Framework features integrate with layouts out of the box. For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
-
 <br>
 
 ## Rendering Layout Items
@@ -33,6 +31,9 @@ public void onFirstRender(@NotNull RenderContext render) {
         .withItem(new ItemStack(Material.BLACK_STAINED_GLASS_PANE));
 }
 ```
+
+> [!TIP]
+> Other Inventory Framework features integrate with layouts out of the box. For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
 
 #### Extending layout slot behavior
 
