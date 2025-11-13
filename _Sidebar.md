@@ -27,4 +27,4 @@ Here you’ll find everything you need to set up, configure, and extend your inv
 
 * [Protocol-Level Integrations](protocol-level-integrations)
 
-You can find practical examples in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
+📁 You can find practical examples in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
