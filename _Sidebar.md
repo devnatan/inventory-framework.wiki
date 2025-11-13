@@ -20,10 +20,10 @@ Here you’ll find everything you need to set up, configure, and extend your inv
   * [Dynamic Title Update](dynamic-title-update)
   * [Endless Contexts](endless-contexts)
 
-## Extra Features
-* [Anvil Input](anvil-input)
+## 🧰 Extra Features
+* [Anvil Input](anvil-input) — Capture text input from players using an anvil GUI.
 
-## Internal Mechanisms
+## ⚙️ Internal Mechanisms
 
 * [Protocol-Level Integrations](protocol-level-integrations)
 
