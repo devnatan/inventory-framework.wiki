@@ -7,13 +7,6 @@
 > [!NOTE]
 > Other Inventory Framework features integrate with layouts out of the box. For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
 
-```java
-@Override
-public void onInit(ViewConfigBuilder config) {
-    config.layout(yourLayoutHere);
-}
-```
-
 ## Assigning Layout Items
 
 Each slot in your layout corresponds to a character.\
