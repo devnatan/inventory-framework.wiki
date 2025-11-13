@@ -1,4 +1,4 @@
-Welcome to the inventory-framework wiki!
+Welcome to the **Inventory Framework** documentation.
 
 Looking for Gradle, version or something like that? Go to [Installation](Installation) page!
 
