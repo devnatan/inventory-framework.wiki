@@ -4,7 +4,7 @@
 
 [Click here to see a pratical example of how layouts work.](#example-usage)
 
-> [!TIP]
+> [!NOTE]
 > Other Inventory Framework features integrate with layouts out of the box. For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
 
 ## Configuration
