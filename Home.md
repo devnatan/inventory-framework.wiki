@@ -6,8 +6,8 @@ Looking for Gradle, version or something like that? Go to [Installation](Install
 
 * [Software Compatibility Table](#software-compatibility-table)
 * [Versions Compatibility Table](#versions-compatibility-table)
-* [Local Development](#local-development)
 * [About Third Party Libraries](#about-third-party-libraries)
+* [Local Development](#local-development)
 * [Help & Community](#help-&-community)
 
 ## Software Compatibility Table
@@ -41,7 +41,7 @@ Here is the compatibility table, see if your version is compatible before trying
 | 1.21.5       | v3.3.0              | ✅ Supported |
 | 1.21.7       | v3.4.0              | ✅ Supported |
 
-## About Third-Party
+## About Third Party Libraries
 
 IF uses third-party code to complement its functionality or to make its operation as complete and perfect as possible,
 see the list of [third-party libraries](https://github.com/DevNatan/inventory-framework/blob/main/THIRDPARTY.md) and their licenses used in the project.
