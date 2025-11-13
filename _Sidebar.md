@@ -1,4 +1,7 @@
-## Introduction
+Welcome to the **Inventory Framework** documentation.
+Here you’ll find everything you need to set up, configure, and extend your inventory-based views.
+
+## Core Topics
 * [Installation](installation)
 * [Basic Usage](basic-usage)
 * [Configuration Guide](configuration-guide)
@@ -22,4 +25,4 @@
 
 * [Protocol-Level Integrations](protocol-level-integrations)
 
-Samples can be found in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
+You can find practical examples in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
