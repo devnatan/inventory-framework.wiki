@@ -41,7 +41,7 @@ public void onFirstRender(@NotNull RenderContext render) {
 }
 ```
 
-###### Extending layout slot behavior
+#### Extending layout slot behavior
 
 You may have noticed that even if there are multiple **“#”** symbols in the layout, a single `layoutSlot('#', ...)` call is enough to fill **all** of them. **Each matching character automatically gets assigned the same item or behavior.**
 
