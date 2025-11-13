@@ -1,14 +1,15 @@
-## 🏠 Home
+## 🫰  Home
 Welcome to the **Inventory Framework** documentation.
 Here you’ll find everything you need to set up, configure, and create inventories using IF.
 
 You can find practical examples in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
 
-## 🧩 Core Topics
-
+## 🫰 Introduction
 * [Installation](installation)
 * [Basic Usage](basic-usage)
 * [Configuration Guide](configuration-guide)
+
+## 🧩 Core Topics
 * [State Management](state-management)
 * [Interaction Handling](interaction-handling)
 * [Navigating Between Views](navigating-between-views)
@@ -26,5 +27,4 @@ You can find practical examples in the [examples directory](https://github.com/d
 * [Anvil Input](anvil-input) — Capture text input from players using an anvil GUI.
 
 ## ⚙️ Internal Mechanisms
-
 * [Protocol-Level Integrations](protocol-level-integrations)
