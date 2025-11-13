@@ -3,7 +3,7 @@
 **Layouts** is a InventoryFramework feature that let you organize items in a view by “drawing” where each item should go.
 
 * [Rending Layout Items](#rendering-layout-items)
-  * [Extending Layout Slot Behavior](#extending-layout-slot-behavior)
+* [Extended Layout Slot Behavior](#extended-layout-slot-behavior)
 * [Configuration Rules](#configuration-rules)
 * [Example Usage](#example-usage)
 
@@ -35,7 +35,7 @@ public void onFirstRender(@NotNull RenderContext render) {
 > [!TIP]
 > Other Inventory Framework features integrate with layouts out of the box. For instance, when using [Pagination](pagination), the paginated items automatically adjust to the layout without any additional configuration.
 
-#### Extending layout slot behavior
+## Extended layout slot behavior
 
 You may have noticed that even if there are multiple **“#”** symbols in the layout, a single `layoutSlot('#', ...)` call is enough to fill **all** of them. **Each matching character automatically gets assigned the same item or behavior.**
 
