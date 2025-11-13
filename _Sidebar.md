@@ -3,8 +3,10 @@ to the **Inventory Framework** documentation.
 Here you’ll find everything you need to set up, configure, and extend your inventory-based views.
 
 ## Core Topics
-* [Installation](installation)
-* [Basic Usage](basic-usage)
+
+#### [Installation](installation)
+#### [Basic Usage](basic-usage)
+
 * [Configuration Guide](configuration-guide)
 * [State Management](state-management)
 * [Interaction Handling](interaction-handling)
