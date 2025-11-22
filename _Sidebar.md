@@ -6,9 +6,9 @@ Welcome to the **Inventory Framework** documentation.
 * [Configuration Guide](configuration-guide)
 
 ## 🧩 Core Topics
-* [State Management](state-management)
 * [Interaction Handling](interaction-handling)
 * [Navigating Between Views](navigating-between-views)
+* [State Management](state-management)
 
 ## 💡 Built-In Features
 * [Pagination](pagination) — Display large collections of items across multiple pages.
