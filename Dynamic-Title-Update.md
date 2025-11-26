@@ -42,12 +42,15 @@ public void resetTitleForPlayer(T player);
 
 In the example below, we will create a counter with initial value of zero and schedules the view to update every 1 second and on each update the counter will be incremented by one.
 
+<img src="https://github.com/user-attachments/assets/5130d763-193a-4165-a9f3-2b1915e44254" align="right">
+
 ```java
-private final MutableIntState counterState = mutableIntState(0);
+private final MutableIntState counterState = mutableState(0);
 
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.title("Initial title").scheduleUpdate(20L);
+    config.title("Initial title")
+        .scheduleUpdate(10L /* intervalInTicks */);
 }
 
 @Override
@@ -56,6 +59,7 @@ public void onUpdate(Context update) {
     update.updateTitleForEveryone(String.format("Updated title: %d", count));
 }
 ```
+
 
 Using `resetTitle*` after `updateTitle*` resets the title to "Initial title".
 
