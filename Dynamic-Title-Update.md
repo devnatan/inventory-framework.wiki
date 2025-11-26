@@ -55,8 +55,9 @@ public void onInit(ViewConfigBuilder config) {
 
 @Override
 public void onUpdate(Context update) {
-    final int count = counterState.increment(update);
-    final String newTitle = String.format("Updated title: %d", count)
+    int count = counterState.increment(update);
+    String newTitle = String.format("Updated title: %d", count);
+
     update.updateTitleForEveryone(newTitle);
 }
 ```
