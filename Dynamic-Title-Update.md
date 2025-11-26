@@ -1,6 +1,6 @@
 The Dynamic Title Update feature allows the developer to change the title of a view that's open, being displayed to the player, to be changed without requiring closing it, changing the title and opening it again.
 
-###### *Dynamic Title Update is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent. See the Versions Compatibility table to know if it will work on your server.*
+###### *Dynamic Title Update is a [Protocol-Level Integration](Protocol-Level-Integrations) so its behavior is based on the current version and software of the server it is running on and may be inconsistent. See the [Versions Compatibility](#versions-compatibility) table to know if it will work on your server.*
 
 ## Basic Usage
 
@@ -31,18 +31,6 @@ Using `resetTitle*` after `updateTitle*` resets the title to "Initial title".
 
 This example uses [State Management](state-management) and [Scheduled Updates](scheduled-updates) features.
 
-## Versions Compatibility
-
-| Server version   | Minimum IF version | Status            |
-|------------------|--------------------|-------------------|
-| v1.8              | v1.0               | ✅ Supported     |
-| v1.9-1.16         | v2.4.0             | ✅ Supported     |
-| v1.17–1.18        | v3.0.0             | ✅ Supported     |
-| v1.19             | v3.0.0-rc.2        | ✅ Supported     |
-| v1.20             | v3.0.2             | ✅ Supported     |
-| v1.20.4           | v3.1.0             | ✅ Supported     |
-| v1.21+            | v3.3.0             | ✅ Supported     |
-
 ## API Methods Signature
 
 ```java
@@ -66,3 +54,15 @@ public void resetTitleForPlayer(T player);
 ```
 
 `updateTitleForPlayer` and `resetTitleForPlayer` the "player" is the subject of the context, if it's used in a click context the title will be updated only to the player that clicked on something.
+
+## Versions Compatibility
+
+| Server version   | Minimum IF version | Status            |
+|------------------|--------------------|-------------------|
+| v1.8              | v1.0               | ✅ Supported     |
+| v1.9-1.16         | v2.4.0             | ✅ Supported     |
+| v1.17–1.18        | v3.0.0             | ✅ Supported     |
+| v1.19             | v3.0.0-rc.2        | ✅ Supported     |
+| v1.20             | v3.0.2             | ✅ Supported     |
+| v1.20.4           | v3.1.0             | ✅ Supported     |
+| v1.21+            | v3.3.0             | ✅ Supported     |
