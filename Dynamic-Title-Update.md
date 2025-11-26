@@ -40,7 +40,7 @@ public void resetTitleForPlayer(T player);
 
 ## Basic Usage
 
-In the example below, we will create a counter with initial value of zero and schedules the view to update every 1 second and on each update the counter will be incremented by one.
+In the example below, we will create a counter with initial value of zero and schedules the view to update every 0,5 seconds and on each update the counter will be incremented by one.
 
 <img src="https://github.com/user-attachments/assets/5130d763-193a-4165-a9f3-2b1915e44254" align="right">
 
