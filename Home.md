@@ -28,18 +28,19 @@ If there's any issue with a different minecraft version, please report it in
 Here is the compatibility table, see if your version is compatible before trying to use this library.\
 (This table doesn't apply to Protocol-Level Integrations)
 
-| MC version   | Minimum IF version | Status       |
-|--------------|--------------------|--------------|
-| 1.8          | v1.x               | ✅ Supported |
-| 1.9          | v2.4.x             | ✅ Supported |
-| 1.10–1.18    | v2.5.x             | ✅ Supported |
-| 1.19         | v2.5.4-rc.1        | ✅ Supported |
-| 1.20         | v3.0.0-EAP         | ✅ Supported |
-| 1.20.2       | v3.0.3             | ✅ Supported |
-| 1.20.4       | v3.1.0-beta        | ✅ Supported |
-| 1.21.x       | v3.2.0              | ✅ Supported |
-| 1.21.5       | v3.3.0              | ✅ Supported |
-| 1.21.7       | v3.4.0              | ✅ Supported |
+| MC version     | Minimum IF version | Status       |
+|----------------|--------------------|--------------|
+| 1.8            | v1.x               | ✅ Supported |
+| 1.9            | v2.4.x             | ✅ Supported |
+| 1.10–1.18      | v2.5.x             | ✅ Supported |
+| 1.19           | v2.5.4-rc.1        | ✅ Supported |
+| 1.20           | v3.0.0-EAP         | ✅ Supported |
+| 1.20.2         | v3.0.3             | ✅ Supported |
+| 1.20.4         | v3.1.0-beta        | ✅ Supported |
+| 1.21.x         | v3.2.0             | ✅ Supported |
+| 1.21.5         | v3.3.0             | ✅ Supported |
+| 1.21.7         | v3.4.0             | ✅ Supported |
+| 1.21.8–1.21.10 | v3.5.5             | ✅ Supported |
 
 ## About Third Party Libraries
 
