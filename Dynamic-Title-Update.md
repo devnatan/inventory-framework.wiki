@@ -57,12 +57,13 @@ public void resetTitleForPlayer(T player);
 
 ## Versions Compatibility
 
-| Server version   | Minimum IF version | Status            |
-|------------------|--------------------|-------------------|
-| v1.8              | v1.0               | ✅ Supported     |
-| v1.9-1.16         | v2.4.0             | ✅ Supported     |
-| v1.17–1.18        | v3.0.0             | ✅ Supported     |
-| v1.19             | v3.0.0-rc.2        | ✅ Supported     |
-| v1.20             | v3.0.2             | ✅ Supported     |
-| v1.20.4           | v3.1.0             | ✅ Supported     |
-| v1.21+            | v3.3.0             | ✅ Supported     |
+| Server version   | Minimum IF version | Status           |
+|------------------|--------------------|------------------|
+| 1.8              | v1.0               | ✅ Supported     |
+| 1.9–1.16         | v2.4.0             | ✅ Supported     |
+| 1.17–1.18        | v3.0.0             | ✅ Supported     |
+| 1.19             | v3.0.0-rc.2        | ✅ Supported     |
+| 1.20             | v3.0.2             | ✅ Supported     |
+| 1.20.4           | v3.1.0             | ✅ Supported     |
+| 1.21.1–1.21.4    | v3.3.0             | ✅ Supported     |
+| 1.21.5–1.21.10   | v3.5.5             | ✅ Supported     |
