@@ -31,6 +31,44 @@ Using `resetTitle*` after `updateTitle*` resets the title to "Initial title".
 
 This example uses [State Management](state-management) and [Scheduled Updates](scheduled-updates) features.
 
+## Using Text Components (v3.7.0+)
+
+Since v3.7.0 you can use [Adventure Chat Components](https://docs.papermc.io/adventure/text/) as inventory title.
+
+<img src="https://github.com/user-attachments/assets/6773cb75-a123-418e-a20d-f45281fadb0b" align="right">
+
+```java
+import net.kyori.adventure.text.Component;
+
+private final MutableIntState countState = mutableState(0);
+
+@Override
+public void onInit(@NotNull ViewConfigBuilder config) {
+    config.title("&4Auto update")
+        .scheduleUpdate(10L /* intervalInTicks */);
+}
+
+@Override
+public void onUpdate(@NotNull Context update) {
+    int count = countState.increment(update);
+    Random random = ThreadLocalRandom.current();
+    TextColor textColor = TextColor.color(
+            random.nextInt(0, 255),
+            random.nextInt(0, 255),
+            random.nextInt(0, 255)
+    );
+    Component newTitle = Component.text(
+        String.format("Auto update (%d)", count),
+        textColor
+    );
+
+    update.updateTitleForPlayer(newTitle);
+}
+```
+
+> [!TIP]
+> `inventory-framework-platform-paper` is needed on classpath in order to use
+
 ## API Methods Signature
 
 ```java
