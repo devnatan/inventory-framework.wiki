@@ -65,7 +65,7 @@ public void onUpdate(Context update) {
 ```
 
 > [!TIP]
-> To use Adventure components as titles, make sure the `inventory-framework-platform-paper` module is on your classpath.
+> To use Adventure components as titles, make sure the `inventory-framework-platform-paper` module is on your classpath. See the [Installation guide](https://github.com/devnatan/inventory-framework/wiki/installation#paper) for details.
 
 ## API Methods Signature
 
