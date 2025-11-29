@@ -35,6 +35,9 @@ This example uses [State Management](state-management) and [Scheduled Updates](s
 
 Starting from v3.7.0, you can use [Adventure Text Components](https://docs.papermc.io/adventure/text/) as inventory titles.
 
+> [!NOTE]
+> To use Adventure components as titles, make sure the `inventory-framework-platform-paper` module is on your classpath. See the [Installation guide](https://github.com/devnatan/inventory-framework/wiki/installation#paper) for details.
+
 <img src="https://github.com/user-attachments/assets/6773cb75-a123-418e-a20d-f45281fadb0b" align="right">
 
 ```java
@@ -63,9 +66,6 @@ public void onUpdate(Context update) {
     update.updateTitleForPlayer(newTitle);
 }
 ```
-
-> [!TIP]
-> To use Adventure components as titles, make sure the `inventory-framework-platform-paper` module is on your classpath. See the [Installation guide](https://github.com/devnatan/inventory-framework/wiki/installation#paper) for details.
 
 ## API Methods Signature
 
