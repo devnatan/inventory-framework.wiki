@@ -38,8 +38,6 @@ Since v3.7.0 you can use [Adventure Chat Components](https://docs.papermc.io/adv
 <img src="https://github.com/user-attachments/assets/6773cb75-a123-418e-a20d-f45281fadb0b" align="right">
 
 ```java
-import net.kyori.adventure.text.Component;
-
 private final MutableIntState countState = mutableState(0);
 
 @Override
