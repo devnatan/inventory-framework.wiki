@@ -41,13 +41,13 @@ Since v3.7.0 you can use [Adventure Chat Components](https://docs.papermc.io/adv
 private final MutableIntState countState = mutableState(0);
 
 @Override
-public void onInit(@NotNull ViewConfigBuilder config) {
+public void onInit(ViewConfigBuilder config) {
     config.title("&4Auto update")
         .scheduleUpdate(10L /* intervalInTicks */);
 }
 
 @Override
-public void onUpdate(@NotNull Context update) {
+public void onUpdate(Context update) {
     int count = countState.increment(update);
     Random random = ThreadLocalRandom.current();
     TextColor textColor = TextColor.color(
