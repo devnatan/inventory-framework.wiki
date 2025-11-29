@@ -33,7 +33,7 @@ This example uses [State Management](state-management) and [Scheduled Updates](s
 
 ## Using Text Components (v3.7.0+)
 
-Since v3.7.0 you can use [Adventure Chat Components](https://docs.papermc.io/adventure/text/) as inventory title.
+Starting from v3.7.0, you can use [Adventure Text Components](https://docs.papermc.io/adventure/text/) as inventory titles.
 
 <img src="https://github.com/user-attachments/assets/6773cb75-a123-418e-a20d-f45281fadb0b" align="right">
 
@@ -65,7 +65,7 @@ public void onUpdate(Context update) {
 ```
 
 > [!TIP]
-> `inventory-framework-platform-paper` is needed on classpath in order to use
+> To use Adventure components as titles, make sure the `inventory-framework-platform-paper` module is on your classpath.
 
 ## API Methods Signature
 
