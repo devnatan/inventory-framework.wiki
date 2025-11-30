@@ -97,7 +97,43 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-## Affects Player Interaction
+## Player Interaction Rules
+
+Controls **how players are allowed to interact** with the inventory.
+
+#### `cancelAllInteractions()`
+
+Shortcut to cancel all interactions.
+
+#### `cancelOnClick()`
+
+Cancels all click interactions. Prevents items from being moved.
+
+<img src="https://github.com/user-attachments/assets/2832f1e0-6d98-4c29-977a-e92436027165" alt="Preview" align="right" />
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.cancelOnClick();
+}
+```
+
+<br>
+
+#### `cancelOnDrag()`
+
+Cancels dragging items across slots.
+
+<img src="https://github.com/user-attachments/assets/06cddc7a-42d8-47b1-8150-173b9ecd0da3" alt="Preview" align="right" />
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.cancelOnDrag();
+}
+```
+
+---
 
 * [`cancelOnClick()`](#)
 * [`cancelOnDrag()`](#)
