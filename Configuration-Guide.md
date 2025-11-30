@@ -67,7 +67,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-<br><br><br>
+<br><br>
 
 #### `maxSize()`
 
