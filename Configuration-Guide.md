@@ -67,7 +67,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-<br><br>
+<br>
 
 #### `maxSize()`
 
@@ -82,7 +82,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-<br>
+<br><br><br>
 
 #### `type(me.devnatan.inventoryframework.ViewType)`
 
