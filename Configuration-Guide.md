@@ -157,9 +157,21 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
----
+#### `interactionDelay(Duration)` _(experimental)_
 
-* [`interactionDelay(Duration)`](#)
+Adds a delay before any interaction becomes valid.
+Actions performed before the delay ends are cancelled.
+
+<img alt="Preview" src="https://github.com/user-attachments/assets/96a23eae-00b6-405a-8b27-38dca1e0f41f" align="right">
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.interactionDelay(Duration.ofSeconds(3));
+}
+```
+
+##### In the example video, the player clicks multiple times, but all interactions are delayed by 3 seconds.
 
 ## Structure Modification
 
