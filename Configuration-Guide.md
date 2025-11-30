@@ -1,12 +1,6 @@
 This guide covers all configuration options available.
 Use these options inside `onInit(...)` to define how a view behaves, looks, and interacts with players.
 
-* [Container Properties](#container-properties)
-* [Affects Player Interaction](#affects-player-interaction)
-* [Structure Modification](#structure-modification)
-* [Internal Behavior](#internal-behavior)
-* [Extension to External Features](#extension-to-external-features)
-
 ## Inventory Appearance & Structure
 
 Options that define how the inventory container *itself* is created.
