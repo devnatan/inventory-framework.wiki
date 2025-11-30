@@ -1,6 +1,18 @@
 This guide covers all configuration options available.
 Use these options inside `onInit(...)` to define how a view behaves, looks, and interacts with players.
 
+## Per-Player Configuration
+
+Antes de continuar, saiba que as configurações definidas no `onInit` são a configuração base para a view, caso você queira alterar a configuração para um jogador como por exemplo alterar o título apenas para ele em específico use `modifyConfig` no onOpen. Todas as opções usadas no `onInit` são suportadas, por jogador, no `onOpen`.
+
+```java
+@Override
+public void onOpen(OpenContext open) {
+    Player player = open.getPlayer();
+    open.modifyConfig().title(String.format("Hi, %s!", player.getName()))
+}
+```
+
 ## Inventory Appearance & Structure
 
 Options that define how the inventory container *itself* is created.
