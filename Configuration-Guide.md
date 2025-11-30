@@ -67,6 +67,8 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
+<br>
+
 #### `maxSize()`
 
 Automatically sets the inventory to the largest size allowed by its type.
@@ -80,7 +82,9 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-### `type(me.devnatan.inventoryframework.ViewType)`
+<br>
+
+#### `type(me.devnatan.inventoryframework.ViewType)`
 
 Defines the underlying container type (e.g. `ANVIL`, `HOPPER`, `DISPENSER`…).
 
