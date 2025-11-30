@@ -135,12 +135,30 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
+#### `cancelOnDrop()`
+
+Cancels item drops while the inventory is open. To cancel pickups see [`cancelOnPickup`](#cancelOnPickup).
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.cancelOnDrop();
+}
+```
+
+#### `cancelOnPickup()`
+
+Cancels item pickup while the inventory is open. To cancel drops see [`cancelOnDrop`](#cancelOnDrop).
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.cancelOnPickup();
+}
+```
+
 ---
 
-* [`cancelOnClick()`](#)
-* [`cancelOnDrag()`](#)
-* [`cancelOnDrop()`](#)
-* [`cancelOnPickup()`](#)
 * [`interactionDelay(Duration)`](#)
 
 ## Structure Modification
