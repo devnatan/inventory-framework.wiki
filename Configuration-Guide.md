@@ -21,7 +21,7 @@ public void onOpen(OpenContext open) {
 
 Options that define how the inventory container *itself* is created.
 
-#### `title(String)`
+#### `title(String label)`
 
 Sets the initial title of the inventory.
 
@@ -34,7 +34,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-#### `title(net.kyori.adventure.text.Component)`
+#### `title(Component label)`
 
 Sets the initial title using an [Adventure Text Component](https://docs.papermc.io/adventure/text).
 
@@ -51,12 +51,12 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-#### `size(int)`
+#### `size(int slots)` / `size(int lines)`
 
 Sets the inventory size.
 
 You may specify:
-* Number of rows → `size(4)`
+* Number of lines → `size(4)`
 * Absolute number of slots → `size(45)`
 
 <img src="https://github.com/DevNatan/inventory-framework/assets/24600258/4c446a98-19cc-4806-bda9-6f3f5fc50f01" alt="Preview" align="right">
@@ -64,7 +64,7 @@ You may specify:
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.size(4);   // 4 rows (36 slots)
+    config.size(4);   // 4 lines (36 slots)
     config.size(45);  // explicit number of slots
 }
 ```
@@ -86,7 +86,7 @@ public void onInit(ViewConfigBuilder config) {
 
 <br><br><br>
 
-#### `type(me.devnatan.inventoryframework.ViewType)`
+#### `type(me.devnatan.inventoryframework.ViewType type)`
 
 Defines the underlying container type (e.g. `ANVIL`, `HOPPER`, `DISPENSER`…).
 
@@ -98,6 +98,13 @@ public void onInit(ViewConfigBuilder config) {
     config.type(ViewType.SHULKER_BOX);
 }
 ```
+
+#### `layout(String... pattern)`
+
+Defines the structural layout of the inventory.  
+Each character in the array represents a slot, and each string corresponds to a row in the layout.
+
+See [Layouts](https://github.com/devnatan/inventory-framework/wiki/layouts) for more details.
 
 ## Player Interaction Rules
 
@@ -157,7 +164,7 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-#### `interactionDelay(Duration)` _(experimental)_
+#### `interactionDelay(Duration delay)` _(experimental)_
 
 Adds a delay before any interaction becomes valid.
 Actions performed before the delay ends are cancelled.
@@ -174,14 +181,41 @@ public void onInit(ViewConfigBuilder config) {
 
 <h6 align="right">In the example video, the player clicks multiple times, but all interactions are delayed by 3 seconds.</h6>
 
-## Structure Modification
+## Update & Lifecycle Behavior
 
-* [`layout(String[])`](#)
+#### `scheduleUpdate(long intervalInTicks)` / `scheduleUpdate(Duration interval)`
 
-## Internal Behavior
+Schedules periodic updates for the inventory.
+Triggers `onUpdate(Context)` automatically.
 
-* [`transitiveInitialData(boolean)`](#)
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.scheduleUpdate(20L); // every 1 second
+    config.scheduleUpdate(Duration.ofSeconds(5)); // every 5 seconds
+}
+```
 
-## Extension to External Features
+See [Scheduled Updates](https://github.com/devnatan/inventory-framework/wiki/scheduled-updates) for more details.
 
-* [`scheduleUpdate(Duration)`](#)
+## Advanced Configuration
+
+#### `with(...)` / `use(...)`
+
+Adds configuration modifiers — internal advanced options.
+
+#### `transitiveInitialData(boolean isTransitive)`
+
+Controls whether initial data is passed when navigating between inventory.
+
+* `false (default)`: data from View A does _not_ transfer to View B
+* `true`: data from A is carried over to B
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.transitiveInitialData(true);
+}
+```
+
+See [Navigating Between Views](https://github.com/devnatan/inventory-framework/wiki/navigating-between-views#sharing-data-between-views) for more details.
