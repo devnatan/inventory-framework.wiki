@@ -18,11 +18,12 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
----
-
 #### `title(net.kyori.adventure.text.Component)`
 
-Changes the initial title of the inventory.
+Sets the initial title using an [Adventure Text Component](https://docs.papermc.io/adventure/text).
+
+> [!NOTE]
+> To use Adventure components as titles, make sure the `inventory-framework-platform-paper` module is on your classpath. See the [Installation guide](https://github.com/devnatan/inventory-framework/wiki/installation#paper) for details.
 
 <img src="https://github.com/DevNatan/inventory-framework/assets/24600258/cadac429-a218-4428-9855-9423337cabd3" alt="Preview" align="right">
 
