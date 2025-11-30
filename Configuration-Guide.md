@@ -24,6 +24,8 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
+---
+
 #### `title(net.kyori.adventure.text.Component)`
 
 Changes the initial title of the inventory.
