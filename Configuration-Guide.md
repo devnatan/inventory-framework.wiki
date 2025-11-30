@@ -51,22 +51,25 @@ public void onInit(ViewConfigBuilder config) {
 
 #### `size(int)`
 
-Sets the size of the inventory.
+Sets the inventory size.
+
+You may specify:
+* Number of rows → `size(4)`
+* Absolute number of slots → `size(45)`
 
 <img src="https://github.com/DevNatan/inventory-framework/assets/24600258/4c446a98-19cc-4806-bda9-6f3f5fc50f01" alt="Preview" align="right">
 
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.size(4); // rows
-    config.size(45); // full size
+    config.size(3);   // 3 rows (27 slots)
+    config.size(45);  // explicit number of slots
 }
 ```
 
 #### `maxSize()`
 
-Sets the size of the inventory to the maximum possible,\
-based on the inventory type.
+Automatically sets the inventory to the largest size allowed by its type.
 
 <img src="https://github.com/DevNatan/inventory-framework/assets/24600258/4b04d014-066b-4196-ab8c-17bfedb44ce1" alt="Preview" align="right">
 
@@ -77,7 +80,18 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-* [`type(ViewType)`](#)
+### `type(me.devnatan.inventoryframework.ViewType)`
+
+Defines the underlying container type (e.g. `ANVIL`, `HOPPER`, `DISPENSER`…).
+
+<img src="https://github.com/user-attachments/assets/bf1f337f-250c-499f-8091-d37a82c4c050" alt="Preview" align="right" />
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.type(ViewType.SHULKER_BOX);
+}
+```
 
 ## Affects Player Interaction
 
