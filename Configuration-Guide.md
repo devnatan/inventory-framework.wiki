@@ -2,13 +2,18 @@ This guide covers all configuration options available.
 Use these options inside `onInit(...)` to define how a view behaves, looks, and interacts with players.
 
 > [!TIP]
+> <img align="right" src="https://github.com/user-attachments/assets/1c95d5f7-1afe-4540-84dd-f408d3f239c9" />
 > If you need to adjust the configuration *per player*—for example, changing the title only for a specific player—you can use `modifyConfig` inside `onOpen`.
 > All configuration options available in `onInit` are also supported on a per-player basis within `onOpen`.
+> 
 > ```java
 > @Override
 > public void onOpen(OpenContext open) {
->     open.modifyConfig().title("Hi, " + open.getPlayer().getName());
+>     open.modifyConfig().title(String.format(
+>         "Hi, %s", open.getPlayer().getName()
+>     ));
 > }
+> ```
 
 ## Inventory Appearance & Structure
 
