@@ -1,6 +1,9 @@
 This guide covers all configuration options available.
 Use these options inside `onInit(...)` to define how a view behaves, looks, and interacts with players.
 
+* [Inventory Appearance & Structure](#inventory-appearance--structure)
+* [Player Interaction Rules](#player-interaction-rules)
+
 > [!TIP]
 > If you need to adjust the configuration *per player*—for example, changing the title only for a specific player—you can use `modifyConfig` inside `onOpen`.
 > All configuration options available in `onInit` are also supported on a per-player basis within `onOpen`.
