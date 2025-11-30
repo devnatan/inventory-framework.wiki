@@ -1,4 +1,5 @@
-*...This document is still being written...*
+This guide covers all configuration options available.
+Use these options inside `onInit(...)` to define how a view behaves, looks, and interacts with players.
 
 * [Container Properties](#container-properties)
 * [Affects Player Interaction](#affects-player-interaction)
@@ -6,13 +7,15 @@
 * [Internal Behavior](#internal-behavior)
 * [Extension to External Features](#extension-to-external-features)
 
-## Container Properties
+## Inventory Appearance & Structure
+
+Options that define how the inventory container *itself* is created.
 
 #### `title(String)`
 
-Changes the initial title of the inventory.
-
 <img src="https://github.com/DevNatan/inventory-framework/assets/24600258/089b0a86-90b3-4bb8-9c8d-d042b81cc267" alt="Preview" align="right">
+
+Sets the initial title of the inventory.
 
 ```java
 @Override
