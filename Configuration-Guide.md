@@ -62,12 +62,12 @@ You may specify:
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
-    config.size(3);   // 3 rows (27 slots)
+    config.size(4);   // 4 rows (36 slots)
     config.size(45);  // explicit number of slots
 }
 ```
 
-<br>
+<br><br><br>
 
 #### `maxSize()`
 
