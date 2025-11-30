@@ -170,8 +170,9 @@ public void onInit(ViewConfigBuilder config) {
     config.interactionDelay(Duration.ofSeconds(3));
 }
 ```
+<br>
 
-##### In the example video, the player clicks multiple times, but all interactions are delayed by 3 seconds.
+<h6 align="right">In the example video, the player clicks multiple times, but all interactions are delayed by 3 seconds.</h6>
 
 ## Structure Modification
 
