@@ -127,8 +127,6 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-<br>
-
 #### `cancelOnDrag()`
 
 Cancels dragging items across slots.
