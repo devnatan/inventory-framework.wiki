@@ -2,8 +2,6 @@ This guide covers all configuration options available.
 Use these options inside `onInit(...)` to define how a view behaves, looks, and interacts with players.
 
 > [!TIP]
-> It's important to understand that the configuration defined in `onInit` serves as the **base configuration** for the view.
->
 > If you need to adjust the configuration *per player*—for example, changing the title only for a specific player—you can use `modifyConfig` inside `onOpen`.
 > All configuration options available in `onInit` are also supported on a per-player basis within `onOpen`.
 > ```java
