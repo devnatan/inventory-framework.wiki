@@ -71,10 +71,10 @@ Each type of pagination behave in a different way.
 
 Asynchronous pagination allows the developer to use a `CompletableFuture` as data source. It works like dynamic pagination but it waits for the future to complete each time the page switches.
 
-Use `asyncPaginationState`/`buildAsyncPaginationState` to create asynchronous pagination.
+Use `*asyncPaginationState`/`buildAsync*PaginationState` to create asynchronous pagination.
 
 ```java
-private final State<Pagination> paginationState = paginationState(
+private final State<Pagination> paginationState = lazyAsyncPaginationState(
     (context) -> fetchClansFromDatabase(),
     (itemBuilder, value) -> ...
 );
@@ -93,7 +93,7 @@ There is a property called `isLoading` that changes every time the task to load 
 You can display an item like "Data is being loaded..." based on this condition. In the example below we show a clock while the data is loading.
 
 ```java
-private final State<Pagination> paginationState = paginationState(
+private final State<Pagination> paginationState = lazyAsyncPaginationState(
     (context) -> /* CompletableFuture */,
     (itemBuilder, value) -> ...
 );
