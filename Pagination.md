@@ -55,9 +55,12 @@ final State<Pagination> paginationState = paginationState(
 Pagination is a state-component that has different types of nature and way of working: statically, lazy or computed. As well as types of state (explained in [State Management](state-management)) that work in exactly the same way.
 
 Each type of pagination behave in a different way.
-* **Static**: data is loaded once the state is **created**. State creation happens when you use `state(...)` in view class top-level.
-* **Lazy**: data is loaded once the state is initialized. State initialization happens when a player opens the view inventory, that data is used for the entirety of the context lifetime, that means, while the player inventory stills open.
-* **Computed**: data is loaded in each inventory render. Inventory render happens when a player opens the view inventory and each time the view is updated.
+
+| Type | Behavior |
+|-|-|
+| Static | Data is loaded **once the state is created**. State creation **happens when you use `state(...)` in view** class top-level. |
+| Lazy | Data is loaded **once the state is initialized**. State initialization **happens when a player opens the view inventory**, that data is used for the entirety of the context lifetime, that means, while the player inventory stills open. |
+| Computed | Data is **loaded in each inventory render**. Inventory render happens when a player opens the view inventory and **each time the view is updated**. |
 
 Async pagination is the exactly same as all of the types above but with a difference that is waits a CompletableFuture to complete to get the data to render the inventory. So everything that I explained happens only when a CompletableFuture, supplied by the user, completes.
 
