@@ -62,7 +62,8 @@ Each type of pagination behave in a different way.
 | [`lazyPaginationState`](https://github.com/devnatan/inventory-framework/blob/403b7f9352ef041ad01911ef1add2b71aec2b0bc/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/state/StateAccess.java#L228) | Data is loaded **once the state is initialized**. State initialization **happens when a player opens the view inventory**, that data is used for the entirety of the context lifetime, that means, while the player inventory stills open. |
 | [`computedPaginationState`](https://github.com/devnatan/inventory-framework/blob/403b7f9352ef041ad01911ef1add2b71aec2b0bc/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/state/StateAccess.java#L198) | Data is **loaded in each inventory render**. Inventory render happens when a player opens the view inventory and **each time the view is updated**. |
 
-Async pagination is the exactly same as all of the types above but with a difference that is waits a CompletableFuture to complete to get the data to render the inventory. So everything that I explained happens only when a CompletableFuture, supplied by the user, completes.
+> [!TIP]
+> Async pagination is the exactly same as all of the types above but with a difference that is waits a CompletableFuture to complete to get the data to render the inventory. So everything that I explained happens only when a CompletableFuture, supplied by the user, completes.
 
 ## Asynchronous Pagination
 
