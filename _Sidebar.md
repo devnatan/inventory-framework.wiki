@@ -20,8 +20,8 @@ Welcome to the **Inventory Framework** documentation.
 * [Dynamic Title Update](dynamic-title-update) — Update the inventory’s title in real time.
 
 ## 🤓 Advanced Usage
-* [Shared Contexts](shared-contexts)
 * [Refs API](refs-api)
+* [Shared Contexts](shared-contexts)
 * [Endless Contexts](endless-contexts)
 
 ## ⚙️ Internal Mechanisms
