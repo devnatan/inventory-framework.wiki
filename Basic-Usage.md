@@ -187,6 +187,42 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
+### Filling a row or column
+
+> [!NOTE]
+> `row`/`column` (and the shortcuts below) are experimental and not yet subject to the general compatibility guarantees.
+
+Unlike `layoutSlot` (needs a layout configured) or `availableSlot` (fills wherever's next free in the whole container), `row`/`column` let you fill a **specific** row or column, in order, without needing a layout.
+
+Slots are 1-indexed and filled left-to-right for rows, top-to-bottom for columns, skipping any slot that's already occupied (e.g. by a layout item). Calling it more times than the row/column can hold throws a `SlotFillExceededException`.
+
+```java
+@Override
+public void onFirstRender(RenderContext render) {
+    // Fills the whole first row, left to right.
+    for (int i = 0; i < render.getContainer().getColumnsCount(); i++) {
+        render.row(1).withItem(new ItemStack(Material.LIME_STAINED_GLASS_PANE));
+    }
+}
+```
+
+Use `firstRow()`/`lastRow()`/`firstColumn()`/`lastColumn()` as shortcuts for the first/last row or column, so you don't need to know the container's dimensions or hardcode `1`:
+
+```java
+@Override
+public void onFirstRender(RenderContext render) {
+    render.firstRow().withItem(new ItemStack(Material.LIME_STAINED_GLASS_PANE));
+    render.lastColumn().withItem(new ItemStack(Material.ORANGE_STAINED_GLASS_PANE));
+}
+```
+
+There's also a `BiConsumer` overload for both, matching `availableSlot`'s pattern, where the first parameter is the iteration index within the row/column:
+
+```java
+render.row(1, (index, builder) -> builder.withItem(...));
+render.lastColumn((index, builder) -> builder.withItem(...));
+```
+
 ## Rendering Dynamic Items
 
 The declaration for rendering dynamic items is similar to static the only difference is that you will need to pass a render function parameter to the item instead of the item itself.
