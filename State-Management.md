@@ -75,6 +75,7 @@ States are used to store data for a context.
 * [Computed State](#computed-state)
 * [Lazy State](#lazy-state)
 * [Initial State](#initial-state)
+* [Timer State](#timer-state)
 
 ## Mutable State
 
@@ -192,4 +193,73 @@ viewFrame.open(
     player,
     ImmutableMap.of(SOME_ID, "github")
 );
+```
+
+## Timer State
+
+> **Note:** `Timer` / `TimerState` is experimental (`@ApiStatus.Experimental`) and not yet subject to the general compatibility guarantees.
+
+A **Timer State** holds a `Timer` that, unlike [`scheduleUpdate(long)`](scheduled-updates), can have its interval changed and can be paused and resumed **at runtime**, without opening a new view.
+
+```java
+TimerState timer = timerState(20L /* initial interval, in ticks */);
+```
+
+Kotlin has a `Duration`-based overload:
+
+```kotlin
+val timer = timerState(1.seconds)
+```
+
+To actually drive the view's updates from a timer, pass it to `scheduleUpdate` instead of a raw tick count:
+
+```java
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.scheduleUpdate(timerState);
+}
+```
+
+`onUpdate(Context)` is then called every time the timer's current interval elapses, exactly like [Scheduled Updates](scheduled-updates#global-trigger) — the difference is that the timer itself can be paused or have its interval changed afterwards, and that takes effect immediately.
+
+`Timer` exposes:
+
+| Method | Description |
+|---|---|
+| `initialInterval()`   | The interval, in ticks, the timer was created with. |
+| `currentInterval()`   | The interval, in ticks, the timer is currently running at. |
+| `changeInterval(long)`| Changes the interval. Takes effect on the next tick, elapsed time is reset. |
+| `isPaused()`          | Whether the timer is currently paused. |
+| `pause()`             | Toggles the paused state and returns the new value. |
+
+**Real-world example**
+
+A clock item that pauses/resumes the timer when clicked, and an arrow item that cycles through a few intervals when clicked.
+
+```java
+private final TimerState timerState = timerState(20L);
+
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.scheduleUpdate(timerState);
+}
+
+@Override
+public void onFirstRender(RenderContext render) {
+    render.firstSlot()
+        .onRender(context -> {
+            Timer timer = timerState.get(context);
+            context.setItem(new ItemStack(timer.isPaused() ? Material.WHITE_STAINED_GLASS_PANE : Material.CLOCK));
+        })
+        .onClick(context -> timerState.get(context).pause())
+        .updateOnStateChange(timerState);
+
+    render.lastSlot()
+        .onRender(context -> context.setItem(new ItemStack(Material.ARROW, (int) (timerState.get(context).currentInterval() / 20))))
+        .onClick(context -> {
+            Timer timer = timerState.get(context);
+            timer.changeInterval((timer.currentInterval() % 100) + 20);
+        })
+        .updateOnStateChange(timerState);
+}
 ```

@@ -41,6 +41,7 @@ Here is the compatibility table, see if your version is compatible before trying
 | 1.21.5         | v3.3.0             | ✅ Supported |
 | 1.21.7         | v3.4.0             | ✅ Supported |
 | 1.21.8–1.21.10 | v3.5.5             | ✅ Supported |
+| 26.x           | Unreleased         | ✅ Supported |
 
 ## About Third Party Libraries
 
@@ -49,7 +50,7 @@ see the list of [third-party libraries](https://github.com/DevNatan/inventory-fr
 
 ## Local Development
 
-Minimum requirement is JDK 21 but Inventory Framework souce is written in Language Level 8!
+Minimum requirement is JDK 21 but Inventory Framework souce is written in Language Level 8! (`inventory-framework-platform-paper` alone requires JDK 25 to compile against Paper's 26.x API — Gradle's toolchain support will auto-provision it for you if it's not already installed.)
 
 Install **Kotlin SDK** if you are going to develop in Kotlin source sets (available in all modules).
 

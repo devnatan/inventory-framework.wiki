@@ -50,7 +50,18 @@ public void onFirstRender(RenderContext render) {
 
 When scheduled updates are enabled for a view, the global `onUpdate` trigger is automatically invoked each time the view’s scheduled update interval elapses.
 
-This allows you to execute recurring logic (e.g., dynamic data updates, or timed effects like changing items) without manually managing a [Timer State](state-management).
+This allows you to execute recurring logic (e.g., dynamic data updates, or timed effects like changing items) without manually managing timing yourself.
+
+If you need the interval to change at runtime, or the ability to pause/resume updates, use a [Timer State](state-management#timer-state) instead of a fixed tick count — pass it to `scheduleUpdate` the same way:
+
+```java
+private final TimerState timerState = timerState(20L);
+
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.scheduleUpdate(timerState);
+}
+```
 
 ```java
 @Override

@@ -196,6 +196,21 @@ public void onInit(ViewConfigBuilder config) {
 
 See [Scheduled Updates](https://github.com/devnatan/inventory-framework/wiki/scheduled-updates) for more details.
 
+#### `scheduleUpdate(TimerState timerState)`
+
+Same as above, but driven by a [Timer State](https://github.com/devnatan/inventory-framework/wiki/state-management#timer-state) instead of a fixed tick count — the interval can be changed and the timer paused/resumed at runtime.
+
+```java
+private final TimerState timerState = timerState(20L);
+
+@Override
+public void onInit(ViewConfigBuilder config) {
+    config.scheduleUpdate(timerState);
+}
+```
+
+> **Note:** experimental (`@ApiStatus.Experimental`).
+
 ## Advanced Configuration
 
 #### `with(...)` / `use(...)`
