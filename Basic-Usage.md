@@ -189,10 +189,7 @@ public void onFirstRender(RenderContext render) {
 
 ### Filling a row or column
 
-> [!NOTE]
-> `row`/`column` (and the shortcuts below) are experimental and not yet subject to the general compatibility guarantees.
-
-Unlike `layoutSlot` (needs a layout configured) or `availableSlot` (fills wherever's next free in the whole container), `row`/`column` let you fill a **specific** row or column, in order, without needing a layout.
+`row`/`column` let you fill a **specific** row or column, in order.
 
 Slots are 1-indexed and filled left-to-right for rows, top-to-bottom for columns, skipping any slot that's already occupied (e.g. by a layout item). Calling it more times than the row/column can hold throws a `SlotFillExceededException`.
 
