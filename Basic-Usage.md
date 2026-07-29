@@ -191,19 +191,21 @@ public void onFirstRender(RenderContext render) {
 
 `row`/`column` let you fill a **specific** row or column, in order.
 
+> **Each call fills exactly one item**, into the next available slot of that row/column — it does not fill the whole row/column by itself. To fill an entire row/column, call it once per item (e.g. in a loop), the same way you would with `availableSlot`.
+
 Slots are 1-indexed and filled left-to-right for rows, top-to-bottom for columns, skipping any slot that's already occupied (e.g. by a layout item). Calling it more times than the row/column can hold throws a `SlotFillExceededException`.
 
 ```java
 @Override
 public void onFirstRender(RenderContext render) {
-    // Fills the whole first row, left to right.
+    // Each iteration fills ONE slot; 9 calls are needed to fill a 9-wide row.
     for (int i = 0; i < render.getContainer().getColumnsCount(); i++) {
         render.row(1).withItem(new ItemStack(Material.LIME_STAINED_GLASS_PANE));
     }
 }
 ```
 
-Use `firstRow()`/`lastRow()`/`firstColumn()`/`lastColumn()` as shortcuts for the first/last row or column, so you don't need to know the container's dimensions or hardcode `1`:
+Use `firstRow()`/`lastRow()`/`firstColumn()`/`lastColumn()` as shortcuts for the first/last row or column, so you don't need to know the container's dimensions or hardcode `1`. These also fill one item per call.
 
 ```java
 @Override
@@ -213,10 +215,15 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
-There's also a `BiConsumer` overload for both, matching `availableSlot`'s pattern, where the first parameter is the iteration index within the row/column:
+#### `row(n)` vs `row(n, factory)`
+
+Both overloads (and their `column`/`firstRow`/`lastRow`/`firstColumn`/`lastColumn` counterparts) still fill **one item per call** — the factory variant doesn't fill more slots, it just changes *when* the item builder is created:
+
+* `row(1)` creates the builder immediately and returns it, so you configure it inline with whatever's already in scope: `render.row(1).withItem(...).onClick(...)`.
+* `row(1, (index, builder) -> ...)` defers creating the builder until the slot is actually resolved, and passes you `index` — the position of that call within the row/column (0, 1, 2...) — as a parameter, instead of you tracking a loop variable yourself. This is mainly handy for pulling from a list by index or reusing a method reference across calls: `render.row(1, this::renderRowItem)`.
 
 ```java
-render.row(1, (index, builder) -> builder.withItem(...));
+render.row(1, (index, builder) -> builder.withItem(items.get(index)));
 render.lastColumn((index, builder) -> builder.withItem(...));
 ```
 
