@@ -26,7 +26,7 @@ If there's any issue with a different minecraft version, please report it in
 [Issue Reporting](https://github.com/DevNatan/inventory-framework/issues) section.
 
 Here is the compatibility table, see if your version is compatible before trying to use this library.\
-(This table doesn't apply to [Protocol-Level Integrations](https://github.com/devnatan/inventory-framework/wiki/protocol-level-integrations))
+(This table doesn't apply to [Protocol-Level Integrations](./protocol-level-integrations))
 
 | MC version     | Minimum IF version | Status       |
 |----------------|--------------------|--------------|
