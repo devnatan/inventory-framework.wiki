@@ -79,4 +79,4 @@ Run `./gradlew lint` to format code and `./gradlew build` to run checks!
 
 * [Issue Tracker](https://github.com/DevNatan/inventory-framework/issues)
 * My personal Discord `rzvtnt` (ID: `1275209324377145416`) ([click to send friend request](https://discord.com/users/1275209324377145416))
-* We are on [PaperMC Discord at #paper-dev](https://discord.com/invite/papermc) as well
+* I'm on PaperMC and Spigot Discord servers as well, u can mention me there!
