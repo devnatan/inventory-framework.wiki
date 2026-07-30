@@ -41,7 +41,7 @@ Here is the compatibility table, see if your version is compatible before trying
 | 1.21.5         | v3.3.0             | ✅ Supported |
 | 1.21.7         | v3.4.0             | ✅ Supported |
 | 1.21.8–1.21.10 | v3.5.5             | ✅ Supported |
-| 26.x           | Unreleased         | ✅ Supported |
+| 26.x           | v3.8.0.-alpha      | ✅ Supported |
 
 ## About Third Party Libraries
 
