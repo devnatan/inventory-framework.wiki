@@ -27,4 +27,7 @@ Welcome to the **Inventory Framework** documentation.
 ## ⚙️ Internal Mechanisms
 * [Protocol-Level Integrations](protocol-level-integrations)
 
+## 🛠️ Tooling
+* [IntelliJ Tooling Plugin](intellij-tooling-plugin) — Live inventory preview and API inspections in the IDE.
+
 You can find practical examples in the [examples directory](https://github.com/devnatan/inventory-framework/tree/main/examples).
