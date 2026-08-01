@@ -1,65 +1,50 @@
-The `intellij-plugin` module ships an IntelliJ IDEA plugin for Inventory Framework: a **live inventory preview** for `View` classes and inline `Views.rows(...)` chains, plus an inspection that flags usage of `@ApiStatus.Experimental`/`@ApiStatus.Internal` API.
+The IntelliJ Tooling Plugin adds a **live preview** of your inventories directly inside IntelliJ IDEA: open a `View` class (or a view built with `Views.rows(...)`) and see what it will actually look like, right next to your code, updating as you type. It also warns you when you're using an experimental or internal part of the API.
 
-###### *The plugin is development/testing only right now — it isn't published on the JetBrains Marketplace. Everything below is based on `intellij-plugin/TOOLING_SUPPORT.md` in the repo, which is the source of truth if it drifts from this page.*
+###### *The plugin is still in development and isn't available on the JetBrains Marketplace yet — for now it's installed by running it from the project's source.*
 
 ## Requirements
 
-* IntelliJ IDEA 2026.1 or newer (`pluginSinceBuild=261`).
-* Works on both Java and Kotlin `View`/`Views` sources (via UAST).
+* IntelliJ IDEA 2026.1 or newer.
+* Works with both Java and Kotlin.
 
-## Running it
+## Installation
 
-There's no installable build yet — run it straight from the repo with the IntelliJ Platform Gradle Plugin's sandbox task:
+Since the plugin isn't published yet, you run it straight from the [repository](https://github.com/DevNatan/inventory-framework):
 
 ```
+git clone https://github.com/DevNatan/inventory-framework
+cd inventory-framework
 ./gradlew :intellij-plugin:runIde
 ```
 
-This launches a sandboxed IDE instance with the plugin installed, pointed at whatever project you open in it.
+This opens a separate IntelliJ IDEA window with the plugin already installed, where you can open your own project and try it out.
 
 ## Live Preview
 
-Opening a file that contains a `View` subclass or an inline `Views.rows(...)` / `Views.type(...)` / `Views.builder()` chain gets a **Preview** tab next to the normal text editor. The standard editor-only / split / preview-only icons in the top-right switch between them; splitting shows source on the left and the rendered grid on the right.
+Open any file with a `View` class (or an inline view built with `Views.rows(...)`) and you'll get a **Preview** tab next to your code. Click the split-view icon in the top-right corner to see your code and the preview side by side.
 
-* **Detection** — classes extending `me.devnatan.inventoryframework.View`, or inline chains rooted at `Views.rows(...)`/`Views.type(...)`/`Views.builder()`. Dumb-mode safe: it returns no match while the project is still indexing instead of throwing, and retries automatically once indexing finishes.
-* **Live refresh** — re-extracts and repaints ~300ms after each edit (debounced).
-* **Caret ↔ slot sync** — moving the caret highlights the slot(s) that line comes from; clicking a slot in the preview jumps the caret back to the source line that produced it.
-* **Rendering** — `CHEST`-type views render on top of bundled pixel-art chest sprites (one per row count, 1–6), scaled 2x. Every other view type renders as a plain drawn grid — there's no sprite for them. Items render as a deterministic colored square with a 3-letter material abbreviation (no real item textures — see Limitations).
+* The preview updates automatically as you edit — no need to run your plugin or server.
+* Clicking a slot in the preview jumps your cursor to the line of code that put an item there, and moving your cursor around highlights the matching slot — handy for finding your way around a big view.
+* Chest-type inventories are drawn on a chest sprite so they look close to the real thing; other inventory types (hoppers, furnaces, anvils, etc.) are shown as a plain slot grid.
+* Items show up as a colored square with a short abbreviation of the material name (e.g. `GID` for gold ingot) rather than the real item texture — see [Limitations](#limitations) below.
 
-### What gets extracted
+The preview understands the basics of setting up a view: its type and size, its title (when set to a plain string), `layout(...)` patterns, and items placed with `withItem(...)` on slots, rows, columns, and layout characters.
 
-Config (`ViewExtractor`):
+## Experimental/Internal API warnings
 
-* `ViewType` from `.type(ViewType.X)` or the `Views.rows(n)` shorthand (implies `CHEST`).
-* Size from `.size(n)` / `Views.rows(n)`.
-* Title from `.title("literal string")`.
-* `layout(...)` char grid.
-* Per-type slot geometry (rows/columns/max slot count) for `CHEST`, `HOPPER`, `DROPPER`, `DISPENSER`, `FURNACE`, `BLAST_FURNACE`, `CRAFTING_TABLE`, `BREWING_STAND`, `BEACON`, `ANVIL`, `SHULKER_BOX`, `SMOKER`, `VILLAGER_TRADING`, `PLAYER`. Irregular types (e.g. furnace's 2x2 grid with only 3 real slots) are trimmed to their real slot count.
+Some parts of the Inventory Framework API are marked as experimental or internal — meaning they may change, break, or be removed without much notice. The plugin underlines these in your code as you use them, so you know when you're relying on something that isn't fully stable yet, before it surprises you in a future update.
 
-Items (`ItemExtractor`):
+## Limitations
 
-* `withItem(new ItemStack(Material.X))`, resolved directly or through a local variable/parameter initializer, for `slot(index, item)`, `slot(index).withItem(item)`, `firstSlot(item)`, `lastSlot(item)`, `layoutSlot(char, item)` (direct and chained-builder forms).
-* `row(n)` / `firstRow()` / `lastRow()` / `column(n)` / `firstColumn()` / `lastColumn()`, both chained (`.withItem(item)`) and `BiConsumer` factory (`(pos, slot) -> slot.withItem(item)`) forms — see limitations below.
-* `renderWith(...)` / `onRender(...)` render as a distinct "dynamic" marker (`?`) instead of being evaluated.
+The preview is a best-effort approximation, not a real simulation of your view — it doesn't run your code, so anything that depends on what happens at runtime can't be shown exactly:
 
-## Experimental/Internal API inspection
+* **Item icons aren't real.** You'll see a colored square and a short abbreviation instead of the actual item texture.
+* **Dynamic content isn't shown.** Titles built from variables, items set through `renderWith`/`onRender`, conditional items, and anything else that isn't a plain literal value are shown as a generic placeholder rather than their real value.
+* **`row()`/`column()` and friends are approximated.** These normally fill the next available slot one at a time (usually from a loop), but the preview doesn't know how many times they'll run, so it shows them as filling the entire row or column. This matches the most common usage but won't be accurate for one-off single-slot placements.
+* **`availableSlot()` and `resultSlot()` items aren't shown**, since their position depends on things the plugin can't know ahead of time.
+* **Clicking is not simulated** — the preview is read-only, so `onClick`/`onSlotClick` behavior won't do anything in it.
+* Only Java and Kotlin source files are supported.
 
-A local inspection (`Inventory Framework` group, enabled by default) flags any resolved reference to a declaration — or its containing class — annotated `@ApiStatus.Experimental` (weak warning) or `@ApiStatus.Internal` (error-level highlight). This is how `View`/`ViewBuilder`-wide experimental markers surface even when the individual member you called isn't itself annotated.
+## Learn more
 
-## Known limitations
-
-The preview is built on **static analysis** (PSI/UAST) — it never compiles or runs your code, so anything depending on runtime state can only be approximated:
-
-* **No real item icons.** Only the chest frame is a genuine sprite; item content is always a colored square + abbreviation. Reading real textures from a client jar the user already owns was scoped out as a follow-up, not built.
-* **Nothing dynamic is evaluated.** Non-literal titles, `renderWith`/`onRender` lambdas, `displayIf`/state-driven conditions, and any item expression beyond a literal `new ItemStack(Material.X)` (directly or via a simple local variable) show as a generic placeholder.
-* **`row()`/`column()`/`firstRow()`/`lastRow()`/`firstColumn()`/`lastColumn()` use a "fill the whole row/column" heuristic**, since their real effect depends on loop iteration and prior fills that aren't statically tracked. Matches the common idiom but is wrong for genuine single-slot usage.
-* **`availableSlot()` and `resultSlot()` are not placed** — their position isn't statically knowable.
-* **Extraction isn't scoped to a single view's methods** — it walks the whole file's UAST tree rather than precisely following `onInit`/`onFirstRender` boundaries. Only matters for files with multiple unrelated views or stray same-named calls.
-* **Java and Kotlin only**, matching the languages the framework itself targets.
-* **No interaction simulation** — the preview is read-only; `onClick`/`onSlotClick` are never simulated.
-* **Build constraint:** the IntelliJ Platform Gradle Plugin is pinned to 2.11.0 because 2.12+ requires Gradle 9.0.0, and this repo's wrapper is on Gradle 8.14.5.
-
-## Source
-
-* Module: [`intellij-plugin`](https://github.com/DevNatan/inventory-framework/tree/main/intellij-plugin)
-* Detailed status doc: [`intellij-plugin/TOOLING_SUPPORT.md`](https://github.com/DevNatan/inventory-framework/blob/main/intellij-plugin/TOOLING_SUPPORT.md)
+* Plugin source: [`intellij-plugin`](https://github.com/DevNatan/inventory-framework/tree/main/intellij-plugin)
