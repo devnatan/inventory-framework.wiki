@@ -40,8 +40,8 @@ class CoolView extends View {
 
     @Override
     public void onFirstRender(RenderContext render) {
-	render.firstSlot(new ItemStack(Material.DIAMOND))
-	    .onClick(click -> click.getPlayer().sendMessage("Clicked on diamond"));
+	    render.firstSlot(new ItemStack(Material.DIAMOND))
+	        .onClick(click -> click.getPlayer().sendMessage("Clicked on diamond"));
     }
 
 }
@@ -55,7 +55,7 @@ class CoolView extends View {
 
     @Override
     public void onFirstRender(RenderContext render) {
-	render.firstSlot(new ItemStack(Material.DIAMOND)).cancelOnClick();
+	    render.firstSlot(new ItemStack(Material.DIAMOND)).cancelOnClick();
     }
 
 }
@@ -70,13 +70,13 @@ class CoolView extends View {
     @Override
     public void onInit(ViewConfigBuilder config) {
         // Cancels click anywhere
-	config.cancelOnClick();
+	    config.cancelOnClick();
     }
 
     @Override
     public void onFirstRender(RenderContext render) {
         // Will de-cancel click for this specific item
-	render.firstSlot(new ItemStack(Material.DIAMOND)).onClick(click -> click.setCancelled(false));
+	    render.firstSlot(new ItemStack(Material.DIAMOND)).onClick(click -> click.setCancelled(false));
     }
 
 }
