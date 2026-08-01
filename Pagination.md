@@ -161,7 +161,7 @@ Pagination exposes a specific type of state value called [`Pagination`](https://
 It contains several functions such as the number and index of the current page, next and previous pages, pagination data, navigation, etc. Dive into this to discover the possibilities of what to do with pagination for a context.
 
 ```java
-State<Pagination> pagination = paginationState.get(context);
+final Pagination pagination = paginationState.get(context);
 ```
 
 ## Navigation
