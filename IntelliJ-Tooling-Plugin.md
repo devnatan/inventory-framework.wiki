@@ -28,7 +28,7 @@ Open any file with a `View` class (or an inline view built with `Views.rows(...)
 * Chest-type inventories are drawn on a chest sprite so they look close to the real thing; other inventory types (hoppers, furnaces, anvils, etc.) are shown as a plain slot grid.
 * Items show up as a colored square with a short abbreviation of the material name (e.g. `GID` for gold ingot) rather than the real item texture — see [Limitations](#limitations) below.
 
-<img src="https://github.com/user-attachments/assets/3b79595d-20a1-4136-9d77-e59421170b6a" />
+<img src="https://github.com/user-attachments/assets/0032922b-2ef7-43d8-9046-b4a0f9526c21" />
 
 The preview understands the basics of setting up a view: its type and size, its title (when set to a plain string), `layout(...)` patterns, and items placed with `withItem(...)` on slots, rows, columns, and layout characters.
 
