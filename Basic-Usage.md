@@ -52,9 +52,6 @@ public void onInit(ViewConfigBuilder config) {
 
 <br/>
 
-Several inventory types are supported like Anvil, Enchantment Table and so on.\
-[ViewType](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewType.java#L7) is used to determine which type of inventory you need. Chest is the default.
-
 **In the example above we change our inventory type to Item Hopper**
 
 <img alt="Preview" align="right" src="https://github.com/user-attachments/assets/5a1ba563-c747-4ec3-8885-2405b1119c20" />
@@ -66,8 +63,8 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
-> [!TIP]
-> In some Inventory Framework features, when using [`config.use(...)`](configuration-guide#with--use), inventory type will be defined automatically by the feature. For example when using the [Anvil Input](anvil-input) feature the inventory type is set to Anvil automatically so no `config.type(ViewType.ANVIL)` is necessary.
+> [!WARNING]
+> Modifiers like [`size`](configuration-guide#sizeint-slots--sizeint-lines) are only supported in Chest inventory types. Non supported operations are NO-OP.
 
 <br/>
 
