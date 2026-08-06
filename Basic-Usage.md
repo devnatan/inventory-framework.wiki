@@ -66,6 +66,9 @@ public void onInit(ViewConfigBuilder config) {
 }
 ```
 
+> [!TIP]
+> In some Inventory Framework features, when using [`config.use(...)`](configuration-guide#with--use), inventory type will be defined automatically by the feature. For example when using the [Anvil Input](anvil-input) feature the inventory type is set to Anvil automatically so no `config.type(ViewType.ANVIL)` is necessary.
+
 <br/>
 
 ### Conditional configuration
