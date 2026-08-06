@@ -64,9 +64,9 @@ public void onInit(ViewConfigBuilder config) {
 ```
 
 > [!WARNING]
-> Modifiers like [`size`](configuration-guide#sizeint-slots--sizeint-lines) are only supported in Chest inventory types. Non supported operations are NO-OP.
+> Some modifiers like [`size`](configuration-guide#sizeint-slots--sizeint-lines) are only supported in specific inventory types. This is a Minecraft limitation.
 >
-> This is a Minecraft limitation.
+> Non supported operations are NO-OP.
 
 <br/>
 
@@ -74,7 +74,7 @@ public void onInit(ViewConfigBuilder config) {
 
 As explained before, [`onInit(ViewConfigBuilder)`](#) is called once and no Player or Entity parameter is accessible. To customize your view based on the player that is opening the inventory, use [`onOpen(OpenContext)`](#).
 
-That handler is called before the inventory gets created and shown to the player. With it you can:
+This handler is called before the inventory gets created and shown to the player. With it you can:
 * Customize the inventory completely, just like you do on [`onInit(ViewConfigBuilder)`](#).
 * Access data from previously opened inventory which you'll learn in [Navigating Between Views](navigating-between-views) topic.
 * Prevent the inventory from being open.
@@ -99,8 +99,6 @@ public void onOpen(OpenContext open) {
 **Cancel the context to prevent inventory from being opened**
 
 ```java
-import me.devnatan.inventoryframework.context.OpenContext;
-
 @Override
 public void onOpen(OpenContext open) {
     final Player player = open.getPlayer();
@@ -110,15 +108,31 @@ public void onOpen(OpenContext open) {
 }
 ```
 
-## Rendering Static Items
+## Rendering Items
 
-To add items to the inventory, override the `onFirstRender` function and use the methods suffixed with `slot`. The `onFirstRender` function is **called once** during the lifecycle of the inventory!
+Inventory Framework uses the [`onFirstRender(RenderContext)`](#) to render items.
 
-Item definition functions return a constructor used for [handling interactions](Interaction-Handling) and other things.
+This handler is called once while inventory is being shown to the player. With it you can:
+* Add items to the inventory
+* Access the inventory directly (not recommended)
+* Do something when the inventory is successfully shown to the player
+
+```java
+import me.devnatan.inventoryframework.context.RenderContext;
+
+@Override
+public void onFirstRender(RenderContext render) {
+    /* ... */
+}
+```
+
+**The most basic usage is the `slot` function**
 
 <img alt="Preview" align="right" src="https://github.com/user-attachments/assets/f03e1244-8363-4150-b008-b68c0b94b4de" />
 
 ```java
+import me.devnatan.inventoryframework.context.RenderContext;
+
 @Override
 public void onFirstRender(RenderContext render) {
     render.slot(4, new ItemStack(Material.EGG));
