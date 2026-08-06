@@ -65,6 +65,8 @@ public void onInit(ViewConfigBuilder config) {
 
 > [!WARNING]
 > Modifiers like [`size`](configuration-guide#sizeint-slots--sizeint-lines) are only supported in Chest inventory types. Non supported operations are NO-OP.
+>
+> This is a Minecraft limitation.
 
 <br/>
 
