@@ -16,6 +16,7 @@ import me.devnatan.inventoryframework.View;
 class CoolView extends View {
 
     /* ...everything goes here... */
+
 }
 ```
 
