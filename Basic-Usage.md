@@ -70,25 +70,24 @@ public void onInit(ViewConfigBuilder config) {
 
 <br/>
 
-### Conditional configuration
+## Per-Player Configuration
 
-You may have noticed that we didn't have access to anything other than the configuration parameter earlier and... **The title of my inventory will be the player's name, how I do that???!**
+As explained before, [`onInit(ViewConfigBuilder)`](#) is called once and no Player or Entity parameter is accessible. To customize your view based on the player that is opening the inventory, use [`onOpen(OpenContext)`](#).
 
-Ok for this, we resort to the second function of our learning which is `onOpen`! As the name suggests it's called on open (obviously), but **it's called before the inventory is even created** so we have the chance to configure some things before the player can see it.
+That handler is called before the inventory gets created and shown to the player. With it you can:
+* Customize the inventory completely, just like you do on [`onInit(ViewConfigBuilder)`](#).
+* Access data from previously opened inventory which you'll learn in [Navigating Between Views](navigating-between-views) topic.
+* Prevent the inventory from being open.
 
-What we need looks like this in the source code:
-
-```java
-public void onOpen(OpenContext openContext);
-```
-
-**In the example below we will change the title of the inventory to the name of the player that's opening it**
+**In the example below we change the title of the inventory to the name of the player that's opening it**
 
 Use `modifyConfig()` to change configuration before opening the inventory, the options are the same as the [configuration topic](#configuration).
 
 <img alt="Preview" align="right" src="https://github.com/user-attachments/assets/8a31fe2d-ab8d-4cab-8abe-01bf5e9420fa" />
 
 ```java
+import me.devnatan.inventoryframework.context.OpenContext;
+
 @Override
 public void onOpen(OpenContext open) {
     final Player player = open.getPlayer();
@@ -97,7 +96,19 @@ public void onOpen(OpenContext open) {
 }
 ```
 
-Also, this is the first time we see a context, you can learn more about what contexts are later on [Advanced Usage](advanced-usage) page.
+**Cancel the context to prevent inventory from being opened**
+
+```java
+import me.devnatan.inventoryframework.context.OpenContext;
+
+@Override
+public void onOpen(OpenContext open) {
+    final Player player = open.getPlayer();
+    final boolean shouldCancel = player.getName().equals("DevNatan");
+    
+    open.setCancelled(shouldCancel);
+}
+```
 
 ## Rendering Static Items
 
