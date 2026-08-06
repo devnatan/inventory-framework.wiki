@@ -1,14 +1,8 @@
-On this page you will learn only the basic functionality of a view.
+On this page you will learn only the basic functionality of a Inventory Framework view. Let's get started and create a simple view.
 
-* [Configuration](#configuration)
-* [Rendering Static Items](#rendering-static-items)
-* [Rendering Dynamic Items](#rendering-dynamic-items)
-* [Registering your Views](#registering-your-views)
-* [Opening and Closing](#opening-and-closing)
+Create a regular class and extend the `View` class.
 
-Let's get started and create a simple view. Create a regular class and extend the `View` class.
-
-<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/0324cab4-71fd-4897-8e51-c0a8e4e92b50" />
+<img alt="Preview" align="right"  src="https://github.com/user-attachments/assets/177aef7b-d2cc-41ce-ba3e-d24cce3d80a2" />
 
 ```java
 import me.devnatan.inventoryframework.View;
@@ -26,7 +20,7 @@ Configuration is done through `onInit(ViewConfigBuilder)`, it's called before yo
 
 **Let's change the title of our view to "Octopus", use [`title(...)`](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewConfigBuilder.java#L106)**
 
-<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/08fc8c8d-615c-47d4-924a-621a3bc8ee49" />
+<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/de89eb0a-5bbd-4df5-8331-2ee555c443b2" />
 
 ```java
 import me.devnatan.inventoryframework.ViewConfigBuilder;
@@ -45,7 +39,7 @@ Inventory Framework supports several types of inventory like anvil, villager, en
 
 **In the example above we change our inventory type to Item Hopper**
 
-<img src="https://user-images.githubusercontent.com/24600258/222915151-be5dcc80-f668-415e-b77b-e1912a9d1558.png" alt="Preview" align="right">
+<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/5a1ba563-c747-4ec3-8885-2405b1119c20" />
 
 ```java
 @Override
@@ -62,7 +56,7 @@ The default type is **CHEST** for cases that you do not specific it explicitly.
 
 For size, you can use the number of rows e.g.: 6 (that is 54 slots) or the number of slots that tthe inventory will have e.g.: 54 (that is 6 rows).
 
-<img src="https://user-images.githubusercontent.com/24600258/222913542-cb48a56b-3e99-452a-b6f9-800e3be34cfa.png" alt="Preview" align="right">
+<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/eb5a8ac6-4c04-4a11-b5a6-3b3f6a5da0bc" />
 
 ```java
 @Override
@@ -91,7 +85,7 @@ public void onOpen(OpenContext openContext);
 
 Use `modifyConfig()` to change configuration before opening the inventory, the options are the same as the [configuration topic](#configuration).
 
-<img src="https://user-images.githubusercontent.com/24600258/222914518-585be02a-97c3-4a13-9529-57ad94bb5ecf.png" alt="Preview" align="right">
+<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/8a31fe2d-ab8d-4cab-8abe-01bf5e9420fa" />
 
 ```java
 @Override
@@ -110,7 +104,7 @@ To add items to the inventory, override the `onFirstRender` function and use the
 
 Item definition functions return a constructor used for [handling interactions](Interaction-Handling) and other things.
 
-<img src="https://user-images.githubusercontent.com/24600258/222915384-8ec018d3-78e2-4f96-a6b5-b2869b719995.png" alt="Preview" align="right">
+<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/f03e1244-8363-4150-b008-b68c0b94b4de" />
 
 ```java
 @Override
@@ -119,9 +113,11 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
+<br/><br/>
+
 It is also possible to define the position of the item based on row and column.
 
-<img src="https://user-images.githubusercontent.com/24600258/222915581-81475a4f-99ef-45e8-be13-be95cae4981b.png" alt="Preview" align="right">
+<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/4a8e5898-7797-4f24-845f-64055960995d" />
 
 ```java
 @Override
@@ -130,9 +126,11 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
+<br/><br/>
+
 In case you need to add an item to the first or last slot of the inventory, using the `firstSlot` and `lastSlot`.
 
-<img src="https://user-images.githubusercontent.com/24600258/222915740-ea2e2d68-7cc2-434c-a17b-a0183f086aa2.png" alt="Preview" align="right">
+<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/68b16ba7-7c1a-4c68-8226-7abb8a38e9a2" />
 
 ```java
 @Override
@@ -142,9 +140,11 @@ public void onFirstRender(RenderContext render) {
 }
 ```
 
+<br/><br/>
+
 Using these functions is **highly recommended** as this function is **based on the container's settings** and is **self-adaptive**, i.e. if you change the type or size of the container or have a conditionally defined size this function **will always set the item in the right place**.
 
-<img src="https://user-images.githubusercontent.com/24600258/222915811-a7ecfec5-600d-4a0d-8d88-cc0364aef8a7.png" alt="Preview" align="right">
+<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/d81b5e4b-c66b-483e-b5aa-5202bbeb9f95" />
 
 ```java
 @Override
