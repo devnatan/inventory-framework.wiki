@@ -17,7 +17,7 @@ class CoolView extends View {
 Customization is done through `onInit(ViewConfigBuilder)` which gets called once and before your view gets initialized.\
 Override that function and use this to change things link title, size, type and so on.
 
-**Change the title of our view to "Octopus" with [`title(...)`](https://github.com/devnatan/inventory-framework/wiki/configuration-guide#titlestring-label)**
+**Change the title to "Octopus" with [`title(...)`](https://github.com/devnatan/inventory-framework/wiki/configuration-guide#titlestring-label)**
 
 <img alt="Preview" align="right" src="https://github.com/user-attachments/assets/de89eb0a-5bbd-4df5-8331-2ee555c443b2" />
 
