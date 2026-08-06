@@ -189,7 +189,7 @@ Through the `availableSlot` function you can resemble the behavior of the `Inven
 
 But, this function does more than just that, it adapts to your view conditions, for example: if you have a layout it sets the item in the next available slot in the layout, now, if you have pagination it sets the item in the next available slot respecting paging limits.
 
-<img src="https://user-images.githubusercontent.com/24600258/222916124-03344bb2-10a0-4c0e-b8ec-c595d07342f4.png" alt="Preview" align="right">
+<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/b1500728-3757-424b-9b0a-20ff2a7fc944" />
 
 ```java
 @Override
