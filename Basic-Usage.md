@@ -8,7 +8,7 @@ On this page you will learn only the basic functionality of a view.
 
 Let's get started and create a simple view. Create a regular class and extend the `View` class.
 
-<img src="https://user-images.githubusercontent.com/24600258/222913337-bad0e64e-f6f5-4d60-bdc3-7347f44cc8a6.png" alt="Preview" align="right">
+<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/0324cab4-71fd-4897-8e51-c0a8e4e92b50" />
 
 ```java
 import me.devnatan.inventoryframework.View;
