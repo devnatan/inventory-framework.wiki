@@ -81,7 +81,7 @@ That handler is called before the inventory gets created and shown to the player
 
 **In the example below we change the title of the inventory to the name of the player that's opening it**
 
-Use `modifyConfig()` to change configuration before opening the inventory, the options are the same as the [configuration topic](#configuration).
+Use `modifyConfig()` to change configuration. Any option you learned earlier can be used.
 
 <img alt="Preview" align="right" src="https://github.com/user-attachments/assets/8a31fe2d-ab8d-4cab-8abe-01bf5e9420fa" />
 
