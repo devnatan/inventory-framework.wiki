@@ -1,6 +1,6 @@
-On this page you will learn only the basic functionality of a Inventory Framework view. Let's get started and create a simple view.
+On this page you will learn only the basic functionality of a Inventory Framework view.
 
-Create a regular class and extend the `View` class.
+Let's get started! Extend the `View` class.
 
 <img alt="Preview" align="right"  src="https://github.com/user-attachments/assets/177aef7b-d2cc-41ce-ba3e-d24cce3d80a2" />
 
