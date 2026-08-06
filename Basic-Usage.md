@@ -26,9 +26,11 @@ Configuration is done through `onInit(ViewConfigBuilder)`, it's called before yo
 
 **Let's change the title of our view to "Octopus", use [`title(...)`](https://github.com/DevNatan/inventory-framework/blob/e3ebf008ba85d45634c851a9c98a243a4b24581f/inventory-framework-api/src/main/java/me/devnatan/inventoryframework/ViewConfigBuilder.java#L106)**
 
-<img src="https://user-images.githubusercontent.com/24600258/222914049-7505435d-26f1-4853-8616-308457accadf.png" alt="Preview" align="right">
+<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/08fc8c8d-615c-47d4-924a-621a3bc8ee49" />
 
 ```java
+import me.devnatan.inventoryframework.ViewConfigBuilder;
+
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.title("Octopus");
