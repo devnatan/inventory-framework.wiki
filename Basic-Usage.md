@@ -203,12 +203,12 @@ public void onFirstRender(RenderContext render) {
 
 It is especially useful in cases where there is a series of data to be iterated and defined items from this data.
 
-<img src="https://user-images.githubusercontent.com/24600258/222916309-c3ed8e20-5d94-415c-bd47-b4083a86d2f8.png" alt="Preview" align="right">
+<img alt="Preview" align="right" src="https://github.com/user-attachments/assets/b8673fcd-dcc5-4e17-b974-f0a6ccb92170" />
 
 ```java
 @Override
 public void onFirstRender(RenderContext render) {
-    // will not be ignored in the iteration below
+    // not be ignored in the iteration below
     render.slot(1, new ItemStack(Material.EGG));
 
     for (int i = 1; i <= 5; i++) {
