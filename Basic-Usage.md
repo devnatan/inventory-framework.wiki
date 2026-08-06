@@ -39,13 +39,10 @@ public void onInit(ViewConfigBuilder config) {
 ```java
 @Override
 public void onInit(ViewConfigBuilder config) {
-    // Both works and achieve same result
     config.size(5); // rows
     config.size(45); // full size
 }
 ```
-
-Expand it to the maximum size using `maxSize()`
 
 ```java
 @Override
