@@ -57,6 +57,8 @@ public void onInit(ViewConfigBuilder config) {
 <img alt="Preview" align="right" src="https://github.com/user-attachments/assets/5a1ba563-c747-4ec3-8885-2405b1119c20" />
 
 ```java
+import me.devnatan.inventoryframework.ViewType;
+
 @Override
 public void onInit(ViewConfigBuilder config) {
     config.type(ViewType.HOPPER);
