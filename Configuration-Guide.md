@@ -110,7 +110,7 @@ See [Layouts](https://github.com/devnatan/inventory-framework/wiki/layouts) for 
 
 Controls **how players are allowed to interact** with the inventory.
 
-#### `cancelAllInteractions()`
+#### `cancelInteractions()`
 
 Shortcut to cancel all interactions.
 
